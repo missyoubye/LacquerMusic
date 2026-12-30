@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "LacquerMusic",
-  "version": "0.3.0",
-  "identifier": "com.stefmusic.player",
+  "version": "0.3.1",
+  "identifier": "com.missyoubye.lacquer",
   "build": {
     "frontendDist": "../app"
   },

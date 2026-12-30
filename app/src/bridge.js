@@ -18,11 +18,21 @@ const mediaUrl = (p) => {
     : `stefmedia://localhost/audio?p=${enc}`;
 };
 
-/* 内置演示曲目：桌面端未选择音乐文件夹时使用 */
+/* 内置演示曲目：桌面端未选择音乐文件夹时使用，
+ * 浏览器里静态托管（无扫描接口）时也回落到这一套，避免空白曲库。 */
 const DEMO = [
-  { title: "Neon Lake", artist: "Stefanie", album: "Night Drive", cover: "01", src: "05 - Neon Lake.wav" },
-  { title: "Paper Moon", artist: "Stefanie", album: "Paper Moon", cover: "02", src: "07 - Paper Moon.wav" },
-  { title: "Static Bloom", artist: "Stefanie", album: "Static Bloom", cover: "03", src: "09 - Static Bloom.wav" },
+  { title: "松脂微光", artist: "漆木工坊", album: "木纹集", cover: "01", src: "01-resin-glow.wav" },
+  { title: "灯下木纹", artist: "漆木工坊", album: "木纹集", cover: "02", src: "02-grain-lamplight.wav" },
+  { title: "木屑与光", artist: "漆木工坊", album: "木纹集", cover: "03", src: "03-sawdust-light.wav" },
+  { title: "雨落漆盘", artist: "漆木工坊", album: "雨漆", cover: "04", src: "04-rain-on-lacquer.wav" },
+  { title: "屋檐滴水", artist: "漆木工坊", album: "雨漆", cover: "05", src: "05-eaves-drip.wav" },
+  { title: "深褐天空", artist: "漆木工坊", album: "雨漆", cover: "06", src: "06-umber-sky.wav" },
+  { title: "铜针与尘", artist: "漆木工坊", album: "针与尘", cover: "07", src: "07-brass-needle.wav" },
+  { title: "慢速黄昏", artist: "漆木工坊", album: "针与尘", cover: "08", src: "08-slow-dusk.wav" },
+  { title: "静止的转盘", artist: "漆木工坊", album: "针与尘", cover: "09", src: "09-still-platter.wav" },
+  { title: "旧巷回声", artist: "漆木工坊", album: "归零", cover: "10", src: "10-alley-echo.wav" },
+  { title: "午夜刻痕", artist: "漆木工坊", album: "归零", cover: "11", src: "11-midnight-etch.wav" },
+  { title: "归零", artist: "漆木工坊", album: "归零", cover: "12", src: "12-return-to-zero.wav" },
 ];
 
 function demoItems() {
@@ -131,9 +141,15 @@ export const bridge = {
   /** 返回曲目列表。桌面端优先扫描设置里的音乐目录，否则用内置演示曲。 */
   async library() {
     if (!T) {
-      const res = await fetch("/api/tracks");
-      const data = await res.json();
-      return data.items ?? [];
+      // 本地开发服务器提供 /api/tracks；纯静态托管时没有该接口，回落到内置曲库
+      try {
+        const res = await fetch("/api/tracks");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.items) && data.items.length) return data.items;
+        }
+      } catch {}
+      return demoItems();
     }
     const s = await bridge.settings();
     const dirs = Array.isArray(s.music_dirs) && s.music_dirs.length

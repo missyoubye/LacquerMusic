@@ -1,6 +1,6 @@
-# LacquerMusic（漆木唱盘）规格与当前实现
+# LacquerMusic（漆音）规格与当前实现
 
-> 当前版本 0.3.0：整机视觉重做，样式主层为 `app/styles/redesign.css`。
+> 当前版本 0.3.1：布局、材质与文案再次收束，样式主层为 `app/styles/redesign.css`。
 
 > 产品目标：拟物风格的黑胶唱片机式**本地**音乐播放器。
 > 要求轻量、支持 Windows / Linux、拟物化界面、多格式、为在线音源留扩展位。

@@ -251,9 +251,9 @@ body[data-skin="silver"] #stage .deck {
 
 /* ---------------- 品牌字标（锁定，不可编辑） ---------------- */
 #stage .signature {
-  left: 924px !important;
-  top: 62px !important;
-  width: 192px !important;
+  left: 836px !important;
+  top: 52px !important;
+  width: 210px !important;
   transform: none !important;
   text-align: left;
   cursor: default;
@@ -288,7 +288,7 @@ body[data-skin="silver"] #stage .signature span:first-child {
 body[data-skin="silver"] #stage .signature span:last-child { color: #8a6c34; }
 
 /* ---------------- 旋钮：黄铜柱体 + 车纹顶面 ---------------- */
-#stage .knob-block { left: 1008px !important; top: 252px !important; }
+#stage .knob-block { left: 912px !important; top: 272px !important; }
 #stage .knob .knob-ticks {
   width: 132% !important;
   height: 132% !important;
@@ -332,7 +332,7 @@ body[data-skin="silver"] #stage .signature span:last-child { color: #8a6c34; }
 }
 
 /* 档位灯：竖直一列，右邻点阵屏 */
-#stage .knob-dots { left: 1104px !important; top: 196px !important; }
+#stage .knob-dots { left: 1016px !important; top: 208px !important; }
 #stage .knob-dots i { width: 9px; height: 9px; }
 #stage .knob-dots i:nth-child(1) { left: 0 !important; top: 0 !important; }
 #stage .knob-dots i:nth-child(2) { left: 0 !important; top: 26px !important; }
@@ -345,10 +345,10 @@ body[data-skin="silver"] #stage .signature span:last-child { color: #8a6c34; }
 
 /* ---------------- 点阵屏：宽幅琥珀液晶 ---------------- */
 #stage .dotdisplay {
-  left: 924px !important;
-  top: 116px !important;
-  width: 184px !important;
-  height: 44px !important;
+  left: 836px !important;
+  top: 120px !important;
+  width: 206px !important;
+  height: 46px !important;
   padding: 4px 10px !important;
   border-radius: 6px !important;
   background:
@@ -377,10 +377,10 @@ body[data-skin="silver"] #stage .dotdisplay {
 
 /* ---------------- 三个开关：横排药丸槽 + 黄铜圆帽 ---------------- */
 #stage .switches {
-  left: 924px !important;
+  left: 836px !important;
   right: auto !important;
-  top: 342px !important;
-  width: 184px !important;
+  top: 388px !important;
+  width: 186px !important;
   display: flex !important;
   flex-direction: row !important;
   align-items: flex-start !important;
@@ -463,10 +463,10 @@ body[data-skin="silver"] #stage .sw .toggle .cap {
 
 /* ---------------- 传输键 / 小键：圆角方钮 + 黄铜细边 ---------------- */
 #stage .transport {
-  left: 888px !important;
+  left: 836px !important;
   right: auto !important;
   top: 470px !important;
-  gap: 8px !important;
+  gap: 12px !important;
   align-items: center !important;
 }
 #stage .tbtn {
@@ -508,15 +508,15 @@ body[data-skin="silver"] #stage .sw .toggle .cap {
 }
 
 #stage .tbtn-like {
-  left: 820px !important; top: 690px !important;
-  width: 62px !important; height: 56px !important;
+  left: 946px !important; top: 700px !important;
+  width: 54px !important; height: 52px !important;
   border-radius: 16px !important;
 }
 #stage .tbtn-like.is-on { color: #f3c26a; }
 #stage .tbtn-like.is-on .ico { color: #f3c26a; }
 #stage .tbtn-like.is-on::after { border-radius: 16px; }
 #stage .tbtn-small {
-  left: 1134px !important; top: 694px !important;
+  left: 1008px !important; top: 700px !important;
   width: 44px !important; height: 42px !important;
   border-radius: 14px !important;
 }
@@ -544,8 +544,8 @@ body[data-skin="silver"] #stage .mini-btn {
     0 3px 6px rgba(0, 0, 0, 0.28) !important;
 }
 body[data-skin="silver"] #stage .mini-btn .ico { color: #3f3a30; }
-#stage #btnFullscreen { left: 1142px !important; top: 118px !important; }
-#stage #btnSynthBtn { left: 1142px !important; top: 170px !important; }
+#stage #btnFullscreen { left: 1106px !important; top: 116px !important; }
+#stage #btnSynthBtn { left: 1106px !important; top: 170px !important; }
 
 /* 左侧两枚大圆钮：铜圈 + 深色面 */
 #stage .btn-list, #stage .btn-me {
@@ -578,8 +578,8 @@ body[data-skin="silver"] #stage .btn-list .ico, body[data-skin="silver"] #stage 
 
 /* ---------------- 音量推子：黄铜双轨 + 滚花帽 ---------------- */
 #stage .fader {
-  left: 1136px !important;
-  top: 234px !important;
+  left: 1092px !important;
+  top: 240px !important;
   width: 60px !important;
   background: none !important;
   box-shadow: none !important;
@@ -637,8 +637,8 @@ body[data-skin="silver"] #stage .fader-track {
 
 /* ---------------- 进度槽 ---------------- */
 #stage .progress {
-  left: 894px !important;
-  top: 694px !important;
+  left: 850px !important;
+  top: 600px !important;
   width: 230px;
   height: 44px;
   border-radius: 10px;
@@ -696,8 +696,8 @@ body.is-fs #stage .mini-btn:hover { opacity: 1 !important; }
 #stage .panel::after {
   content: "";
   position: absolute;
-  left: 904px; top: 44px;
-  width: 292px; height: 620px;
+  left: 812px; top: 40px;
+  width: 364px; height: 740px;
   border-radius: 16px;
   pointer-events: none;
   z-index: 1;
@@ -1210,3 +1210,468 @@ body[data-skin="silver"] #stage .cab-sleeve {
     inset 0 0 0 1px rgba(120, 100, 62, 0.3),
     0 8px 18px rgba(90, 78, 52, 0.28) !important;
 }
+
+/* ============================================================
+ * B 方案骨架：唱盘缩小 + 唱臂左移（面板 812–1176）
+ * ============================================================ */
+#stage .platter {
+  left: -48px !important;
+  top: 58px !important;
+  transform: scale(.8054) !important;
+  transform-origin: 50% 50% !important;
+}
+#stage .tonearm { transform: translate(-154px, 8px) !important; }
+
+/* ============================================================
+ * 铭牌签名：暗刻黄铜字（三套皮肤各自配色）
+ * ============================================================ */
+@font-face {
+  font-family: "Lacquer Script";
+  src: url("../assets/fonts/dancingscript-subset.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lacquer Hand";
+  src: url("../assets/fonts/zhimangxing-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
+#stage .nameplate {
+  position: absolute;
+  left: 146px;
+  top: 740px;
+  width: 476px;
+  height: 62px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  z-index: 7;
+  cursor: text;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+#stage .np-text {
+  display: block;
+  max-width: 100%;
+  font-family: "Lacquer Script", "Lacquer Hand", "Segoe Script", cursive;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: transparent;
+  background-image: linear-gradient(176deg, #ffeecb 0%, #e6c489 32%, #c1934e 62%, #8b6229 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 rgba(255, 238, 204, 0.26)) drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.6));
+  outline: none;
+  caret-color: #f3c26a;
+}
+#stage .nameplate.is-long .np-text { font-size: 22px; }
+#stage .nameplate:hover .np-text {
+  filter: drop-shadow(0 1px 0 rgba(255, 244, 216, 0.55)) drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.55)) brightness(1.08);
+}
+#stage .nameplate.is-empty .np-text {
+  background-image: none;
+  color: rgba(214, 178, 112, 0.42);
+  filter: none;
+}
+#stage .nameplate.is-empty .np-text::before {
+  content: attr(data-placeholder);
+  font-family: "Lacquer Hand", "Segoe UI", sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+}
+#stage .nameplate.is-editing {
+  background: rgba(255, 236, 200, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(214, 178, 112, 0.45), 0 0 18px rgba(0, 0, 0, 0.35);
+}
+#stage .nameplate.is-editing .np-text {
+  background-image: none;
+  color: #f4e3c2;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  filter: none;
+}
+#stage .np-tip {
+  position: absolute;
+  right: 8px;
+  top: -17px;
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: rgba(214, 178, 112, 0.5);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#stage .nameplate:hover .np-tip,
+#stage .nameplate.is-editing .np-tip { opacity: 1; }
+
+body[data-skin="dark"] #stage .np-text {
+  background-image: linear-gradient(176deg, #f2eee4 0%, #cfc7b6 34%, #9b9281 64%, #675f50 100%);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18)) drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.7));
+}
+body[data-skin="silver"] #stage .np-text {
+  background-image: linear-gradient(176deg, #7a5421 0%, #a97c3c 42%, #6d4a1c 76%, #3f2a0e 100%);
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8)) drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.22));
+}
+body.is-fs #stage .nameplate { opacity: 0.25; }
+body.is-fs #stage .nameplate:hover { opacity: 1; }
+
+/* ---------------- 唱头：钛壳 + 黄铜唱头 + 发丝针杆 ---------------- */
+#stage .headshell {
+  left: -21px;
+  top: 64px;
+  width: 42px;
+  height: 70px;
+  border-radius: 3px 3px 12px 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 14%, rgba(0, 0, 0, 0.34) 97%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, rgba(0, 0, 0, 0.05) 1px 3px),
+    linear-gradient(100deg,
+      #2b2f34 0%, #62686f 14%, #a7aeb6 30%, #dfe4ea 40%, #a3aab2 50%,
+      #666c73 64%, #8f969e 82%, #33373c 100%);
+  box-shadow:
+    0 7px 16px rgba(0, 0, 0, 0.75),
+    0 2px 4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.5);
+}
+/* 壳体内侧凹槽 */
+#stage .headshell::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  width: 32px;
+  height: 46px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #17191c, #0d0f12 62%, #060708);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.26);
+}
+/* 前沿：一道更亮的短边，指示针尖方向 */
+#stage .headshell::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  bottom: 3px;
+  width: 24px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(120, 88, 40, 0.1), #f0d6a2, rgba(120, 88, 40, 0.1));
+  opacity: 0.85;
+}
+/* 黄铜唱头本体 */
+#stage .cartridge {
+  left: 9px;
+  top: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 1.5px;
+  border: 0.8px solid rgba(226, 190, 130, 0.55);
+  background:
+    linear-gradient(180deg, rgba(255, 248, 228, 0.62), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(158deg, #f6e3b7 0%, #dbaf6d 26%, #b0813f 52%, #7d592a 78%, #573a16 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 240, 0.85),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.45),
+    0 2px 5px rgba(0, 0, 0, 0.7);
+  z-index: 3;
+}
+/* 上部两颗螺丝 + 中部线圈暗窗 */
+#stage .cartridge::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  width: 2.4px;
+  height: 2.4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffaea, #a9834a 58%, #2e2110 100%);
+  box-shadow: 14px 0 0 0 rgba(24, 16, 6, 0.5), 14px 0 1.5px 0 rgba(255, 248, 224, 0.6);
+}
+#stage .cartridge::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 9px;
+  width: 18px;
+  height: 4px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, rgba(34, 22, 8, 0.62), rgba(34, 22, 8, 0.3));
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.28);
+}
+/* 针杆：从唱头底端探出的极细黄铜杆 */
+#stage .cantilever {
+  position: absolute;
+  left: 50%;
+  top: 33px;
+  width: 1.6px;
+  height: 14px;
+  margin-left: -0.8px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #a4813f, #f2ddaa 42%, #a5854a 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
+  z-index: 4;
+}
+/* 针尖部分：更细，露出壳外 */
+#stage .stylus {
+  left: 50%;
+  top: 46px;
+  bottom: auto;
+  width: 1.2px;
+  height: 27px;
+  margin-left: -0.6px;
+  border-radius: 0 0 3px 3px;
+  transform: rotate(4deg);
+  transform-origin: 50% 0;
+  background: linear-gradient(180deg, rgba(242, 221, 170, 0.95), #6f5326);
+  box-shadow: none;
+  z-index: 5;
+}
+/* 针尖落点：一点白光 + 微弱接触阴影 */
+#stage .stylus::after {
+  content: "";
+  position: absolute;
+  left: -0.9px;
+  bottom: -2.5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ffffff, #d9c79f 52%, #6f5527 100%);
+  box-shadow: 0 0 5px rgba(255, 242, 208, 0.55), 0 3px 6px rgba(0, 0, 0, 0.55);
+}
+/* 指拨杆：壳体侧面的小铜片 */
+#stage .finger-lift {
+  position: absolute;
+  left: 18px;
+  top: 94px;
+  width: 6px;
+  height: 16px;
+  border-radius: 2.5px 2.5px 3.5px 3.5px;
+  transform: rotate(-7deg);
+  transform-origin: 50% 0;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 232, 0.55), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(100deg, #4e3411, #b08c50 40%, #7d5a26 74%, #3c2708);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  z-index: 6;
+}
+
+/* ============================================================
+ * 收听概览：24px 基线网格 + 凹槽频谱柱
+ * ============================================================ */
+#stage .mine-panel { padding: 30px 24px 24px; }
+#stage .mine-page { padding-right: 4px; }
+#stage .mine-title {
+  font-size: 22px;
+  letter-spacing: 0.2em;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(214, 178, 112, 0.16);
+}
+#stage .mine-cards { gap: 10px; margin-bottom: 22px; }
+#stage .mine-card {
+  padding: 14px 14px 12px;
+  border-radius: 11px;
+  background:
+    linear-gradient(180deg, rgba(255, 236, 200, 0.05), rgba(0, 0, 0, 0.12)),
+    rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(214, 178, 112, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+#stage .mine-card b {
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: #f2e3c6;
+  font-variant-numeric: tabular-nums;
+}
+#stage .mine-card span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: rgba(214, 178, 112, 0.62);
+}
+#stage .mine-chart-head { margin: 0 0 10px; }
+#stage .mine-sub {
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  color: rgba(214, 178, 112, 0.7);
+}
+#stage .mine-chart-head + .mine-bars { margin-bottom: 22px; }
+#stage .mine-bars {
+  height: 96px;
+  gap: 9px;
+  align-items: stretch;
+}
+#stage .mine-bar {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding-bottom: 18px;
+}
+/* 凹槽：每条一根磨出的深槽 */
+#stage .mine-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  height: 74px;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.5) 55%, rgba(255, 220, 160, 0.05) 100%),
+    #0d0b08;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 transparent,
+    0 1px 0 rgba(255, 255, 255, 0.05);
+}
+/* 柱身：黄铜液体从槽底压上来，顶端留一道亮面 */
+#stage .mine-bar i {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 20px;
+  width: auto;
+  min-height: 6px;
+  border-radius: 2px 2px 1px 1px;
+  background:
+    linear-gradient(180deg, #ffeecb 0%, #e6c58c 18%, #c99a55 52%, #a3763a 82%, #7d5624 100%);
+  box-shadow:
+    0 0 4px rgba(230, 190, 120, 0.22),
+    inset 0 1px 0 rgba(255, 252, 240, 0.85),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+  transition: height 0.4s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+#stage .mine-bar:hover i { filter: brightness(1.12); }
+#stage .mine-bar span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: rgba(214, 178, 112, 0.5);
+  white-space: nowrap;
+}
+#stage .mine-rank { margin: 0; padding: 0; list-style: none; }
+#stage .mine-rank li {
+  padding: 9px 0;
+  font-size: 13px;
+  color: rgba(236, 226, 208, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+#stage .mine-rank li:last-child { border-bottom: 0; }
+body[data-skin="dark"] #stage .mine-bar i {
+  background: linear-gradient(180deg, #f4f1e9 0%, #cfc8b8 20%, #a29a89 55%, #766f60 84%, #514b3f 100%);
+}
+body[data-skin="silver"] #stage .mine-bar i {
+  background: linear-gradient(180deg, #f6dfb2 0%, #cfa25c 22%, #a67a38 58%, #7a5423 86%, #4d3512 100%);
+}
+
+/* ---------------- 关于页：中英双标 ---------------- */
+#stage .about-hero {
+  padding: 18px 16px 16px;
+  background:
+    radial-gradient(120% 80% at 12% 0%, rgba(255, 226, 176, 0.08), rgba(0, 0, 0, 0) 62%),
+    linear-gradient(180deg, rgba(255, 236, 200, 0.045), rgba(0, 0, 0, 0.16));
+  border: 1px solid rgba(214, 178, 112, 0.16);
+  border-radius: 12px;
+}
+#stage .about-brand b {
+  display: block;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #f0dcb4;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+}
+#stage .about-brand-en {
+  display: block;
+  margin-top: 3px;
+  font-size: 9.5px;
+  letter-spacing: 0.42em;
+  color: rgba(214, 178, 112, 0.66);
+}
+#stage .about-tagline {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: rgba(236, 226, 208, 0.78);
+}
+#stage .about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+#stage .about-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 178, 112, 0.24);
+  background: rgba(214, 178, 112, 0.06);
+  font-size: 11.5px;
+  color: rgba(240, 226, 200, 0.88);
+}
+#stage .about-chip i {
+  font-style: normal;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: rgba(214, 178, 112, 0.6);
+}
+#stage .support-section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(214, 178, 112, 0.14);
+}
+#stage .support-section-title span {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: rgba(238, 228, 210, 0.9);
+}
+#stage .support-section-title i {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: rgba(214, 178, 112, 0.5);
+}
+#stage .about-notes { padding: 14px 14px 10px; }
+#stage .about-notes p {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgba(230, 220, 202, 0.78);
+}
+#stage .about-notes em {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #241a0c;
+  background: linear-gradient(180deg, #ecd2a2, #c49a5a);
+}
+#stage .support-card { border-color: rgba(214, 178, 112, 0.14); }
+#stage .about-row { border-bottom-color: rgba(255, 255, 255, 0.05); }

@@ -5,6 +5,7 @@ import * as eq from "./eq.js";
 import { createPlayer } from "./player.js";
 import { nextAlbumIndex, normalizeAlbumScope } from "./queue.js";
 import { LANG_KEY, getInitialLang, translateString } from "./i18n.js";
+import { mountNameplate } from "./nameplate.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -1904,7 +1905,7 @@ function applyTheme() {
 
 // 关于页显示的版本号；打包版本由 src-tauri/tauri.conf.json 决定，桌面端再用 Tauri 的
 // getVersion() 覆盖成真实版本（浏览器预览时没有 Tauri，用这里的常量兜底）。
-const APP_VERSION = "0.3.0";
+const APP_VERSION = "0.3.1";
 
 function applyAboutInfo() {
   const desktop = !!globalThis.__TAURI__;
@@ -3011,71 +3012,69 @@ const FAV_COVER =
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
       <defs>
-        <linearGradient id="bg" x1="0.1" y1="0" x2="0.9" y2="1">
-          <stop offset="0" stop-color="#2a1220"/>
-          <stop offset="0.45" stop-color="#5e1b39"/>
-          <stop offset="1" stop-color="#b3245c"/>
-        </linearGradient>
-        <radialGradient id="glow" cx="0.3" cy="0.22" r="0.72">
-          <stop offset="0" stop-color="#ff9ec4" stop-opacity="0.55"/>
-          <stop offset="1" stop-color="#ff9ec4" stop-opacity="0"/>
+        <radialGradient id="plate" cx="0.34" cy="0.2" r="0.95">
+          <stop offset="0" stop-color="#40301c"/>
+          <stop offset="0.5" stop-color="#241a0f"/>
+          <stop offset="1" stop-color="#120c06"/>
         </radialGradient>
-        <linearGradient id="glass" x1="0.2" y1="0" x2="0.8" y2="1">
-          <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
-          <stop offset="0.5" stop-color="#ffe1ee" stop-opacity="0.22"/>
-          <stop offset="1" stop-color="#ffffff" stop-opacity="0.12"/>
+        <linearGradient id="brass" x1="0.15" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stop-color="#f2d9a6"/>
+          <stop offset="0.28" stop-color="#d3aa64"/>
+          <stop offset="0.55" stop-color="#a87c3c"/>
+          <stop offset="0.8" stop-color="#7a5622"/>
+          <stop offset="1" stop-color="#4d3515"/>
         </linearGradient>
-        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
-          <stop offset="0.45" stop-color="#ffd0e2" stop-opacity="0.25"/>
-          <stop offset="1" stop-color="#ff9ec4" stop-opacity="0.45"/>
+        <linearGradient id="rim" x1="0" y1="0" x2="0.6" y2="1">
+          <stop offset="0" stop-color="#fff0cc" stop-opacity="0.85"/>
+          <stop offset="0.5" stop-color="#c99a55" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="#3a2710" stop-opacity="0.8"/>
         </linearGradient>
-        <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="7"/>
+        <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="11" result="n"/>
+          <feColorMatrix in="n" type="saturate" values="0" result="m"/>
+          <feComponentTransfer in="m" result="g"><feFuncA type="linear" slope="0.1"/></feComponentTransfer>
+          <feComposite in="g" in2="SourceGraphic" operator="in"/>
         </filter>
-        <filter id="frost" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="n"/>
-          <feColorMatrix in="n" type="saturate" values="0" result="mono"/>
-          <feComponentTransfer in="mono" result="grain">
-            <feFuncA type="linear" slope="0.16"/>
-          </feComponentTransfer>
-          <feComposite in="grain" in2="SourceGraphic" operator="in" result="frost"/>
-          <feMerge>
-            <feMergeNode in="SourceGraphic"/>
-            <feMergeNode in="frost"/>
-          </feMerge>
+        <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000000" flood-opacity="0.55"/>
         </filter>
       </defs>
 
-      <rect width="400" height="400" fill="url(#bg)"/>
-      <rect width="400" height="400" fill="url(#glow)"/>
-
-      <!-- 心形外发光 -->
-      <path d="M200 306 C 116 244, 74 198, 74 152 C 74 114, 104 88, 138 88
-               C 166 88, 186 104, 200 126 C 214 104, 234 88, 262 88
-               C 296 88, 326 114, 326 152 C 326 198, 284 244, 200 306 Z"
-            fill="#ff6fa5" opacity="0.55" filter="url(#soft)"/>
-
-      <!-- 磨砂玻璃心 -->
-      <g filter="url(#frost)">
-        <path d="M200 300 C 120 240, 80 196, 80 152 C 80 116, 108 92, 140 92
-                 C 166 92, 186 106, 200 128 C 214 106, 234 92, 260 92
-                 C 292 92, 320 116, 320 152 C 320 196, 280 240, 200 300 Z"
-              fill="url(#glass)"/>
+      <rect width="400" height="400" fill="url(#plate)"/>
+      <!-- 车出来的同心细圈 -->
+      <g fill="none" stroke="#8a6128" stroke-opacity="0.16">
+        <circle cx="200" cy="200" r="176"/>
+        <circle cx="200" cy="200" r="168"/>
+        <circle cx="200" cy="200" r="150" stroke-opacity="0.1"/>
+        <circle cx="200" cy="200" r="142" stroke-opacity="0.08"/>
       </g>
 
-      <!-- 高光边 -->
-      <path d="M200 300 C 120 240, 80 196, 80 152 C 80 116, 108 92, 140 92
-               C 166 92, 186 106, 200 128 C 214 106, 234 92, 260 92
-               C 292 92, 320 116, 320 152 C 320 196, 280 240, 200 300 Z"
-            fill="none" stroke="url(#rim)" stroke-width="3.5"/>
+      <!-- 黄铜心：先压一道暗影，再上金属本体 -->
+      <path d="M200 306 C 118 244, 78 198, 78 152 C 78 115, 106 90, 139 90
+               C 166 90, 186 105, 200 127 C 214 105, 234 90, 261 90
+               C 294 90, 322 115, 322 152 C 322 198, 282 244, 200 306 Z"
+            fill="#1a1207" opacity="0.85" transform="translate(0,4)"/>
+      <path d="M200 302 C 118 240, 78 194, 78 148 C 78 111, 106 86, 139 86
+               C 166 86, 186 101, 200 123 C 214 101, 234 86, 261 86
+               C 294 86, 322 111, 322 148 C 322 194, 282 240, 200 302 Z"
+            fill="url(#brass)" filter="url(#drop)"/>
+      <!-- 金属上的竖向拉丝 -->
+      <path d="M200 302 C 118 240, 78 194, 78 148 C 78 111, 106 86, 139 86
+               C 166 86, 186 101, 200 123 C 214 101, 234 86, 261 86
+               C 294 86, 322 111, 322 148 C 322 194, 282 240, 200 302 Z"
+            fill="url(#brass)" filter="url(#grain)" opacity="0.5"/>
+      <!-- 高光边与内阴影，做出浮雕感 -->
+      <path d="M200 302 C 118 240, 78 194, 78 148 C 78 111, 106 86, 139 86
+               C 166 86, 186 101, 200 123 C 214 101, 234 86, 261 86
+               C 294 86, 322 111, 322 148 C 322 194, 282 240, 200 302 Z"
+            fill="none" stroke="url(#rim)" stroke-width="2.4"/>
+      <path d="M200 296 C 122 236, 84 192, 84 148 C 84 114, 110 91, 139 91
+               C 164 91, 183 105, 196 126" fill="none" stroke="#fff3d4" stroke-opacity="0.4" stroke-width="2"/>
 
-      <!-- 左上玻璃反光 -->
-      <path d="M150 118 C 128 128, 112 146, 106 166 C 118 142, 134 126, 156 118 Z"
-            fill="#ffffff" opacity="0.6"/>
-
-      <text x="200" y="352" text-anchor="middle" font-family="Segoe UI, sans-serif"
-            font-size="19" letter-spacing="4" fill="#ffffff" opacity="0.75">MY FAVORITES</text>
+      <text x="200" y="352" text-anchor="middle" font-family="Georgia, Segoe UI, serif"
+            font-size="17" letter-spacing="7" fill="#d8b676" fill-opacity="0.8">MY FAVORITES</text>
+      <text x="200" y="371" text-anchor="middle" font-family="Segoe UI, sans-serif"
+            font-size="9.5" letter-spacing="4" fill="#b08c50" fill-opacity="0.55">LACQUER MUSIC</text>
     </svg>`,
   );
 
@@ -5348,7 +5347,7 @@ function renderMine() {
     if (!top.length) {
       const li = document.createElement("li");
       li.style.color = "#65696f";
-      li.textContent = "还没有播放记录";
+      li.textContent = "还没有收听记录";
       rank.appendChild(li);
     }
     top.forEach(([k, n], i) => {
@@ -7198,6 +7197,7 @@ setLanguage(S.lang, { silent: true });
   applyAboutInfo();
   S.settings = (await bridge.settings?.()) || {};
   S.gpuAccel = S.settings.gpu_accel !== false;
+  mountNameplate({ bridge, settings: S.settings });
   updateGpuAccelButton();
 
   applyAlbumEdits(); // 名称 / 封面 / 唱片颜色 / 曲目顺序

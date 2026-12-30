@@ -1,16 +1,19 @@
 # Privacy
 
-StefMusic is local-first. It does not include telemetry, analytics or an account
+LacquerMusic 是本地优先的应用：不做遥测、不做统计上报、没有账号系统。
+
+LacquerMusic is local-first. It does not include telemetry, analytics or an account
+system. It does not include telemetry, analytics or an account
 system.
 
 ## Local data
 
 Depending on the build, data is stored in one of these locations:
 
-- Portable Windows build: next to `StefMusic.exe`
-- Installed Windows build: `%LOCALAPPDATA%\StefMusic`
-- macOS: `~/Library/Application Support/StefMusic`
-- Linux: `$XDG_DATA_HOME/StefMusic` or `~/.local/share/StefMusic`
+- Portable Windows build: next to `LacquerMusic.exe`
+- Installed Windows build: `%LOCALAPPDATA%\com.missyoubye.lacquer`
+- macOS: `~/Library/Application Support/com.missyoubye.lacquer`
+- Linux: `$XDG_DATA_HOME/com.missyoubye.lacquer` or `~/.local/share/com.missyoubye.lacquer`
 
 This includes:
 
@@ -38,14 +41,13 @@ embedded lyrics.
 
 ## External links
 
-The About page links to GitHub (repository, upstream project, this privacy note
-and the changelog). Opening a link uses the system browser. The app does not run
+The About page links to GitHub (the repository, this privacy note and the changelog). Opening a link uses the system browser. The app does not run
 a web server or expose your library to the network.
 
 ## Deletion
 
-To remove local app data, close StefMusic and delete the relevant
-`%LOCALAPPDATA%\StefMusic` or portable data directory. Uninstalling the
+To remove local app data, close LacquerMusic and delete the relevant
+`%LOCALAPPDATA%\com.missyoubye.lacquer` or portable data directory. Uninstalling the
 application does not automatically delete user data.
 
 ## Contact

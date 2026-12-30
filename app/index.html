@@ -66,8 +66,10 @@
             <div class="elbow">
               <div class="headshell">
                 <span class="cartridge"></span>
+                <span class="cantilever"></span>
                 <span class="stylus"></span>
               </div>
+              <span class="finger-lift"></span>
             </div>
           </div>
         </div>
@@ -211,23 +213,23 @@
       <aside class="mine-panel" id="minePanel" hidden>
         <div class="mine-pages">
           <section class="mine-page is-on" data-page="stats">
-            <div class="mine-title">统计</div>
+            <div class="mine-title">收听概览</div>
             <div class="mine-cards">
-              <div class="mine-card"><b id="stToday">0</b><span>今日播放</span></div>
-              <div class="mine-card"><b id="stWeek">0</b><span>本周播放</span></div>
-              <div class="mine-card"><b id="stMonth">0</b><span>本月播放</span></div>
-              <div class="mine-card"><b id="stYear">0</b><span>本年播放</span></div>
+              <div class="mine-card"><b id="stToday">0</b><span>今日收听</span></div>
+              <div class="mine-card"><b id="stWeek">0</b><span>本周收听</span></div>
+              <div class="mine-card"><b id="stMonth">0</b><span>本月收听</span></div>
+              <div class="mine-card"><b id="stYear">0</b><span>本年收听</span></div>
             </div>
             <div class="mine-chart-head">
-              <div class="mine-sub">播放统计</div>
+              <div class="mine-sub">收听时长</div>
               <select class="mine-select" id="stRange">
                 <option value="week">本周</option>
                 <option value="year">本年</option>
-                <option value="years">近年</option>
+                <option value="years">历年</option>
               </select>
             </div>
             <div class="mine-bars" id="stBars"></div>
-            <div class="mine-sub">播放次数排行</div>
+            <div class="mine-sub">最常播放</div>
             <ol class="mine-rank" id="stRank"></ol>
           </section>
 
@@ -425,7 +427,7 @@
                 <div><kbd>R</kbd><span>单曲 / 列表循环</span></div>
                 <div><kbd>Shift</kbd><span>+ WASD / Space 仍调音量、进度、播放</span></div>
                 <div class="sc-sep"><span>我的 / 编辑页</span></div>
-                <div><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><span>我的界面：统计 / 设置 / 关于</span></div>
+                <div><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><span>我的界面：收听概览 / 设置 / 关于</span></div>
                 <div><kbd>任意键</kbd><span>退出我的 / 抽屉 / 取消编辑</span></div>
               </div>
             </details>
@@ -433,26 +435,41 @@
 
           <section class="mine-page" data-page="about">
             <div class="mine-title">关于本软件</div>
-            <p class="mine-text">LacquerMusic · 漆木唱盘</p>
+            <p class="mine-text">LacquerMusic · 漆音</p>
 
             <div class="support-card about-hero">
-              <div class="support-card-head">
+              <div class="about-brand">
                 <b>LacquerMusic</b>
-                <span id="aboutVersion">v0.3.0</span>
+                <span class="about-brand-en">LACQUER · MUSIC</span>
               </div>
-              <p>本地优先的黑胶唱机式桌面播放器。胡桃木机壳、黄铜嵌线与刻纹控件；直臂配圆盘唱头，点阵屏与扇形歌词；专辑按抽屉归置，可按抽屉顺序续播。</p>
+              <p class="about-tagline">本地优先的黑胶唱机式播放器 · 底层按本项目重写，机壳材质逐像素新绘</p>
+              <div class="about-chips">
+                <span class="about-chip">胡桃木<i>WALNUT</i></span>
+                <span class="about-chip">石墨<i>GRAPHITE</i></span>
+                <span class="about-chip">拉丝铝<i>ALUMINIUM</i></span>
+                <span class="about-chip">零构建<i>ZERO-BUILD</i></span>
+              </div>
             </div>
 
-            <div class="support-section-title">运行信息</div>
+            <div class="support-section-title"><span>这一版做了什么</span><i>WHAT'S NEW</i></div>
+            <div class="support-card about-notes">
+              <p><em>布局</em>面板重定为 364×740，控件按 24px 基线重新锚点，唱盘缩至 596、唱臂左移让出净空。</p>
+              <p><em>铭牌</em>下沿多了可编辑的暗刻铜字，回车落盘，三套皮肤各自配色。</p>
+              <p><em>收听概览</em>统计页更名，卡片统一为收听时长，柱状图磨成了凹槽频谱柱。</p>
+              <p><em>曲库</em>演示曲目与清单一一对应，静态托管没有扫描接口时自动回落到内置曲库。</p>
+            </div>
+
+            <div class="support-section-title"><span>运行信息</span><i>RUNTIME</i></div>
             <div class="support-card about-info">
-              <div class="about-row"><span>应用版本</span><b id="aboutVersionLine">v0.3.0</b></div>
+              <div class="about-row"><span>应用版本</span><b id="aboutVersionLine">v0.3.1</b></div>
               <div class="about-row"><span>运行环境</span><b id="aboutRuntime">Tauri 2 · WebView2</b></div>
               <div class="about-row"><span>界面技术</span><b>零构建 · HTML / CSS / ES Module</b></div>
               <div class="about-row"><span>音频引擎</span><b>Rust · Web Audio</b></div>
+              <div class="about-row"><span>内置曲目</span><b>12 首 · 4 张曲集</b></div>
               <div class="about-row"><span>开源许可</span><b>MIT</b></div>
             </div>
 
-            <div class="support-section-title">链接</div>
+            <div class="support-section-title"><span>链接</span><i>LINKS</i></div>
             <div class="support-links">
               <a class="support-link" href="https://github.com/missyoubye/LacquerMusic" data-external="https://github.com/missyoubye/LacquerMusic">
                 <span>源码仓库</span><span>↗</span>
@@ -462,20 +479,20 @@
               <span>复制仓库链接</span><span>⧉</span>
             </button>
 
-            <div class="support-section-title" id="aboutRewardTitle" hidden>赞赏支持</div>
+            <div class="support-section-title" id="aboutRewardTitle" hidden><span>赞赏支持</span><i>SUPPORT</i></div>
             <div class="support-card about-reward" id="aboutReward" hidden>
               <img class="about-reward-img" id="aboutRewardImg" alt="微信赞赏码" />
               <p class="about-reward-tip">如果这个播放器帮到了你，可以扫码请作者喝一杯；赞赏完全自愿，不影响任何功能。</p>
             </div>
 
-            <p class="support-foot">界面与代码由 missyoubye 维护；拟物唱机的原始设计出自 Stefaniio 的开源项目（MIT），在此致谢。歌词、曲库与界面偏好默认保存在本机；启用在线歌词时，仅把当前歌曲的歌名和歌手发送给所选歌词服务。</p>
-            <p class="support-meta" id="aboutMeta">LacquerMusic v0.3.0 · Tauri 2 · MIT License</p>
+            <p class="support-foot">界面与代码由 missyoubye 维护。曲库、封面、歌词与偏好默认只存在本机；启用在线歌词时，才把当前歌名与歌手发给所选歌词服务。</p>
+            <p class="support-meta" id="aboutMeta">LacquerMusic v0.3.1 · Tauri 2 · MIT License</p>
           </section>
         </div>
 
         <div class="mine-switch" id="mineSwitch">
           <span class="mine-knob" id="mineKnob"></span>
-          <button class="is-on" data-page="stats"><span>统计</span></button>
+          <button class="is-on" data-page="stats"><span>收听概览</span></button>
           <button data-page="settings"><span>设置</span></button>
           <button data-page="about"><span>关于</span></button>
         </div>
@@ -581,6 +598,12 @@
         <button class="round-sm btn-quick" id="btnNewAlbum" title="编辑当前专辑 (V)">
           <span class="ico" data-icon="pencil"></span>
         </button>
+      </div>
+
+      <!-- 铭牌签名：刻在机身下沿，单击可改 -->
+      <div class="nameplate" id="nameplate" title="单击刻字">
+        <span class="np-text" id="npText" data-placeholder="点此留下你的签名"></span>
+        <span class="np-tip" id="npTip">单击可刻字</span>
       </div>
 
       <div class="toast" id="toast" hidden></div>

@@ -74,14 +74,8 @@ function parseName(file) {
 
 async function buildLibrary() {
   const sources = [];
-  const demo = await walk(DEMO_AUDIO);
-  demo.forEach((f, i) =>
-    sources.push({
-      file: f,
-      cover: join(DEMO_COVERS, `${String(i + 1).padStart(2, "0")}.webp`),
-      album: `Demo · ${Math.floor(i / 4) + 1}`,
-    }),
-  );
+  // 内置演示曲目的标题/艺人/曲集由 app/src/bridge.js 的 DEMO 清单负责，
+  // 这里只扫描“用户指定的音乐目录”，避免两处清单口径不一致。
   if (MUSIC_DIR) {
     const user = await walk(MUSIC_DIR);
     user.forEach((f) => sources.push({ file: f, cover: null, album: "本地曲库" }));

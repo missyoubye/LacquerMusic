@@ -1,7 +1,7 @@
 """
 生成演示用音频与封面（无外部依赖，只用到 numpy + Pillow）。
 产物：
-  app/assets/demo/audio/*.wav   16-bit 单声道 44.1k
+  app/assets/demo/audio/*.wav   16-bit 单声道 22.05k
   app/assets/demo/covers/*.webp 600x600 抽象封面
 """
 import os
@@ -15,7 +15,7 @@ COVER_DIR = os.path.join(ROOT, "app", "assets", "demo", "covers")
 os.makedirs(AUDIO_DIR, exist_ok=True)
 os.makedirs(COVER_DIR, exist_ok=True)
 
-SR = 44100
+SR = 22050
 
 
 def adsr(n, a=0.08, d=0.12, s=0.7, r=0.35):
@@ -83,23 +83,25 @@ def build(prog, bars=8, bpm=84, seed=0, pad=True):
     return out
 
 
+ARTIST = "漆木工坊"
+
 TRACKS = [
-    ("05 - Neon Lake.wav", ["Am", "F", "C", "G"], 84, 1),
-    ("07 - Paper Moon.wav", ["Dm", "Am", "Em", "G"], 76, 2),
-    ("09 - Static Bloom.wav", ["A", "E", "F", "C"], 92, 3),
-    ("11 - Cold Signal.wav", ["Em", "C", "G", "Dm"], 88, 4),
-    ("13 - Glass Avenue.wav", ["F", "C", "Dm", "Am"], 72, 5),
-    ("15 - Slow Comet.wav", ["Am", "Em", "F", "G"], 64, 6),
-    ("17 - Velvet Static.wav", ["Dm", "G", "C", "Am"], 96, 7),
-    ("19 - Blue Hour.wav", ["C", "Am", "F", "G"], 70, 8),
-    ("21 - Iron Garden.wav", ["Em", "A", "Dm", "E"], 90, 9),
-    ("23 - Last Tram.wav", ["Am", "Dm", "E", "Am"], 78, 10),
-    ("25 - Salt Water.wav", ["F", "Dm", "C", "Am"], 68, 11),
-    ("27 - Midnight Fabric.wav", ["G", "Em", "C", "Dm"], 82, 12),
+    ("01-resin-glow.wav", "松脂微光", "木纹集", ["Am", "F", "C", "G"], 82, 1),
+    ("02-grain-lamplight.wav", "灯下木纹", "木纹集", ["Dm", "Am", "Em", "G"], 74, 2),
+    ("03-sawdust-light.wav", "木屑与光", "木纹集", ["C", "Am", "F", "G"], 88, 3),
+    ("04-rain-on-lacquer.wav", "雨落漆盘", "雨漆", ["Em", "C", "G", "Dm"], 70, 4),
+    ("05-eaves-drip.wav", "屋檐滴水", "雨漆", ["F", "C", "Dm", "Am"], 66, 5),
+    ("06-umber-sky.wav", "深褐天空", "雨漆", ["Am", "Em", "F", "G"], 62, 6),
+    ("07-brass-needle.wav", "铜针与尘", "针与尘", ["Dm", "G", "C", "Am"], 92, 7),
+    ("08-slow-dusk.wav", "慢速黄昏", "针与尘", ["C", "Am", "F", "G"], 68, 8),
+    ("09-still-platter.wav", "静止的转盘", "针与尘", ["Em", "A", "Dm", "E"], 58, 9),
+    ("10-alley-echo.wav", "旧巷回声", "归零", ["Am", "Dm", "E", "Am"], 76, 10),
+    ("11-midnight-etch.wav", "午夜刻痕", "归零", ["F", "Dm", "C", "Am"], 84, 11),
+    ("12-return-to-zero.wav", "归零", "归零", ["G", "Em", "C", "Dm"], 64, 12),
 ]
 
-for i, (fname, prog, bpm, seed) in enumerate(TRACKS):
-    sig = build(prog, bars=8, bpm=bpm, seed=seed)
+for i, (fname, title, album, prog, bpm, seed) in enumerate(TRACKS):
+    sig = build(prog, bars=6, bpm=bpm, seed=seed)
     pcm = np.clip(sig * 32767, -32768, 32767).astype("<i2")
     path = os.path.join(AUDIO_DIR, fname)
     with wave.open(path, "wb") as w:
@@ -107,7 +109,7 @@ for i, (fname, prog, bpm, seed) in enumerate(TRACKS):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
-    print("audio", fname, round(len(sig) / SR, 2), "s")
+    print("audio", fname, title, round(len(sig) / SR, 2), "s")
 
 
 def cover(idx, c1, c2, accent):
@@ -146,16 +148,16 @@ def cover(idx, c1, c2, accent):
     print("cover", path)
 
 
-cover(0, (18, 30, 48), (88, 120, 150), (30, 70, 110))
-cover(1, (58, 34, 26), (140, 96, 60), (120, 60, 40))
-cover(2, (26, 34, 30), (96, 120, 100), (40, 90, 70))
-cover(3, (30, 26, 44), (110, 96, 140), (70, 50, 120))
-cover(4, (44, 22, 30), (140, 90, 110), (120, 40, 70))
-cover(5, (20, 32, 36), (86, 116, 120), (30, 90, 95))
-cover(6, (40, 34, 20), (140, 124, 84), (120, 95, 40))
-cover(7, (24, 28, 42), (96, 108, 138), (45, 65, 120))
-cover(8, (34, 30, 26), (124, 112, 100), (95, 80, 60))
-cover(9, (22, 26, 28), (92, 102, 108), (45, 60, 70))
-cover(10, (28, 34, 40), (104, 124, 140), (40, 80, 110))
-cover(11, (36, 24, 34), (128, 96, 120), (95, 45, 85))
+cover(0, (34, 22, 12), (96, 64, 34), (150, 104, 52))
+cover(1, (40, 26, 14), (110, 76, 40), (170, 126, 66))
+cover(2, (30, 20, 12), (88, 62, 38), (132, 96, 54))
+cover(3, (26, 28, 24), (72, 84, 70), (108, 132, 100))
+cover(4, (22, 26, 24), (66, 78, 68), (96, 120, 92))
+cover(5, (30, 24, 18), (92, 76, 54), (140, 108, 70))
+cover(6, (36, 28, 16), (118, 90, 52), (176, 134, 74))
+cover(7, (34, 26, 18), (104, 82, 54), (158, 118, 68))
+cover(8, (28, 24, 20), (84, 76, 64), (124, 108, 86))
+cover(9, (32, 22, 16), (98, 70, 46), (156, 108, 62))
+cover(10, (24, 20, 16), (74, 64, 50), (112, 96, 70))
+cover(11, (38, 24, 14), (112, 72, 40), (178, 128, 64))
 print("done")

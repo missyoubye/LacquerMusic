@@ -1,8 +1,8 @@
 [package]
 name = "stefmusic"
-version = "0.3.0"
+version = "0.3.1"
 description = "LacquerMusic - 拟物黑胶本地音乐播放器"
-authors = ["Stefanie"]
+authors = ["missyoubye"]
 edition = "2021"
 rust-version = "1.77"
 
