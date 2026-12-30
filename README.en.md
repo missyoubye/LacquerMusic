@@ -49,7 +49,7 @@ The right-hand panel is one continuous control axis: dot display → knurled vol
 | Equalizer | Immersive fullscreen |
 | --- | --- |
 | [![Equalizer](docs/screenshots/eq.jpg)](docs/screenshots/eq.jpg) | [![Fullscreen](docs/screenshots/fullscreen.jpg)](docs/screenshots/fullscreen.jpg) |
-| Eight bands, band 0 is pass-through, the other three store three presets | Every frame disappears and the chassis sits flush with the window — a desktop object |
+| Eight bands, band 0 is pass-through, the other three store three presets | Native window fullscreen with the chassis material extended: wood or brushed metal covers the whole screen, the chassis outline disappears and the controls float on it |
 
 ### The signature nameplate
 
@@ -58,6 +58,18 @@ Along the lower deck runs a 596×72 brass plate, exactly as wide as the platter 
 - **Editable**: click the plate to engrave, `Enter` saves, `Esc` cancels, 24 characters max; clearing it restores the default line. The signature is persisted with the settings and survives a skin switch.
 - **Width follows the text**: spacing and size tighten as the line grows, so it never crowds the groove.
 - **Engraved, not pasted**: each skin carries its own metal colour and shadow direction — bright-cut on deep walnut, cooler on star ink gold, a deep deboss on frosted silver.
+
+### Fullscreen is one slab, not a blurred cover collage
+
+Press `F` (or the small key on the lower right) and the window goes native fullscreen, after which **the current skin's material is extended across the whole screen**:
+
+- Deep walnut becomes one continuous wood grain, star ink gold one graphite sheet, frosted silver one brushed aluminium panel — grain runs to the very edges while the chassis frame, corner radius and drop shadow all step aside, so there is no "machine inside a window" boundary
+- Platter and panel scale up to fill the screen height (the 1200×868 layout is scaled by height); on a wider screen the extra space at the sides is the same material, not empty padding and not a blurred backdrop
+- The chassis's fine grain layer moves up to cover the full screen, and the lighting keeps the chassis's diagonal highlight, so no seam shows on any skin
+
+| Fullscreen · deep walnut |
+| --- |
+| [![Fullscreen](docs/screenshots/fullscreen.jpg)](docs/screenshots/fullscreen.jpg) |
 
 ### The waveform sits inside the plate
 

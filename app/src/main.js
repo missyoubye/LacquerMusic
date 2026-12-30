@@ -252,9 +252,8 @@ function viewportSize() {
 
 function fitStage() {
   const { w, h } = viewportSize();
-  // 全屏时四周留出一点冗余，让封面模糊底透出来
-  const pad = document.body.classList.contains("is-fs") ? 0.92 : 1;
-  const s = Math.min((w * pad) / 1200, (h * pad) / 868);
+  // 全屏时铺满整屏，两侧空白交给机壳材质延展层补齐
+  const s = Math.min(w / 1200, h / 868);
   const ox = (w - 1200 * s) / 2;
   const oy = (h - 868 * s) / 2;
   stage.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
@@ -263,101 +262,10 @@ window.addEventListener("resize", fitStage);
 window.visualViewport?.addEventListener("resize", fitStage);
 
 /* ---------------- 沉浸全屏 ----------------
- * 页面全屏 + 四周留白 + 所有专辑封面拼贴成高斯模糊底。
- * 封面不足 12 张时用内置演示封面补足。 */
-const FS_W = 720;
-const FS_H = 405;
-
-const demoCovers = () =>
-  Array.from({ length: 12 }, (_, i) =>
-    new URL(`../assets/demo/covers/${String(i + 1).padStart(2, "0")}.webp`, import.meta.url).href,
-  );
-
-function loadCover(src) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
-    img.src = coverThumb(src, 512);
-  });
-}
-
-async function renderFsBackdrop() {
-  const canvas = $("#fsBackdrop");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  canvas.width = FS_W;
-  canvas.height = FS_H;
-
-  const demo = demoCovers();
-  const user = [...new Set(S.albums.map((a) => a.cover).filter(Boolean))];
-  let pool = [...user];
-  // 用户的专辑封面不够，就补内置封面
-  for (let i = 0; pool.length < 12; i++) pool.push(demo[i % demo.length]);
-  if (pool.length > 24) {
-    pool = Array.from({ length: 24 }, (_, i) => pool[Math.floor((i * pool.length) / 24)]);
-  }
-
-  const imgs = (await Promise.all(pool.map(loadCover))).filter(Boolean);
-  const off = document.createElement("canvas");
-  off.width = FS_W;
-  off.height = FS_H;
-  const o = off.getContext("2d");
-  o.fillStyle = "#0b0b0e";
-  o.fillRect(0, 0, FS_W, FS_H);
-
-  const cols = 6;
-  const rows = 4;
-  const tw = FS_W / cols;
-  const th = FS_H / rows;
-  if (imgs.length) {
-    for (let i = 0; i < cols * rows; i++) {
-      const img = imgs[i % imgs.length];
-      const c = i % cols;
-      const r = Math.floor(i / cols);
-      const scale = Math.max(tw / img.width, th / img.height) * 1.15;
-      const dw = img.width * scale;
-      const dh = img.height * scale;
-      o.drawImage(img, c * tw + (tw - dw) / 2, r * th + (th - dh) / 2, dw, dh);
-    }
-  } else {
-    const g = o.createLinearGradient(0, 0, FS_W, FS_H);
-    g.addColorStop(0, "#2a1b2f");
-    g.addColorStop(1, "#0a1016");
-    o.fillStyle = g;
-    o.fillRect(0, 0, FS_W, FS_H);
-  }
-
-  o.fillStyle = "rgba(6, 7, 10, 0.18)";
-  o.fillRect(0, 0, FS_W, FS_H);
-
-  // 先拼贴，再一次性高斯模糊（只算一次，不做实时 filter）
-  ctx.fillStyle = "#08080a";
-  ctx.fillRect(0, 0, FS_W, FS_H);
-  ctx.filter = "blur(10px) saturate(1.3) brightness(1.02)";
-  ctx.drawImage(off, 0, 0);
-  ctx.filter = "none";
-
-  const shade = ctx.createLinearGradient(0, 0, 0, FS_H);
-  shade.addColorStop(0, "rgba(0, 0, 0, 0.08)");
-  shade.addColorStop(0.55, "rgba(0, 0, 0, 0.14)");
-  shade.addColorStop(1, "rgba(0, 0, 0, 0.46)");
-  ctx.fillStyle = shade;
-  ctx.fillRect(0, 0, FS_W, FS_H);
-
-  const sheen = ctx.createLinearGradient(0, 0, FS_W, FS_H);
-  sheen.addColorStop(0, "rgba(255, 255, 255, 0.05)");
-  sheen.addColorStop(0.45, "rgba(255, 255, 255, 0)");
-  sheen.addColorStop(1, "rgba(255, 255, 255, 0.025)");
-  ctx.fillStyle = sheen;
-  ctx.fillRect(0, 0, FS_W, FS_H);
-}
-
+ * 原生窗口全屏 + 机壳材质延展到屏幕四边：整屏是一块连续的木头，
+ * 不再用专辑封面拼贴成模糊底。 */
 function setFsMode(on) {
   document.body.classList.toggle("is-fs", on);
-  if (on) renderFsBackdrop();
   requestAnimationFrame(fitStage);
   // WebView2 的全屏尺寸要晚一两帧才稳定
   setTimeout(fitStage, 120);

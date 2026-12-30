@@ -4,6 +4,13 @@
 
 Second pass on the 0.3.0 chassis: layout, type, materials and copy.
 
+- **Fullscreen**: native window fullscreen now extends the current skin's
+  material across the whole screen (wood / graphite / brushed metal) instead of
+  a blurred album-cover collage — the chassis frame, corner radius and shadow
+  step aside and the 1200×868 layout fills the screen height, so the extra space
+  on a wider screen is the same material. The chassis grain layer moved to a
+  full-screen layer so no seam shows; the nameplate and mini keys are no longer
+  faded out in fullscreen.
 - **Skin names**: the three themes now read 深胡桃 / 星墨金 / 雪花砂
   (deep walnut / star ink gold / frosted silver) in the settings list and the
   about chips, with matching i18n entries.
