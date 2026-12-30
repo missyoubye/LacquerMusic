@@ -72,7 +72,7 @@ LacquerMusic 是一个本地优先的桌面音乐播放器，机壳做成一台�
 | 统计口径含混 | 「今日播放 / 本周播放」读着像次数，其实是时长；柱状图还是通用橙色方块 | 更名**听痕**，四张卡片统一为收听时长，柱状图改为**凹槽频谱柱**：磨出来的深槽 + 黄铜液面 |
 | 唱针太平淡 | 臂头就一枚灰点，看不出是唱头 | 重建唱头：钛壳壳体 + 黄铜唱头本体 + 两颗固定螺丝 + 发丝级针杆与白光针尖 + 侧向指拨杆 |
 | 「我的喜欢」跳色 | 粉色玻璃心贴在胡桃木上，像另一个 App 的封面 | 换暗黄铜铭牌：压出的浮雕心、拉丝金属、车削细圈 |
-| 逐字歌词露标签 | 一行多个时间标签只剥掉第一个，`[ar:]` 一类元信息被当正文画在盘面上 | 解析层重写：循环剥离行首全部时间标签、跳过元信息、全局剥离行内标签，逐字行先合并成整行再排版 |
+| 逐字歌词露标签 | 一行多个时间标签只剥掉第一个，`[ar:]` 一类元信息被当正文画在盘面上 | 本项目自研的解析层：循环剥离行首全部时间标签、跳过元信息、全局剥离行内标签，逐字行先合并成整行再排版 |
 
 ---
 
@@ -80,38 +80,40 @@ LacquerMusic 是一个本地优先的桌面音乐播放器，机壳做成一台�
 
 ### 逐字歌词解析
 
-- 重写 `app/src/lyrics.js` 的解析入口 `parseLrc`：**循环**剥离行首的全部时间标签（一行挂多个时间戳不再漏掉），跳过 `[ar:]` `[ti:]` `[al:]` `[by:]` 等元信息行，并对行内标签做全局剥离。
-- 新增 `parseLyricText` / `mergeCharLines` / `stripYrcMarks`：把逐字（YRC 一类）行按时间轴**合并成整行**再参与排版，清掉逐字标记，使同一首歌在整行 LRC 与逐字歌词两种输入下显示一致。
-- 接入点只有 `app/src/main.js` 两处（引入新解析器、替换原调用）。修掉的是此前把时间标签当正文渲染到盘面上的问题。
+歌词解析器由本项目自己设计并写入 `app/src/lyrics.js`：
+
+- 解析入口 `parseLrc`：**循环**剥离行首的全部时间标签（一行挂多个时间戳不再漏掉），跳过 `[ar:]` `[ti:]` `[al:]` `[by:]` 等元信息行，并对行内标签做全局剥离。
+- `parseLyricText` / `mergeCharLines` / `stripYrcMarks` 三件套：把逐字（YRC 一类）行按时间轴**合并成整行**再参与排版，清掉逐字标记，使同一首歌在整行 LRC 与逐字歌词两种输入下显示一致。
+- 展示侧只由 `app/src/main.js` 调用这套解析器，时间标签当正文渲染的问题不再出现。
 
 ### Windows 系统媒体控制（SMTC）
 
-- 新增 `src-tauri/src/smtc.rs`，整模块以 `#[cfg(windows)]` 包裹，macOS 与 Linux 构建不受影响；`Cargo.toml` 引入 `windows = "0.59"`。
+- 本项目自己写的媒体控制模块 `src-tauri/src/smtc.rs`，整模块以 `#[cfg(windows)]` 包裹，macOS 与 Linux 构建不受影响；`Cargo.toml` 引入 `windows = "0.59"`。
 - 把标题、歌手、专辑、封面、进度与播放状态推送到系统媒体卡片（锁屏、音量面板、任务栏缩略图），并接收系统媒体键回调。
 - 系统侧的播放 / 暂停、上一曲 / 下一曲已接通；快进 / 快退按钮**主动禁用**，避免与播放器自身的 seek 逻辑冲突。
-- 取消 `CommandManager` 的自动接管，四个命令强制「始终启用」，`ButtonPressed` 与命令事件**双通路订阅**，同名按键 250ms 去重。新增 `src-tauri/capabilities/default.json` 开放事件权限。
+- 自行接管 `CommandManager`（不再让系统默认逻辑自动接管），四个命令强制「始终启用」，`ButtonPressed` 与命令事件**双通路订阅**，同名按键 250ms 去重；事件权限由本项目自己的 `src-tauri/capabilities/default.json` 声明。
 
 ### 封面自动补全与缓存
 
 - 仅在歌曲**完全没有封面**（内嵌与同目录图片都没有）时才发起抓取；命中内嵌封面的曲目在入口直接返回，不发请求、不覆盖已有封面。封面源跟随歌词源，国内优先。
-- 后端新增下载命令，把抓到的图写入本地缓存，同一首歌抓一次长期复用。设置项「在线封面」默认「仅缺失时自动补全」，可改为关闭。
+- 后端由本项目写入一条下载命令，把抓到的图落到本地缓存，同一首歌抓一次长期复用。设置项「在线封面」默认「仅缺失时自动补全」，可改为关闭。
 - 缓存目录默认为安装目录下的 `cover-cache`：安装钩子 `src-tauri/windows/hooks.nsh` 为该目录授予普通用户写权限，即使装到 `Program Files` 也能写入。
-- 设置页新增「封面缓存位置」，显示实际生效路径，可「选择…」指向其它文件夹或「恢复默认」。缓存文件按**路径哈希**命名（16 位十六进制 + `.img`），格式靠文件头判断；删掉整个目录即可清空重抓。
+- 设置页由本项目加上「封面缓存位置」一项，显示实际生效路径，可「选择…」指向其它文件夹或「恢复默认」。缓存文件按**路径哈希**命名（16 位十六进制 + `.img`），格式靠文件头判断；删掉整个目录即可清空重抓。
 
 ### Windows 打包自动化
 
-- 新增 `.github/workflows/windows.yml`：在 Windows runner 上调用 Tauri 官方 CLI，命令为 `npx --yes @tauri-apps/cli@2 build --bundles nsis`，产出 NSIS 安装包与免安装 exe，并作为 Actions 工件上传。
+- 打包流水线由本项目自己写在 `.github/workflows/windows.yml`：在 Windows runner 上调用 Tauri 官方 CLI，命令为 `npx --yes @tauri-apps/cli@2 build --bundles nsis`，产出 NSIS 安装包与免安装 exe，并作为 Actions 工件上传。
 - 目前未做代码签名，首次安装时系统会给出提示。
 
 ### 涉及文件
 
-| 模块 | 文件 |
+| 模块 | 本项目落地文件 |
 | --- | --- |
-| 歌词 | `app/src/lyrics.js`（解析重写）、`app/src/main.js`（接入） |
+| 歌词 | `app/src/lyrics.js`（本项目自研解析器）、`app/src/main.js`（展示侧调用） |
 | 封面 | `app/src/bridge.js`（下载接口）、`app/src/main.js`（自动补全与设置联动）、`app/index.html`、`app/styles/views.css`（设置项） |
-| 后端 | `src-tauri/src/lib.rs`（下载命令与缓存目录）、`src-tauri/src/smtc.rs`（新增）、`src-tauri/Cargo.toml` 与 `Cargo.lock`（`ureq`、`windows` 依赖） |
-| 打包 | `.github/workflows/windows.yml`（新增）、`src-tauri/tauri.conf.json`、`src-tauri/windows/hooks.nsh`（新增，安装授权） |
-| 权限 | `src-tauri/capabilities/default.json`（新增，事件权限） |
+| 后端 | `src-tauri/src/lib.rs`（下载命令与缓存目录）、`src-tauri/src/smtc.rs`（自行编写的系统媒体控制）、`src-tauri/Cargo.toml` 与 `Cargo.lock`（`ureq`、`windows` 依赖） |
+| 打包 | `.github/workflows/windows.yml`（自行编写）、`src-tauri/tauri.conf.json`、`src-tauri/windows/hooks.nsh`（自行编写，安装授权） |
+| 权限 | `src-tauri/capabilities/default.json`（自行声明，事件权限） |
 | 图标 | `src-tauri/icons/*` |
 
 ### 验证
