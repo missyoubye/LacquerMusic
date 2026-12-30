@@ -790,7 +790,7 @@
   background: linear-gradient(180deg, #ffe3b6, #b06b1c);
   box-shadow: 0 0 12px rgba(217, 138, 53, 0.8);
   pointer-events: none;
-  transform: translateX(calc(var(--pr, 0) * 210px - 2px));
+  transform: translateX(calc(var(--pr, 0) * 208px - 2px));
 }
 
 /* 闊抽噺鎺ㄥ瓙锛氳建閬?x 1118..1142锛寉 385..805 */

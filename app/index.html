@@ -601,6 +601,13 @@
         </button>
       </div>
 
+      <!-- 烫金印章：压在铭牌右端的空白处，中间版本号由 APP_VERSION 写入 -->
+      <div class="seal" aria-hidden="true">
+        <i class="seal-rings"></i>
+        <span class="seal-ver" id="sealVer">0.3.1</span>
+        <span class="seal-hr">HI-RES</span>
+      </div>
+
       <!-- 铭牌签名：刻在机身下沿，单击可改 -->
       <div class="nameplate" id="nameplate" title="单击刻字">
         <div class="np-wave" id="npWave" aria-hidden="true"></div>
@@ -608,8 +615,6 @@
         <span class="np-tip" id="npTip">单击可刻字</span>
       </div>
 
-      <!-- 暗金音符：烫印在机身右下空白处 -->
-      <span class="np-note" aria-hidden="true"></span>
 
       <div class="toast" id="toast" hidden></div>
     </div>

@@ -7,6 +7,9 @@ The whole stack is written and tuned for this project; every material on the cha
 
 `Tauri 2` · `Zero-build · ES Modules` · `Windows / macOS / Linux` · `12 built-in tracks` · `MIT`
 
+[![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-README-b98d4a?style=for-the-badge&labelColor=2b1d12)](README.md)
+[![English](https://img.shields.io/badge/English-CURRENT-b98d4a?style=for-the-badge&labelColor=2b1d12)](README.en.md)
+
 </div>
 
 ---
@@ -17,7 +20,29 @@ LacquerMusic is a local-first desktop music player shaped like a physical turnta
 
 - **Works offline.** Library, covers, lyrics, preferences and listening stats stay on your machine. Only when you turn on online lyrics does the current title and artist leave the app.
 - **No runtime to install.** The UI is plain HTML / CSS / ES Modules — no bundler, no build step. The shell is Tauri 2; decoding and system media control go through Rust and Web Audio.
-- **Not a skin.** Platter, tonearm, cartridge, knobs, dot display, fader and nameplate are drawn with CSS gradients, inner shadows and SVG. All three skins recompute their materials rather than recolour a picture.
+- **Not a skin.** Platter, tonearm, cartridge, knobs, dot display, fader, nameplate and gold-foil seal are drawn with CSS gradients, inner shadows and SVG. All three skins recompute their materials rather than recolour a picture.
+
+---
+
+## Screenshots · 界面
+
+| Walnut · 胡桃木 (default) | Graphite · 石墨 | Aluminium · 拉丝铝 |
+| --- | --- | --- |
+| [![Walnut](docs/screenshots/main.jpg)](docs/screenshots/main.jpg) | [![Graphite](docs/screenshots/theme-dark.jpg)](docs/screenshots/theme-dark.jpg) | [![Aluminium](docs/screenshots/theme-silver.jpg)](docs/screenshots/theme-silver.jpg) |
+
+The right-hand panel is one continuous control axis: dot display → knurled volume knob → three mini switches (shuffle / loop / single) → transport keys → progress groove → three equal function keys. The volume fader and its H / 75 / M / 25 / L scale sit on their own column to the right of that axis. Along the lower deck runs a 596-wide brass nameplate, and the gold-foil certification seal tucks in beside its right end — the number at the centre of the seal is the running version.
+
+---
+
+## Three themes · 三套主题
+
+| Theme | Ground | Character | How to switch |
+| --- | --- | --- | --- |
+| **Walnut · 胡桃木** | Warm walnut grain | Brass reads warm and bright, nameplate lettering is bright-engraved; closest to a real vintage deck | Default |
+| **Graphite · 石墨** | Desaturated charcoal with a cool light | Brass turns cold and sharp; the dot display and spectrum bars pop in the dark | Settings → Skin, or press `Z` |
+| **Aluminium · 拉丝铝** | Vertical brushed aluminium | Brass ages into copper; nameplate and seal switch to debossed / ink-stamp treatment | Same |
+
+These are not colour swaps of one image: grain, lathe marks and brushed banding are separate material layers, and every control re-balances its highlight direction, inner-shadow strength and metal temperature per skin. The gold seal alone uses `screen` blending on wood but `multiply` on bright aluminium, otherwise it would wash out.
 
 ---
 
@@ -26,7 +51,7 @@ LacquerMusic is a local-first desktop music player shaped like a physical turnta
 | Material | Where | How |
 | --- | --- | --- |
 | **Walnut · 胡桃木** | Deck | Layered wood gradients plus fine grain noise, edges darkened for depth |
-| **Brass · 黄铜** | Wordmark, knobs, cartridge, nameplate, spectrum bars, stamped note | Brushed linear gradients with opposed rim highlights; engraving comes from paired drop shadows |
+| **Brass · 黄铜** | Wordmark, knobs, cartridge, nameplate, spectrum bars, gold seal | Brushed linear gradients with opposed rim highlights; engraving comes from paired drop shadows |
 | **Aluminium · 拉丝铝** | Tonearm, headshell, fader cap | Periodic light/dark banding fakes a lathe finish; the specular band shifts with the view |
 | **Graphite · 石墨** | Dark skin, sub-panel | Desaturated charcoal with a faint cool light so brass pops |
 
@@ -40,11 +65,58 @@ The three skins (walnut / graphite / aluminium) are not colour swaps: brass read
 | --- | --- | --- |
 | Panel overflow | "Previous" pushed past the sub-panel edge, the knob tick ring covered a switch, the counterweight squeezed against the panel | Panel re-set to 364×740 at x=812; 17 controls re-anchored on a 24px baseline grid, all inside and non-overlapping |
 | Empty lower deck | Everything below the transport keys was bare wood | A **lathe-turned brass plate** (596×72, the platter's width, tucked under the round «我的» key): milled border groove, engraved handwriting, click to edit, Enter to save; the third key soft-lights a waveform straight onto it |
+| Loose right-hand column | Groove, fader and the three keys each aligned to a different centre line | Groove and keys share one 228-wide column and one centre line; the three keys are equal at 54×52; the fader moves out to its own column with H / 75 / M / 25 / L flipped to its right |
+| Dead corner on the chassis | A triangular patch of bare wood between the nameplate and the side panel | A **gold-foil certification seal** is stamped there: pure ink, no emboss or drop shadow, ringed with `LACQUER · MUSIC / CERTIFIED`, its centre reading `APP_VERSION` so it follows every release |
 | Blank library on static hosting | Serving the folder with any plain static server showed an empty library | The browser probes the scan endpoint and falls back to the built-in library, so it plays out of the box |
 | Demo tracks half-registered | Twelve audio files on disk, only three in the playlist | Manifest matches files one-to-one: 12 tracks grouped into 4 records, visible in the drawer |
 | Fuzzy stats | "Plays today / this week" read like counts but meant duration; the chart was generic orange blocks | Renamed **Overview**, cards now read as listening time, and the chart became **grooved spectrum bars**: a milled slot with a brass level |
 | Flat stylus | A grey dot at the arm end | New cartridge: titanium shell, brass body, two mounting screws, hair-thin cantilever with a white tip, side finger lift |
 | Clashing favourites cover | A pink glass heart on walnut looked pasted on | Dark brass plate: embossed heart, brushed metal, lathe-turned rings |
+| Karaoke tags leaking into lyrics | Only the first timestamp of a multi-stamp line was stripped, and metadata such as `[ar:]` was painted onto the platter | Parser rewritten: loop-strip every leading timestamp, skip metadata, strip inline tags globally, and merge word-by-word lines into whole lines before layout |
+
+---
+
+## Engineering notes · 工程实现
+
+### Karaoke lyric parsing
+
+- `parseLrc` in `app/src/lyrics.js` was rewritten: it **loops** over every leading timestamp (a line carrying several no longer keeps the extras), skips metadata rows such as `[ar:]` `[ti:]` `[al:]` `[by:]`, and strips inline tags globally.
+- New helpers `parseLyricText` / `mergeCharLines` / `stripYrcMarks`: word-by-word (YRC-style) rows are **merged into whole lines along the time axis** before layout, and per-word marks are removed, so a song renders identically whether it arrives as plain LRC or as karaoke timing.
+- Wiring touched only two call sites in `app/src/main.js` (import the new parser, replace the old call). This fixes timestamps that used to be rendered as lyric text.
+
+### Windows SMTC integration
+
+- New module `src-tauri/src/smtc.rs`, wrapped entirely in `#[cfg(windows)]` so macOS and Linux builds are unaffected; `Cargo.toml` gains `windows = "0.59"`.
+- Title, artist, album, artwork, position and playback state are pushed to the system media card (lock screen, volume flyout, taskbar thumbnail), and system media-key callbacks are received.
+- System-side play / pause and previous / next are wired through; fast-forward and rewind are **deliberately disabled** so they cannot fight the player's own seek logic.
+- The `CommandManager` auto-takeover is turned off, all four commands are forced to "always enabled", and both `ButtonPressed` and command events are subscribed as two channels with a 250 ms de-duplication for the same key. New `src-tauri/capabilities/default.json` grants the event permissions.
+
+### Cover auto-fill and cache
+
+- Fetching only starts when a track has **no cover at all** (neither embedded nor a same-folder image); tracks with an embedded cover return at the entry point without a request, so existing art is never overwritten. The cover source follows the lyric source, with domestic-first ordering.
+- A new backend download command writes the fetched image into a local cache, so a given track is fetched once and reused. The "online covers" setting defaults to *fill missing only* and can be switched off.
+- The cache directory defaults to `cover-cache` inside the install directory; the installer hook `src-tauri/windows/hooks.nsh` grants regular-user write access there, so it still works when the app lives under `Program Files`.
+- Settings gained a "cover cache location" row showing the effective path, with *Choose…* to point elsewhere and *Restore default* to revert. Cache files are named by a **path hash** (16 hex digits + `.img`) and their format is sniffed from the file header; deleting the folder clears the cache.
+
+### Windows packaging automation
+
+- New `.github/workflows/windows.yml` calls the official Tauri CLI on a Windows runner: `npx --yes @tauri-apps/cli@2 build --bundles nsis`, producing an NSIS installer plus a portable exe, uploaded as workflow artifacts.
+- Builds are not code-signed, so Windows shows a warning on first install.
+
+### Files touched
+
+| Area | Files |
+| --- | --- |
+| Lyrics | `app/src/lyrics.js` (parser rewrite), `app/src/main.js` (wiring) |
+| Covers | `app/src/bridge.js` (download API), `app/src/main.js` (auto-fill + settings), `app/index.html`, `app/styles/views.css` (settings row) |
+| Backend | `src-tauri/src/lib.rs` (download command, cache dir), `src-tauri/src/smtc.rs` (new), `src-tauri/Cargo.toml` / `Cargo.lock` (`ureq`, `windows`) |
+| Packaging | `.github/workflows/windows.yml` (new), `src-tauri/tauri.conf.json`, `src-tauri/windows/hooks.nsh` (new, install permissions) |
+| Permissions | `src-tauri/capabilities/default.json` (new, event permissions) |
+| Icons | `src-tauri/icons/*` |
+
+### Verification
+
+`cargo check --locked` and the Windows build both pass in CI; on a real Windows install, karaoke lyrics, the system media card, cover auto-fill and cache-directory writes were all verified.
 
 ---
 
@@ -119,9 +191,10 @@ app/                  UI layer (HTML / CSS / ES Modules, zero build)
   src/                player / queue / eq / lyrics / bridge / nameplate …
   assets/fonts/       two OFL handwriting faces (subset) for the nameplate
   assets/demo/        the 12 built-in tracks and their covers
+  assets/textures/    gold-ink texture and the seal vector layer
 src-tauri/            shell (Rust: window, scanning, media keys, SMTC)
 tools/                generators for tracks, covers, icons and the wood texture
-docs/                 specification and design notes
+docs/                 specification, design notes and screenshots
 ```
 
 ---
@@ -130,4 +203,10 @@ docs/                 specification and design notes
 
 MIT, see [LICENSE](LICENSE). Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-<div align="center"><sub>Rain into wood, sound into grain.</sub></div>
+<div align="center">
+
+**English** ｜ [简体中文版 →](README.md)
+
+<sub>Rain into wood, sound into grain.</sub>
+
+</div>

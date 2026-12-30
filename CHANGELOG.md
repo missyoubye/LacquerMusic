@@ -19,9 +19,13 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
 - **Waveform on the plate**: a new key in the bottom row toggles a light
   76-bar waveform that is soft-lighted straight onto the nameplate; state is
   persisted through `bridge.saveSettings({ wave })` and `localStorage`.
-- **Stamped gold note**: an eighth-note drawn as a single gold stroke and
-  blended onto the deck (screen on walnut/graphite, multiply on brushed
-  aluminium) instead of being floated above it with a drop shadow.
+- **Gold-foil certification seal**: the note ornament was replaced for good by
+  a gold-ink seal printed onto the deck at 661/724 (114×114, rotated −6°), with
+  no emboss and no drop shadow: a texture-driven ink layer masked by the seal
+  vector (`screen` on walnut/graphite, `multiply` on aluminium) and two separate
+  DOM text layers for the centre version and the sub-label. The centre number is
+  fed from `APP_VERSION`, so it follows every release, and the disc label art was
+  rebuilt from a brushed-brass plate while keeping each cover's own hue.
 - **Platter raised / arm shortened**: the platter sits 40px higher (126–722) so
   the deck reads less crowded, the tonearm tube and elbow were shortened by the
   same 40px, and `ARM_MIN` was re-derived (12°→15°) so the stylus still lands

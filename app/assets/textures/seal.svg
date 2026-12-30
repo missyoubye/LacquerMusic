@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <path id="tTop" d="M 60 60 m -43 0 a 43 43 0 0 1 86 0" fill="none"/>
+    <path id="tBot" d="M 17 60 a 43 43 0 0 0 86 0" fill="none"/>
+  </defs>
+  <g fill="none" stroke="#fff">
+    <circle cx="60" cy="60" r="56" stroke-width="3.2"/>
+    <circle cx="60" cy="60" r="50" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="31" stroke-width="1.4"/>
+  </g>
+  <g fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-weight="700" text-anchor="middle">
+    <text font-size="8.0" letter-spacing="2.3"><textPath href="#tTop" startOffset="50%">LACQUER · MUSIC</textPath></text>
+    <text font-size="6.6" letter-spacing="1.9"><textPath href="#tBot" startOffset="50%">CERTIFIED</textPath></text>
+  </g>
+  <g fill="#fff">
+    <path d="M 21 60 l 4.0 1.4 l -1.5 4.0 l -4.0 -1.4 z"/>
+    <path d="M 99 60 l -4.0 1.4 l 1.5 4.0 l 4.0 -1.4 z"/>
+  </g>
+</svg>

@@ -1920,6 +1920,7 @@ function applyAboutInfo() {
     desktop ? "Tauri 2 · WebView2" : (S.lang === "en" ? "Browser preview · dev server" : "浏览器预览 · 开发服务器"),
   );
   setText("#aboutMeta", `LacquerMusic v${APP_VERSION} · Tauri 2 · MIT License`);
+  setText("#sealVer", APP_VERSION);
 
   const api = globalThis.__TAURI__?.app;
   if (!desktop || !api?.getVersion) return;
@@ -1929,6 +1930,7 @@ function applyAboutInfo() {
       setText("#aboutVersion", `v${v}`);
       setText("#aboutVersionLine", `v${v}`);
       setText("#aboutMeta", `LacquerMusic v${v} · Tauri 2 · MIT License`);
+      setText("#sealVer", v);
     })
     .catch(() => {});
 }
