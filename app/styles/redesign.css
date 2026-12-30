@@ -1675,3 +1675,28 @@ body[data-skin="silver"] #stage .mine-bar i {
 }
 #stage .support-card { border-color: rgba(214, 178, 112, 0.14); }
 #stage .about-row { border-bottom-color: rgba(255, 255, 255, 0.05); }
+
+/* 我的界面：拉丝铝皮肤要翻成深色字，否则浅底浅字看不清 */
+body[data-skin="silver"] #stage .mine-title {
+  color: #2f2416;
+  border-bottom-color: rgba(90, 66, 32, 0.28);
+}
+body[data-skin="silver"] #stage .mine-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(180, 170, 150, 0.18));
+  border-color: rgba(96, 72, 36, 0.22);
+}
+body[data-skin="silver"] #stage .mine-card b { color: #3d2f1a; }
+body[data-skin="silver"] #stage .mine-card span { color: #6d5530; }
+body[data-skin="silver"] #stage .mine-sub { color: #6d5530; }
+body[data-skin="silver"] #stage .mine-bar span { color: #6d5530; }
+body[data-skin="silver"] #stage .mine-rank li { color: #3a2f1e; border-bottom-color: rgba(90, 66, 32, 0.16); }
+body[data-skin="silver"] #stage .about-brand b { color: #3c2c14; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7); }
+body[data-skin="silver"] #stage .about-brand-en { color: #7a5b2c; }
+body[data-skin="silver"] #stage .about-tagline { color: #43331c; }
+body[data-skin="silver"] #stage .about-chip { border-color: rgba(96, 72, 36, 0.26); background: rgba(255, 255, 255, 0.35); color: #3f2f18; }
+body[data-skin="silver"] #stage .about-chip i { color: #7a5b2c; }
+body[data-skin="silver"] #stage .support-section-title span { color: #3a2c16; }
+body[data-skin="silver"] #stage .support-section-title i { color: #7a5b2c; }
+body[data-skin="silver"] #stage .about-notes p { color: #3d2f1a; }
+body[data-skin="silver"] #stage .support-foot,
+body[data-skin="silver"] #stage .support-meta { color: #6b5636; }
