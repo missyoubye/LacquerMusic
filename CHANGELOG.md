@@ -4,6 +4,9 @@
 
 Second pass on the 0.3.0 chassis: layout, type, materials and copy.
 
+- **Skin names**: the three themes now read 深胡桃 / 星墨金 / 雪花砂
+  (deep walnut / star ink gold / frosted silver) in the settings list and the
+  about chips, with matching i18n entries.
 - **Layout (plan B)**: panel re-set to 364×740 at x=812; wordmark, dot-matrix
   display, mini keys, knob anchor, step LEDs, switches, transport, fader,
   progress groove, favourite and queue all re-anchored on a 24px baseline grid.

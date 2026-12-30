@@ -3,7 +3,7 @@
 # LacquerMusic · 漆音
 
 **一台真的能放歌的黑胶唱机。**
-底层按本项目自己的架构重写优化，界面材质逐像素新绘，没有一处是贴图拼出来的。
+底层架构与界面材质逐层新绘，没有一处是贴图拼出来的。
 
 `Tauri 2` · `零构建 · ES Module` · `Windows / macOS / Linux` · `12 首内置曲目` · `MIT`
 
@@ -26,11 +26,44 @@ LacquerMusic 是一个本地优先的桌面音乐播放器，机壳做成一台�
 
 ## 界面 · SCREENSHOTS
 
-| 胡桃木 · WALNUT（默认） | 石墨 · GRAPHITE | 拉丝铝 · ALUMINIUM |
+| 深胡桃 · DEEP WALNUT（默认） | 星墨金 · STAR INK GOLD | 雪花砂 · FROSTED SILVER |
 | --- | --- | --- |
-| [![胡桃木](docs/screenshots/main.jpg)](docs/screenshots/main.jpg) | [![石墨](docs/screenshots/theme-dark.jpg)](docs/screenshots/theme-dark.jpg) | [![拉丝铝](docs/screenshots/theme-silver.jpg)](docs/screenshots/theme-silver.jpg) |
+| [![深胡桃](docs/screenshots/main.jpg)](docs/screenshots/main.jpg) | [![星墨金](docs/screenshots/theme-dark.jpg)](docs/screenshots/theme-dark.jpg) | [![雪花砂](docs/screenshots/theme-silver.jpg)](docs/screenshots/theme-silver.jpg) |
 
 机身右侧自上而下是一条完整的控制轴：点阵屏 → 刻纹音量旋钮 → 随机 / 循环 / 单曲三枚拨钮 → 传输键 → 进度槽 → 三颗等大功能键；音量推子与它的 H / 75 / M / 25 / L 档位标记整体独立在轴右侧。下沿一条 596 宽的黄铜铭牌，铭牌右端贴着机身的烫金认证章——章心那行数字就是当前版本号。
+
+---
+
+## 功能分区 · AREAS
+
+| 抽屉（曲库） | 听痕（收听统计） |
+| --- | --- |
+| [![抽屉](docs/screenshots/cabinet.jpg)](docs/screenshots/cabinet.jpg) | [![听痕](docs/screenshots/stats.jpg)](docs/screenshots/stats.jpg) |
+| 曲集按抽屉归置，一抽屉一序列；底排四枚圆钮是搜索、播放列表、手势与新建 | 四张卡片统一为收听时长，柱状图是磨出来的凹槽频谱柱 + 黄铜液面 |
+
+| 设置 | 关于本软件 |
+| --- | --- |
+| [![设置](docs/screenshots/settings.jpg)](docs/screenshots/settings.jpg) | [![关于](docs/screenshots/about.jpg)](docs/screenshots/about.jpg) |
+| 外观（主题 / 语言 / 强调色）、曲库路径、播放行为、封面缓存位置等集中在此 | 版本、运行环境与本版改动清单；页底四枚芯片就是三套皮肤名 |
+
+| 均衡器 | 沉浸全屏 |
+| --- | --- |
+| [![均衡器](docs/screenshots/eq.jpg)](docs/screenshots/eq.jpg) | [![沉浸全屏](docs/screenshots/fullscreen.jpg)](docs/screenshots/fullscreen.jpg) |
+| 8 段推子，0 档直通，其余三档可存三套预设 | 隐藏一切外框，机身贴着窗口边缘，适合当桌面摆件 |
+
+### 签名铭牌
+
+机身下沿是一块 596×72 的黄铜铭牌，正好与唱盘同宽，压在「我的」圆钮下面：车花车削出的底纹、内缩一道刻槽、凹刻的手写签名，默认文案「听雨入木，留声成纹」。
+
+- **可改**：单击铭牌即进入刻字，回车落盘、`Esc` 放弃，上限 24 字；留空则回到默认文案。签名随设置持久化，换肤后仍在。
+- **按字长自适应**：字多时铭牌内的字距与字号自动收，不会顶到刻槽。
+- **凹刻不是贴字**：三套皮肤各自配金属色与阴影方向，深胡桃上是亮刻，星墨金上偏冷，雪花砂上转成深凹。
+
+### 音频波形就压在铭牌里
+
+底部三键最右那颗是「音频波形」开关：打开后一条 76 段轻波形以 soft-light 直接压在铭牌牌面上，和刻字同层，不开浮层、不遮字、不改变铭牌尺寸；再点一次收起，状态随设置保存。
+
+[![铭牌与波形](docs/screenshots/nameplate.jpg)](docs/screenshots/nameplate.jpg)
 
 ---
 
@@ -38,9 +71,9 @@ LacquerMusic 是一个本地优先的桌面音乐播放器，机壳做成一台�
 
 | 主题 | 底色 | 气质 | 换法 |
 | --- | --- | --- | --- |
-| **胡桃木 · WALNUT** | 暖胡桃木纹 | 黄铜偏暖亮，铭牌刻字为「亮刻」，最接近老式唱机的观感 | 默认 |
-| **石墨 · GRAPHITE** | 低饱和炭灰 + 冷光 | 黄铜转冷而锐，暗场里点阵屏与频谱柱更跳 | 设置 → 皮肤，或 `Z` 我的界面 |
-| **拉丝铝 · ALUMINIUM** | 竖向拉丝亮铝 | 黄铜转沉成老铜，铭牌与印章改为「凹刻 / 印泥」质感 | 同上 |
+| **深胡桃 · DEEP WALNUT** | 暖胡桃木纹 | 黄铜偏暖亮，铭牌刻字为「亮刻」，最接近老式唱机的观感 | 默认 |
+| **星墨金 · STAR INK GOLD** | 低饱和炭灰 + 冷金光 | 黄铜转冷而锐，暗场里点阵屏与频谱柱更跳 | 设置 → 皮肤，或 `Z` 我的界面 |
+| **雪花砂 · FROSTED SILVER** | 竖向砂面亮铝 | 黄铜转沉成老铜，铭牌与印章改为「凹刻 / 印泥」质感 | 同上 |
 
 三套皮肤不是同一张图换色号：木纹、车削纹、拉丝条纹是各自重算的材质层；同一个控件在不同皮肤下的高光方向、内阴影强度、金属色温都要重新配平，烫金印章在木纹上用叠加（screen）、在亮铝上改用正片叠底（multiply）才不会发白。
 
@@ -53,9 +86,9 @@ LacquerMusic 是一个本地优先的桌面音乐播放器，机壳做成一台�
 | **胡桃木 · WALNUT** | 机壳底色 | 木纹分层渐变 + 极细噪点，四周压暗做出机身厚度 |
 | **黄铜 · BRASS** | 字标、旋钮、唱头、铭牌、频谱柱、烫金印章 | 拉丝线性渐变 + 上下缘反差高光；凹刻靠双向外阴影咬出来 |
 | **拉丝铝 · ALUMINIUM** | 唱臂、唱头壳、推子帽 | 周期性明暗条纹模拟车削纹，高光带随视角偏移 |
-| **石墨 · GRAPHITE** | 暗色皮肤、子面板底 | 低饱和深灰 + 一点冷光，让黄铜跳出来 |
+| **石墨 · GRAPHITE** | 星墨金皮肤底、子面板底 | 低饱和深灰 + 一点冷光，让黄铜跳出来 |
 
-三套皮肤（胡桃 / 石墨 / 拉丝铝）不是换色：胡桃上黄铜偏暖亮，石墨上黄铜偏冷而锐，拉丝铝上黄铜转成沉一点的老铜，铭牌字也从「亮刻」变成「凹刻」。
+三套皮肤（深胡桃 / 星墨金 / 雪花砂）不是换色：深胡桃上黄铜偏暖亮，星墨金上黄铜偏冷而锐，雪花砂上黄铜转成沉一点的老铜，铭牌字也从「亮刻」变成「凹刻」。
 
 ---
 

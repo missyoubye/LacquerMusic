@@ -6474,7 +6474,7 @@ function bind() {
       toast(`专辑播放范围：${SCOPE_NAMES[setAlbumScope(scopeSel.value)]}`);
     });
   }
-  const SKIN_NAMES = { walnut: "深胡桃", dark: "石墨", silver: "拉丝铝" };
+  const SKIN_NAMES = { walnut: "深胡桃", dark: "星墨金", silver: "雪花砂" };
   const skinSel = $("#mineSkin");
   if (skinSel) {
     skinSel.value = S.skin;

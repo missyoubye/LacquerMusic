@@ -3,7 +3,7 @@
 # LacquerMusic
 
 **A vinyl turntable that actually plays your music.**
-The whole stack is written and tuned for this project; every material on the chassis is drawn from scratch — no bitmap skins.
+The stack and every material on the chassis are drawn from scratch — no bitmap skins.
 
 `Tauri 2` · `Zero-build · ES Modules` · `Windows / macOS / Linux` · `12 built-in tracks` · `MIT`
 
@@ -26,7 +26,7 @@ LacquerMusic is a local-first desktop music player shaped like a physical turnta
 
 ## Screenshots · 界面
 
-| Walnut · 胡桃木 (default) | Graphite · 石墨 | Aluminium · 拉丝铝 |
+| Deep Walnut · 深胡桃 (default) | Star Ink Gold · 星墨金 | Frosted Silver · 雪花砂 |
 | --- | --- | --- |
 | [![Walnut](docs/screenshots/main.jpg)](docs/screenshots/main.jpg) | [![Graphite](docs/screenshots/theme-dark.jpg)](docs/screenshots/theme-dark.jpg) | [![Aluminium](docs/screenshots/theme-silver.jpg)](docs/screenshots/theme-silver.jpg) |
 
@@ -34,13 +34,46 @@ The right-hand panel is one continuous control axis: dot display → knurled vol
 
 ---
 
+## Areas · 功能分区
+
+| Drawer (library) | Overview (listening stats) |
+| --- | --- |
+| [![Drawer](docs/screenshots/cabinet.jpg)](docs/screenshots/cabinet.jpg) | [![Overview](docs/screenshots/stats.jpg)](docs/screenshots/stats.jpg) |
+| Records live in drawers, one drawer is one sequence; the four round keys below are search, queue, gesture and new | All four cards read as listening time; the chart is milled grooved spectrum bars with a brass level |
+
+| Settings | About |
+| --- | --- |
+| [![Settings](docs/screenshots/settings.jpg)](docs/screenshots/settings.jpg) | [![About](docs/screenshots/about.jpg)](docs/screenshots/about.jpg) |
+| Appearance (theme / language / accent), library paths, playback behaviour and the cover cache location | Version, runtime and what changed in this release; the four chips at the bottom are the skin names |
+
+| Equalizer | Immersive fullscreen |
+| --- | --- |
+| [![Equalizer](docs/screenshots/eq.jpg)](docs/screenshots/eq.jpg) | [![Fullscreen](docs/screenshots/fullscreen.jpg)](docs/screenshots/fullscreen.jpg) |
+| Eight bands, band 0 is pass-through, the other three store three presets | Every frame disappears and the chassis sits flush with the window — a desktop object |
+
+### The signature nameplate
+
+Along the lower deck runs a 596×72 brass plate, exactly as wide as the platter and tucked under the round «我的» key: a lathe-turned ground, an inset border groove, and an engraved handwriting line — «听雨入木，留声成纹» by default.
+
+- **Editable**: click the plate to engrave, `Enter` saves, `Esc` cancels, 24 characters max; clearing it restores the default line. The signature is persisted with the settings and survives a skin switch.
+- **Width follows the text**: spacing and size tighten as the line grows, so it never crowds the groove.
+- **Engraved, not pasted**: each skin carries its own metal colour and shadow direction — bright-cut on deep walnut, cooler on star ink gold, a deep deboss on frosted silver.
+
+### The waveform sits inside the plate
+
+The right-hand key of the bottom row toggles the **audio waveform**: a 76-segment light waveform is soft-lighted straight onto the plate, on the same layer as the engraving — no extra floating panel, no obscured text, no change to the plate's size. Click again to put it away; the state is saved with the settings.
+
+[![Nameplate and waveform](docs/screenshots/nameplate.jpg)](docs/screenshots/nameplate.jpg)
+
+---
+
 ## Three themes · 三套主题
 
 | Theme | Ground | Character | How to switch |
 | --- | --- | --- | --- |
-| **Walnut · 胡桃木** | Warm walnut grain | Brass reads warm and bright, nameplate lettering is bright-engraved; closest to a real vintage deck | Default |
-| **Graphite · 石墨** | Desaturated charcoal with a cool light | Brass turns cold and sharp; the dot display and spectrum bars pop in the dark | Settings → Skin, or press `Z` |
-| **Aluminium · 拉丝铝** | Vertical brushed aluminium | Brass ages into copper; nameplate and seal switch to debossed / ink-stamp treatment | Same |
+| **Deep Walnut · 深胡桃** | Warm walnut grain | Brass reads warm and bright, nameplate lettering is bright-engraved; closest to a real vintage deck | Default |
+| **Star Ink Gold · 星墨金** | Desaturated charcoal with a cool gold light | Brass turns cold and sharp; the dot display and spectrum bars pop in the dark | Settings → Skin, or press `Z` |
+| **Frosted Silver · 雪花砂** | Vertical sandblasted aluminium | Brass ages into copper; nameplate and seal switch to debossed / ink-stamp treatment | Same |
 
 These are not colour swaps of one image: grain, lathe marks and brushed banding are separate material layers, and every control re-balances its highlight direction, inner-shadow strength and metal temperature per skin. The gold seal alone uses `screen` blending on wood but `multiply` on bright aluminium, otherwise it would wash out.
 
@@ -53,9 +86,9 @@ These are not colour swaps of one image: grain, lathe marks and brushed banding 
 | **Walnut · 胡桃木** | Deck | Layered wood gradients plus fine grain noise, edges darkened for depth |
 | **Brass · 黄铜** | Wordmark, knobs, cartridge, nameplate, spectrum bars, gold seal | Brushed linear gradients with opposed rim highlights; engraving comes from paired drop shadows |
 | **Aluminium · 拉丝铝** | Tonearm, headshell, fader cap | Periodic light/dark banding fakes a lathe finish; the specular band shifts with the view |
-| **Graphite · 石墨** | Dark skin, sub-panel | Desaturated charcoal with a faint cool light so brass pops |
+| **Graphite · 石墨** | Ground of the star ink gold skin, sub-panels | Desaturated charcoal with a faint cool light so brass pops |
 
-The three skins (walnut / graphite / aluminium) are not colour swaps: brass reads warm and bright on walnut, cold and sharp on graphite, and turns to older copper on aluminium — where the nameplate switches from bright engraving to a debossed cut.
+The three skins (deep walnut / star ink gold / frosted silver) are not colour swaps: brass reads warm and bright on deep walnut, cold and sharp on star ink gold, and turns to older copper on aluminium — where the nameplate switches from bright engraving to a debossed cut.
 
 ---
 
