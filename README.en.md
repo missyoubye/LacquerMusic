@@ -72,7 +72,7 @@ The three skins (walnut / graphite / aluminium) are not colour swaps: brass read
 | Fuzzy stats | "Plays today / this week" read like counts but meant duration; the chart was generic orange blocks | Renamed **Overview**, cards now read as listening time, and the chart became **grooved spectrum bars**: a milled slot with a brass level |
 | Flat stylus | A grey dot at the arm end | New cartridge: titanium shell, brass body, two mounting screws, hair-thin cantilever with a white tip, side finger lift |
 | Clashing favourites cover | A pink glass heart on walnut looked pasted on | Dark brass plate: embossed heart, brushed metal, lathe-turned rings |
-| Karaoke tags leaking into lyrics | Only the first timestamp of a multi-stamp line was stripped, and metadata such as `[ar:]` was painted onto the platter | A parser of our own: loop-strip every leading timestamp, skip metadata, strip inline tags globally, and merge word-by-word lines into whole lines before layout |
+| Karaoke tags leaking into lyrics | Only the first timestamp of a multi-stamp line was stripped, and metadata such as `[ar:]` was painted onto the platter | Parser rebuilt: loop-strip every leading timestamp, skip metadata, strip inline tags globally, and merge word-by-word lines into whole lines before layout |
 
 ---
 
@@ -80,7 +80,7 @@ The three skins (walnut / graphite / aluminium) are not colour swaps: brass read
 
 ### Karaoke lyric parsing
 
-The lyric parser is designed and written by this project in `app/src/lyrics.js`:
+The lyric parser is implemented in `app/src/lyrics.js`:
 
 - Entry point `parseLrc`: **loops** over every leading timestamp (a line carrying several no longer keeps the extras), skips metadata rows such as `[ar:]` `[ti:]` `[al:]` `[by:]`, and strips inline tags globally.
 - `parseLyricText` / `mergeCharLines` / `stripYrcMarks`: word-by-word (YRC-style) rows are **merged into whole lines along the time axis** before layout, and per-word marks are removed, so a song renders identically whether it arrives as plain LRC or as karaoke timing.
@@ -88,32 +88,32 @@ The lyric parser is designed and written by this project in `app/src/lyrics.js`:
 
 ### Windows SMTC integration
 
-- The media-control module `src-tauri/src/smtc.rs` is written here and wrapped entirely in `#[cfg(windows)]` so macOS and Linux builds are unaffected; `Cargo.toml` gains `windows = "0.59"`.
+- The system media control module `src-tauri/src/smtc.rs`, built against the Windows SMTC interface, is wrapped entirely in `#[cfg(windows)]` so macOS and Linux builds are unaffected; `Cargo.toml` gains `windows = "0.59"`.
 - Title, artist, album, artwork, position and playback state are pushed to the system media card (lock screen, volume flyout, taskbar thumbnail), and system media-key callbacks are received.
 - System-side play / pause and previous / next are wired through; fast-forward and rewind are **deliberately disabled** so they cannot fight the player's own seek logic.
-- `CommandManager` is taken over by the app rather than left to its default behaviour: all four commands are forced to "always enabled", both `ButtonPressed` and command events are subscribed as two channels with a 250 ms de-duplication for the same key, and the event permissions are declared in our own `src-tauri/capabilities/default.json`.
+- The `CommandManager` auto-takeover is turned off: all four commands are forced to "always enabled", both `ButtonPressed` and command events are subscribed as two channels with a 250 ms de-duplication for the same key, and the event permissions are declared in `src-tauri/capabilities/default.json`.
 
 ### Cover auto-fill and cache
 
 - Fetching only starts when a track has **no cover at all** (neither embedded nor a same-folder image); tracks with an embedded cover return at the entry point without a request, so existing art is never overwritten. The cover source follows the lyric source, with domestic-first ordering.
-- A download command written in the backend stores the fetched image in a local cache, so a given track is fetched once and reused. The "online covers" setting defaults to *fill missing only* and can be switched off.
+- A backend download command stores the fetched image in a local cache, so a given track is fetched once and reused. The "online covers" setting defaults to *fill missing only* and can be switched off.
 - The cache directory defaults to `cover-cache` inside the install directory; the installer hook `src-tauri/windows/hooks.nsh` grants regular-user write access there, so it still works when the app lives under `Program Files`.
-- We added a "cover cache location" row in settings showing the effective path, with *Choose…* to point elsewhere and *Restore default* to revert. Cache files are named by a **path hash** (16 hex digits + `.img`) and their format is sniffed from the file header; deleting the folder clears the cache.
+- The settings page gains a "cover cache location" row showing the effective path, with *Choose…* to point elsewhere and *Restore default* to revert. Cache files are named by a **path hash** (16 hex digits + `.img`) and their format is sniffed from the file header; deleting the folder clears the cache.
 
 ### Windows packaging automation
 
-- The packaging pipeline is written here in `.github/workflows/windows.yml` and calls the official Tauri CLI on a Windows runner: `npx --yes @tauri-apps/cli@2 build --bundles nsis`, producing an NSIS installer plus a portable exe, uploaded as workflow artifacts.
+- The Windows packaging pipeline lives in `.github/workflows/windows.yml` and calls the official Tauri CLI on a Windows runner: `npx --yes @tauri-apps/cli@2 build --bundles nsis`, producing an NSIS installer plus a portable exe, uploaded as workflow artifacts.
 - Builds are not code-signed, so Windows shows a warning on first install.
 
-### Where this work lives
+### Files involved
 
-| Area | Files written here |
+| Area | Files |
 | --- | --- |
-| Lyrics | `app/src/lyrics.js` (our parser), `app/src/main.js` (render side call) |
+| Lyrics | `app/src/lyrics.js` (parser), `app/src/main.js` (render side call) |
 | Covers | `app/src/bridge.js` (download API), `app/src/main.js` (auto-fill + settings), `app/index.html`, `app/styles/views.css` (settings row) |
-| Backend | `src-tauri/src/lib.rs` (download command, cache dir), `src-tauri/src/smtc.rs` (our media-control module), `src-tauri/Cargo.toml` / `Cargo.lock` (`ureq`, `windows`) |
-| Packaging | `.github/workflows/windows.yml` (ours), `src-tauri/tauri.conf.json`, `src-tauri/windows/hooks.nsh` (ours, install permissions) |
-| Permissions | `src-tauri/capabilities/default.json` (ours, event permissions) |
+| Backend | `src-tauri/src/lib.rs` (download command, cache dir), `src-tauri/src/smtc.rs` (system media control), `src-tauri/Cargo.toml` / `Cargo.lock` (`ureq`, `windows`) |
+| Packaging | `.github/workflows/windows.yml` (packaging), `src-tauri/tauri.conf.json`, `src-tauri/windows/hooks.nsh` (install permissions) |
+| Permissions | `src-tauri/capabilities/default.json` (event permissions) |
 | Icons | `src-tauri/icons/*` |
 
 ### Verification
