@@ -278,6 +278,12 @@
                     <button class="mine-btn" id="mineGpuAccel">已开启</button>
                   </label>
                 </div>
+                <label class="set-field is-wide">
+                  <span>铭牌签名</span>
+                  <input class="mine-input" id="mineSignature" maxlength="24" spellcheck="false"
+                         placeholder="听雨入木，留声成纹" />
+                </label>
+                <div class="set-note">机身下沿黄铜铭牌上的手写签名，最多 24 字；留空恢复默认文案。</div>
                 <div class="set-note">硬件加速让动画更顺，但更吃内存与显存；改动后需重启应用生效。</div>
               </div>
             </div>
@@ -608,10 +614,9 @@
       </div>
 
       <!-- 铭牌签名：刻在机身下沿，单击可改 -->
-      <div class="nameplate" id="nameplate" title="单击刻字">
+      <div class="nameplate" id="nameplate">
         <div class="np-wave" id="npWave" aria-hidden="true"></div>
-        <span class="np-text" id="npText" data-placeholder="点此留下你的签名"></span>
-        <span class="np-tip" id="npTip">单击可刻字</span>
+        <span class="np-text" id="npText" data-placeholder="在设置里留下你的签名"></span>
       </div>
 
 

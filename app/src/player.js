@@ -199,6 +199,20 @@ export function createPlayer() {
     removeEventListener(ev, fn) {
       listeners.get(ev)?.delete(fn);
     },
+    /* 频谱：真实曲库由 Rust 引擎逐样本取样，演示曲目交给 WebAudio 分析 */
+    get sourceMode() {
+      return mode;
+    },
+    get element() {
+      return native;
+    },
+    spectrum() {
+      if (mode !== "rust" || !hasTauri()) return Promise.resolve(null);
+      return invoke("audio_spectrum").catch(() => null);
+    },
+    get paused() {
+      return mode === "native" ? native.paused : !playing;
+    },
     setEq(g) {
       gains = g.slice();
       if (!hasTauri() || mode !== "rust") return;

@@ -4,13 +4,6 @@
 
 Second pass on the 0.3.0 chassis: layout, type, materials and copy.
 
-- **Fullscreen**: native window fullscreen now extends the current skin's
-  material across the whole screen (wood / graphite / brushed metal) instead of
-  a blurred album-cover collage — the chassis frame, corner radius and shadow
-  step aside and the 1200×868 layout fills the screen height, so the extra space
-  on a wider screen is the same material. The chassis grain layer moved to a
-  full-screen layer so no seam shows; the nameplate and mini keys are no longer
-  faded out in fullscreen.
 - **Skin names**: the three themes now read 深胡桃 / 星墨金 / 雪花砂
   (deep walnut / star ink gold / frosted silver) in the settings list and the
   about chips, with matching i18n entries.
@@ -24,11 +17,21 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   platter) sits under the round «我的» key, which overlaps its head. The plate is
   turned around the platter spindle so no turning centre ever shows, carries a
   milled border groove 9px in from the edge, and the default line
-  «听雨入木，留声成纹» is engraved 34px deep-on-brass. Click to edit, Enter saves,
-  Esc cancels, 24-character cap, persisted through `bridge.saveSettings({ signature })`.
+  «听雨入木，留声成纹» is engraved 34px deep-on-brass. The plate itself only
+  displays it: the signature is typed under Settings → Appearance → «铭牌签名»,
+  previews live, saves on Enter or blur, 24-character cap, persisted through
+  `bridge.saveSettings({ signature })` — clicking the plate no longer edits it.
 - **Waveform on the plate**: a new key in the bottom row toggles a light
   76-bar waveform that is soft-lighted straight onto the nameplate; state is
-  persisted through `bridge.saveSettings({ wave })` and `localStorage`.
+  persisted through `bridge.saveSettings({ wave })` and `localStorage`. The bars
+  are driven by the live spectrum: a 40-band RBJ band-pass bank
+  (`src-tauri/src/specbank.rs`) tapped after the EQ through a rodio source
+  (`src-tauri/src/spectrum.rs`), published as `audio_spectrum` and smoothed plus
+  auto-gained in the UI thread; browser builds analyse the media element instead.
+- **Lyrics stay on the black**: the fan is now centred on the platter's centre
+  (the CSS scale had moved the disc but not the fan) and clipped by a ring mask
+  that excludes the centre label and everything outside the strobe dots, so the
+  artwork in the middle is never covered.
 - **Gold-foil certification seal**: the note ornament was replaced for good by
   a gold-ink seal printed onto the deck at 661/724 (114×114, rotated −6°), with
   no emboss and no drop shadow: a texture-driven ink layer masked by the seal

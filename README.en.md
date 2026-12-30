@@ -55,7 +55,7 @@ The right-hand panel is one continuous control axis: dot display → knurled vol
 
 Along the lower deck runs a 596×72 brass plate, exactly as wide as the platter and tucked under the round «我的» key: a lathe-turned ground, an inset border groove, and an engraved handwriting line — «听雨入木，留声成纹» by default.
 
-- **Editable**: click the plate to engrave, `Enter` saves, `Esc` cancels, 24 characters max; clearing it restores the default line. The signature is persisted with the settings and survives a skin switch.
+- **Where to edit it**: Settings → Appearance → «Nameplate signature»; the plate previews as you type, `Enter` or leaving the field saves, 24 characters max, and clearing it restores the default line. The plate itself only displays the text, so it cannot be edited by accident. The signature is persisted with the settings and survives a skin switch.
 - **Width follows the text**: spacing and size tighten as the line grows, so it never crowds the groove.
 - **Engraved, not pasted**: each skin carries its own metal colour and shadow direction — bright-cut on deep walnut, cooler on star ink gold, a deep deboss on frosted silver.
 
@@ -67,13 +67,11 @@ Press `F` (or the small key on the lower right) and the window goes native fulls
 - Platter and panel scale up to fill the screen height (the 1200×868 layout is scaled by height); on a wider screen the extra space at the sides is the same material, not empty padding and not a blurred backdrop
 - The chassis's fine grain layer moves up to cover the full screen, and the lighting keeps the chassis's diagonal highlight, so no seam shows on any skin
 
-| Fullscreen · deep walnut |
-| --- |
-| [![Fullscreen](docs/screenshots/fullscreen.jpg)](docs/screenshots/fullscreen.jpg) |
-
 ### The waveform sits inside the plate
 
 The right-hand key of the bottom row toggles the **audio waveform**: a 76-segment light waveform is soft-lighted straight onto the plate, on the same layer as the engraving — no extra floating panel, no obscured text, no change to the plate's size. Click again to put it away; the state is saved with the settings.
+
+The bar heights are not a drawn pattern but **the spectrum of the track that is playing**: 40 band-pass bands spread 55Hz–16kHz on a log scale and are mapped onto the 76 bars, rising fast and falling slow, with a mean-driven auto gain so a loud track does not flatten into one row and a quiet one still shows movement. The native build taps the playback engine (`src-tauri/src/specbank.rs`, `spectrum.rs`, the `audio_spectrum` command); the browser preview analyses the `<audio>` element directly. On pause the bars settle back to the engraved baseline.
 
 [![Nameplate and waveform](docs/screenshots/nameplate.jpg)](docs/screenshots/nameplate.jpg)
 
@@ -130,6 +128,7 @@ The lyric parser is implemented in `app/src/lyrics.js`:
 - Entry point `parseLrc`: **loops** over every leading timestamp (a line carrying several no longer keeps the extras), skips metadata rows such as `[ar:]` `[ti:]` `[al:]` `[by:]`, and strips inline tags globally.
 - `parseLyricText` / `mergeCharLines` / `stripYrcMarks`: word-by-word (YRC-style) rows are **merged into whole lines along the time axis** before layout, and per-word marks are removed, so a song renders identically whether it arrives as plain LRC or as karaoke timing.
 - The render side simply calls this parser from `app/src/main.js`; timestamps are no longer painted on the platter as lyric text.
+- Lyrics stay on the black: the fan's centre coincides with the platter's centre, and a ring-shaped mask cuts everything inside the centre label and outside the strobe dots, so words only ever appear on the black vinyl and never cover the artwork in the middle.
 
 ### Windows SMTC integration
 
@@ -178,8 +177,8 @@ The lyric parser is implemented in `app/src/lyrics.js`:
 | My screen | `Z` |
 | Equalizer | `4` |
 | Immersive fullscreen | `F` |
-| Nameplate | Click the brass plate on the lower deck, `Enter` saves, `Esc` cancels |
-| Waveform on plate | Third key in the bottom row: soft-lights a light waveform onto the plate |
+| Nameplate | Settings → Appearance → «Nameplate signature», `Enter` or leaving the field saves |
+| Waveform on plate | Third key in the bottom row: soft-lights a waveform onto the plate, its bars following the playing track's spectrum |
 
 ---
 
@@ -243,6 +242,14 @@ src-tauri/            shell (Rust: window, scanning, media keys, SMTC)
 tools/                generators for tracks, covers, icons and the wood texture
 docs/                 specification, design notes and screenshots
 ```
+
+---
+
+## Acknowledgements · 致谢
+
+This project started from the open-source [Stefaniio/StefMusic](https://github.com/Stefaniio/StefMusic) — a skeuomorphic turntable that really plays. Thanks to its author for open-sourcing the idea and for setting the craft direction.
+
+The code here is essentially a rewrite: the interface is drawn layer by layer with CSS gradients, inner shadows and SVG, all three skins recompute their own materials, and the tonearm and platter, brass nameplate and gold-foil seal, word-by-word lyric parsing, Windows system media controls, cover auto-fill with its cache, and the packaging pipeline are all implemented anew. Same subject, different implementation. The original author's licence and credit are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 

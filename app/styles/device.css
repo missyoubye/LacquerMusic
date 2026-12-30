@@ -909,8 +909,8 @@
 /* 鏂囧瓧鍧楃殑鍙崇鍥哄畾鍦ㄥ崐寰?125锛堜腑蹇冩爣绛惧缂樹箣澶栵級锛屽悜澶栧欢浼?*/
 .lyric-line {
   position: absolute;
-  right: 125px; top: 0;
-  width: 238px;
+  right: 132px; top: 0;
+  width: 150px;
   transform: translateY(-50%);
   text-align: right;
   white-space: normal;

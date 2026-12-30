@@ -920,6 +920,37 @@ body[data-skin="silver"] #stage .set-card {
 #stage .set-field > span { letter-spacing: 0.05em; }
 #stage .set-field .mine-btn,
 #stage .set-field .mine-select { width: 100%; justify-content: center; }
+#stage .set-field .mine-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: rgba(246, 238, 222, 0.92);
+  background:
+    linear-gradient(180deg, rgba(18, 13, 9, 0.72), rgba(30, 21, 13, 0.62));
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 178, 112, 0.32),
+    inset 0 2px 5px rgba(0, 0, 0, 0.5);
+  border: 0;
+}
+#stage .set-field .mine-input::placeholder { color: rgba(232, 214, 184, 0.32); }
+#stage .set-field .mine-input:focus {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(226, 188, 118, 0.72),
+    inset 0 2px 5px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(226, 188, 118, 0.16);
+}
+body[data-skin="silver"] #stage .set-field .mine-input {
+  color: #2c323a;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(226, 228, 231, 0.7));
+  box-shadow:
+    inset 0 0 0 1px rgba(110, 92, 54, 0.26),
+    inset 0 2px 5px rgba(90, 78, 52, 0.16);
+}
+body[data-skin="silver"] #stage .set-field .mine-input::placeholder { color: rgba(70, 78, 88, 0.4); }
 #stage .set-note {
   margin-top: 9px;
   font-size: 11.5px;
@@ -1288,8 +1319,26 @@ body[data-skin="silver"] #stage .cab-sleeve {
   transform-origin: 50% 50% !important;
 }
 #stage .tonearm { transform: translate(-154px, 8px) !important; }
-/* 盘面上移 40px：扇形歌词圆心跟随；唱臂直管与弯折同步收 40，唱头仍落在片面上 */
-#stage .lyrics-fan { top: 388px !important; }
+/* 盘面上移 40px：扇形歌词圆心跟随；唱臂直管与弯折同步收 40，唱头仍落在片面上。
+ * 唱盘被 scale(.8054) 缩过、左移 48，圆心是 (-48+370, 18+370) = (322, 388)，
+ * 之前只改了 top，left 还留在 404，歌词整体偏右 94px，压到中间封面上了。 */
+#stage .lyrics-fan { left: 322px !important; top: 388px !important; }
+
+/* 歌词只画在黑胶环里：内圈避开中心标签（标签半径 96×0.8054≈77），
+ * 外圈收在频闪点环（≈287）以内。遮罩挂在 600×600 的环形容器上，圆心即坐标原点。 */
+#stage .lyrics-ring {
+  position: absolute;
+  left: -300px;
+  top: -300px;
+  width: 600px;
+  height: 600px;
+  pointer-events: none;
+  -webkit-mask: radial-gradient(circle at 50% 50%,
+      transparent 0 84px, #000 86px, #000 281px, transparent 285px);
+  mask: radial-gradient(circle at 50% 50%,
+      transparent 0 84px, #000 86px, #000 281px, transparent 285px);
+}
+#stage .lyrics-ring .lyric-spoke { left: 50%; top: 50%; }
 #stage .elbow { top: 370px !important; }
 
 /* ============================================================
@@ -1429,7 +1478,7 @@ body[data-skin="silver"] #stage .cab-sleeve {
   opacity: 0;
   transition: opacity 0.3s ease;
 }
-#stage .nameplate.wave-on .np-wave { opacity: 0.7; }
+#stage .nameplate.wave-on .np-wave { opacity: 0.92; }
 #stage .np-wave i {
   display: block;
   width: 2px;

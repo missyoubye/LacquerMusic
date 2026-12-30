@@ -5,6 +5,8 @@
 
 mod audio;
 mod eqsource;
+mod specbank;
+mod spectrum;
 mod media;
 mod scratch;
 mod smtc;
@@ -762,6 +764,11 @@ fn audio_eq(engine: EngineState<'_>, gains: Vec<f32>) {
 }
 
 #[tauri::command]
+fn audio_spectrum(engine: EngineState<'_>) -> Vec<f32> {
+    engine.spectrum()
+}
+
+#[tauri::command]
 fn audio_scratch(engine: EngineState<'_>, speed: f32) {
     engine.set_speed(speed.clamp(-4.0, 4.0));
 }
@@ -924,6 +931,7 @@ pub fn run() {
             audio_volume,
             audio_status,
             audio_eq,
+            audio_spectrum,
             audio_scratch,
             smtc_meta,
             smtc_playing,

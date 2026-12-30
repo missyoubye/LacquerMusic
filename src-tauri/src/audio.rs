@@ -10,6 +10,8 @@ use std::time::Duration;
 
 use rodio::{OutputStream, OutputStreamHandle, Sink, Source};
 
+use crate::specbank::BANDS;
+
 #[derive(Clone, Default)]
 pub struct Status {
     pub pos: f64,
@@ -33,6 +35,7 @@ pub struct AudioEngine {
     state: Arc<Mutex<Status>>,
     gains: Arc<Mutex<[f32; 8]>>,
     speed: Arc<Mutex<f32>>,
+    spectrum: Arc<Mutex<[f32; BANDS]>>,
 }
 
 impl AudioEngine {
@@ -40,11 +43,13 @@ impl AudioEngine {
         let state = Arc::new(Mutex::new(Status::default()));
         let gains = Arc::new(Mutex::new([0.0_f32; 8]));
         let speed = Arc::new(Mutex::new(1.0_f32));
+        let spectrum = Arc::new(Mutex::new([0.0_f32; BANDS]));
         let (tx, rx) = mpsc::channel::<Cmd>();
 
         let shared = state.clone();
         let gains_thread = gains.clone();
         let speed_thread = speed.clone();
+        let spectrum_thread = spectrum.clone();
 
         thread::Builder::new()
             .name("stef-audio".into())
@@ -99,7 +104,12 @@ impl AudioEngine {
                                             scratch,
                                             gains_thread.clone(),
                                         );
-                                        s.append(eq);
+                                        // 挂在 EQ 之后再取样，波形跟着实际听到的声音走
+                                        let spec = crate::spectrum::SpectrumTap::new(
+                                            eq,
+                                            spectrum_thread.clone(),
+                                        );
+                                        s.append(spec);
                                         s.set_volume(volume);
                                         s.play();
                                         if let Ok(mut st) = shared.lock() {
@@ -137,6 +147,9 @@ impl AudioEngine {
                                 }
                             }
                             Cmd::Stop => {
+                                if let Ok(mut g) = spectrum_thread.lock() {
+                                    *g = [0.0; BANDS];
+                                }
                                 if let Some(s) = sink.as_ref() {
                                     s.stop();
                                 }
@@ -201,6 +214,7 @@ impl AudioEngine {
             state,
             gains,
             speed,
+            spectrum,
         }
     }
 
@@ -241,6 +255,14 @@ impl AudioEngine {
 
     pub fn set_volume(&self, v: f32) {
         self.send(Cmd::Volume(v));
+    }
+
+    /// 铭牌波形用的频段电平（0..1，按中心频率从低到高）
+    pub fn spectrum(&self) -> Vec<f32> {
+        self.spectrum
+            .lock()
+            .map(|v| v.to_vec())
+            .unwrap_or_else(|_| vec![0.0; BANDS])
     }
 
     pub fn status(&self) -> Status {

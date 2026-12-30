@@ -51,3 +51,15 @@ them with your own assets.
 
 This repository is released under the MIT license; the copyright notice shipped
 in `LICENSE` is kept verbatim, as the license requires.
+
+## Upstream project and credit
+
+The subject of this app started from [Stefaniio/StefMusic](https://github.com/Stefaniio/StefMusic)
+(a skeuomorphic vinyl player). Thanks to its author for open-sourcing it.
+
+The code in this repository is essentially a rewrite: the interface layers, the
+three skins, the tonearm and platter, the brass nameplate and seal, the lyric
+parser, the Windows media integration, the cover pipeline and the build
+workflows are implemented here from scratch. Same subject, different
+implementation. The original project's licence and copyright notice apply to
+any portion that originated there, and are kept with this repository.

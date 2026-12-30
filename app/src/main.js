@@ -2769,6 +2769,10 @@ function renderLyrics() {
     clearTimeout(S.lyricEmptyTimer);
     S.lyricEmptyTimer = setTimeout(() => e.classList.add("is-gone"), 1400);
   } else {
+    // 歌词只落在黑胶环里：所有句柄挂进带环状遮罩的容器
+    const ring = document.createElement("div");
+    ring.className = "lyrics-ring";
+    box.appendChild(ring);
     S.lyricLines.forEach((l) => {
       const spoke = document.createElement("div");
       spoke.className = "lyric-spoke";
@@ -2776,7 +2780,7 @@ function renderLyrics() {
       el.className = "lyric-line";
       el.textContent = l.s;
       spoke.appendChild(el);
-      box.appendChild(spoke);
+      ring.appendChild(spoke);
       S.lyricEls.push({ spoke, el });
     });
   }
@@ -7107,7 +7111,7 @@ setLanguage(S.lang, { silent: true });
   applyAboutInfo();
   S.settings = (await bridge.settings?.()) || {};
   S.gpuAccel = S.settings.gpu_accel !== false;
-  mountNameplate({ bridge, settings: S.settings });
+  mountNameplate({ bridge, settings: S.settings, audio });
   updateGpuAccelButton();
 
   applyAlbumEdits(); // 名称 / 封面 / 唱片颜色 / 曲目顺序
