@@ -2778,7 +2778,18 @@ function renderLyrics() {
       spoke.className = "lyric-spoke";
       const el = document.createElement("div");
       el.className = "lyric-line";
-      el.textContent = l.s;
+      // 逐字节点：靠近盘心的一侧字号更小，形成放射状的收束感
+      const chars = document.createElement("span");
+      chars.className = "lyric-chars";
+      let wsum = 0; // 逐字宽度权重（全角 1、半角约 0.52），用来估整句宽度，避免逐次测量
+      for (const ch of [...String(l.s || "")]) {
+        const c = document.createElement("i");
+        c.textContent = ch;
+        chars.appendChild(c);
+        wsum += /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(ch) ? 1 : 0.52;
+      }
+      el.dataset.wsum = wsum.toFixed(2);
+      el.appendChild(chars);
       spoke.appendChild(el);
       ring.appendChild(spoke);
       S.lyricEls.push({ spoke, el });
@@ -2791,17 +2802,39 @@ function renderLyrics() {
   requestAnimationFrame(() => box.classList.remove("no-anim"));
 }
 
+/* 放射状字号：同一句里，越靠盘心（右侧、靠近标签）的字越小，
+ * 越往外越大，读起来像文字顺着唱片半径放射出去。
+ * 整句超宽时统一回缩，保证不冲出黑胶环。 */
+const LYRIC_MAX_W = 178; // 从半径 100 起算，最多铺到 278（频闪点环内沿之内）
+const LYRIC_TAPER = 0.26; // 最靠盘心的一侧缩到 74%
+function taperLine(el, base) {
+  const charsEl = el.firstElementChild;
+  const chars = charsEl ? [...charsEl.children] : [];
+  const m = chars.length;
+  if (!m) return;
+  // 整句宽度 ≈ 字号 × 逐字权重之和 × 平均收窄系数；超宽就整体回缩
+  const wsum = parseFloat(el.dataset.wsum) || m;
+  const avg = 1 - LYRIC_TAPER / 2;
+  const fit = LYRIC_MAX_W / (wsum * avg);
+  const b = Math.max(9.5, Math.min(base, fit));
+  for (let k = 0; k < m; k++) {
+    const t = m > 1 ? k / (m - 1) : 1; // 0 = 最外侧，1 = 最靠盘心
+    chars[k].style.fontSize = (b * (1 - LYRIC_TAPER * t)).toFixed(2) + "px";
+  }
+  el.style.fontSize = b.toFixed(2) + "px";
+}
+
 function updateLyricFan(active) {
   if (active === S.lyricActive) return;
   S.lyricActive = active;
   const n = S.lyricEls.length;
   if (!n) return;
 
-  // 1) 先定字号（字号会影响折行与高度）
+  // 1) 先定字号（字号会影响高度）；每句再按“越靠盘心越小”逐字收窄
   for (let i = 0; i < n; i++) {
     const { el } = S.lyricEls[i];
     const ad = Math.abs(i - active);
-    el.style.fontSize = `${Math.max(13, 22 - ad * 2.4)}px`;
+    taperLine(el, Math.max(13, 22 - ad * 2.4));
     el.style.opacity = ad > 3 ? 0 : String(Math.max(0.05, 1 - ad * 0.26));
     el.classList.toggle("is-active", i === active);
   }

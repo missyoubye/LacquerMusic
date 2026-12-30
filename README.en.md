@@ -129,6 +129,7 @@ The lyric parser is implemented in `app/src/lyrics.js`:
 - `parseLyricText` / `mergeCharLines` / `stripYrcMarks`: word-by-word (YRC-style) rows are **merged into whole lines along the time axis** before layout, and per-word marks are removed, so a song renders identically whether it arrives as plain LRC or as karaoke timing.
 - The render side simply calls this parser from `app/src/main.js`; timestamps are no longer painted on the platter as lyric text.
 - Lyrics stay on the black: the fan's centre coincides with the platter's centre, and a ring-shaped mask cuts everything inside the centre label and outside the strobe dots, so words only ever appear on the black vinyl and never cover the artwork in the middle.
+- Radial type: inside one line the characters nearest the label are the smallest and grow outward, so each line reads as if it were radiating along the record's radius; a line that would run too wide is scaled down as a whole so it never crosses the strobe dots.
 
 ### Windows SMTC integration
 
