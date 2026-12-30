@@ -219,7 +219,7 @@ const i18nObserver = new MutationObserver((mutations) => {
 });
 i18nObserver.observe(document.body, { subtree: true, childList: true, characterData: true });
 
-const ARM_MIN = 12;   // 外圈（唱针落在唱片外缘）
+const ARM_MIN = 15;   // 外圈（盘面上移 40px 后重算，针尖仍落在片缘内侧）
 const ARM_MAX = 42;   // 内圈（唱针落在标签边缘）
 
 /* ---------------- 舞台缩放 ---------------- */

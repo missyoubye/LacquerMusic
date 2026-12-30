@@ -48,18 +48,18 @@
             <!-- 臂管用 SVG 一笔画出，拐弯处是连续的圆角连接 -->
             <svg class="arm-tube" viewBox="-100 -100 200 700" width="200" height="700" aria-hidden="true">
               <!-- 底管投影：用偏移的深色描边模拟，避免 filter 每帧重算 -->
-              <path d="M 0 -70 L 0 385 Q 0 410 -11 432 L -49 510" fill="none" stroke="rgba(0,0,0,0.32)"
+              <path d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(0,0,0,0.32)"
                     stroke-width="30" stroke-linecap="round" stroke-linejoin="round"
                     transform="translate(6,9)"/>
               <!-- 底管 -->
-              <path d="M 0 -70 L 0 385 Q 0 410 -11 432 L -49 510" fill="none" stroke="#a9afb7"
+              <path d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="#a9afb7"
                     stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
               <!-- 背光侧暗部 -->
-              <path d="M 0 -70 L 0 385 Q 0 410 -11 432 L -49 510" fill="none" stroke="rgba(38,42,47,0.6)"
+              <path d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(38,42,47,0.6)"
                     stroke-width="11" stroke-linecap="round" stroke-linejoin="round"
                     transform="translate(8,0)"/>
               <!-- 迎光侧高光 -->
-              <path d="M 0 -70 L 0 385 Q 0 410 -11 432 L -49 510" fill="none" stroke="rgba(255,255,255,0.9)"
+              <path d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(255,255,255,0.9)"
                     stroke-width="8" stroke-linecap="round" stroke-linejoin="round"
                     transform="translate(-6,0)"/>
             </svg>
@@ -133,6 +133,7 @@
 
           <button class="tbtn tbtn-like" id="btnLike" title="喜欢 (B)"><span class="ico" data-icon="heart"></span></button>
           <button class="tbtn tbtn-small" id="btnQueue" title="播放列表 (Tab)"><span class="ico" data-icon="queue"></span></button>
+          <button class="tbtn tbtn-wave" id="btnWave" title="音频波形"><span class="wave-ico"><i></i><i></i><i></i><i></i></span></button>
 
           <div class="groove progress" id="progress">
             <div class="groove-ticks"></div>
@@ -213,7 +214,7 @@
       <aside class="mine-panel" id="minePanel" hidden>
         <div class="mine-pages">
           <section class="mine-page is-on" data-page="stats">
-            <div class="mine-title">收听概览</div>
+            <div class="mine-title">听痕</div>
             <div class="mine-cards">
               <div class="mine-card"><b id="stToday">0</b><span>今日收听</span></div>
               <div class="mine-card"><b id="stWeek">0</b><span>本周收听</span></div>
@@ -427,7 +428,7 @@
                 <div><kbd>R</kbd><span>单曲 / 列表循环</span></div>
                 <div><kbd>Shift</kbd><span>+ WASD / Space 仍调音量、进度、播放</span></div>
                 <div class="sc-sep"><span>我的 / 编辑页</span></div>
-                <div><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><span>我的界面：收听概览 / 设置 / 关于</span></div>
+                <div><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><span>我的界面：听痕 / 设置 / 关于</span></div>
                 <div><kbd>任意键</kbd><span>退出我的 / 抽屉 / 取消编辑</span></div>
               </div>
             </details>
@@ -455,7 +456,7 @@
             <div class="support-card about-notes">
               <p><em>布局</em>面板重定为 364×740，控件按 24px 基线重新锚点，唱盘缩至 596、唱臂左移让出净空。</p>
               <p><em>铭牌</em>下沿多了可编辑的暗刻铜字，回车落盘，三套皮肤各自配色。</p>
-              <p><em>收听概览</em>统计页更名，卡片统一为收听时长，柱状图磨成了凹槽频谱柱。</p>
+              <p><em>听痕</em>统计页更名，卡片统一为收听时长，柱状图磨成了凹槽频谱柱。</p>
               <p><em>曲库</em>演示曲目与清单一一对应，静态托管没有扫描接口时自动回落到内置曲库。</p>
             </div>
 
@@ -492,7 +493,7 @@
 
         <div class="mine-switch" id="mineSwitch">
           <span class="mine-knob" id="mineKnob"></span>
-          <button class="is-on" data-page="stats"><span>收听概览</span></button>
+          <button class="is-on" data-page="stats"><span>听痕</span></button>
           <button data-page="settings"><span>设置</span></button>
           <button data-page="about"><span>关于</span></button>
         </div>
@@ -602,9 +603,13 @@
 
       <!-- 铭牌签名：刻在机身下沿，单击可改 -->
       <div class="nameplate" id="nameplate" title="单击刻字">
+        <div class="np-wave" id="npWave" aria-hidden="true"></div>
         <span class="np-text" id="npText" data-placeholder="点此留下你的签名"></span>
         <span class="np-tip" id="npTip">单击可刻字</span>
       </div>
+
+      <!-- 暗金音符：烫印在机身右下空白处 -->
+      <span class="np-note" aria-hidden="true"></span>
 
       <div class="toast" id="toast" hidden></div>
     </div>

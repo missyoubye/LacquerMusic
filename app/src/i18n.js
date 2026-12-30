@@ -44,7 +44,7 @@ export const EN = {
   "我的喜欢": "Favorites",
 
   // Mine
-  "收听概览": "Overview",
+  "听痕": "Traces",
   "今日收听": "Today",
   "本周收听": "This week",
   "本月收听": "This month",

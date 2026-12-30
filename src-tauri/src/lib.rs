@@ -50,6 +50,8 @@ pub struct Settings {
     pub music_dirs: Vec<String>,
     pub signature: Option<String>,
     pub skin: Option<String>,
+    #[serde(default)]
+    pub wave: Option<bool>,
     pub volume: Option<f64>,
     #[serde(default)]
     pub gpu_accel: Option<bool>,

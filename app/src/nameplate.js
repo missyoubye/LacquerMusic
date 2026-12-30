@@ -3,6 +3,7 @@
  * 纯文本写入（不用 innerHTML），长度上限 24 字，落盘到 settings.signature。
  */
 const KEY = "lacquer.signature";
+const WAVE_KEY = "lacquer.wave";
 const DEFAULT_TEXT = "听雨入木，留声成纹";
 const MAX_CHARS = 24;
 
@@ -12,7 +13,40 @@ export function mountNameplate({ bridge, settings } = {}) {
   const wrap = document.getElementById("nameplate");
   const txt = document.getElementById("npText");
   const tip = document.getElementById("npTip");
+  const wave = document.getElementById("npWave");
+  const waveBtn = document.getElementById("btnWave");
   if (!wrap || !txt) return null;
+
+  /* 铭牌内的轻波形：固定长度的确定性起伏，开启时才显现 */
+  if (wave && !wave.childElementCount) {
+    const n = 76;
+    let seed = 9;
+    for (let i = 0; i < n; i++) {
+      seed = (seed * 1103515245 + 12345) % 2147483647;
+      const r = Math.abs(seed % 1000) / 1000;
+      const env = Math.sin((i / (n - 1)) * Math.PI * 0.98);
+      const h = Math.round(6 + env * (10 + r * 44));
+      const bar = document.createElement("i");
+      bar.style.height = h + "px";
+      wave.appendChild(bar);
+    }
+  }
+
+  let waveOn = false;
+  const applyWave = (on) => {
+    waveOn = !!on;
+    wrap.classList.toggle("wave-on", waveOn);
+    waveBtn?.classList.toggle("is-on", waveOn);
+    waveBtn?.setAttribute("aria-pressed", waveOn ? "true" : "false");
+  };
+  const persistWave = async (on) => {
+    try {
+      localStorage.setItem(WAVE_KEY, on ? "1" : "0");
+    } catch {}
+    try {
+      await bridge?.saveSettings?.({ wave: on });
+    } catch {}
+  };
 
   let committed = "";
   let raf = 0;
@@ -46,6 +80,15 @@ export function mountNameplate({ bridge, settings } = {}) {
     } catch {}
   }
   apply(initial || DEFAULT_TEXT);
+
+  let waveSaved = settings && typeof settings.wave === "boolean" ? settings.wave : null;
+  if (waveSaved === null) {
+    try {
+      const raw = localStorage.getItem(WAVE_KEY);
+      waveSaved = raw === null ? true : raw === "1";
+    } catch {}
+  }
+  applyWave(waveSaved);
 
   const setTip = (text) => {
     if (tip) tip.textContent = text;
@@ -115,5 +158,18 @@ export function mountNameplate({ bridge, settings } = {}) {
     }
   });
 
-  return { apply, get value() { return committed; } };
+  const setWave = (on) => {
+    applyWave(on);
+    persistWave(waveOn);
+  };
+
+  waveBtn?.addEventListener("click", () => setWave(!waveOn));
+
+  return {
+    apply,
+    setWave,
+    toggleWave: () => setWave(!waveOn),
+    get waveOn() { return waveOn; },
+    get value() { return committed; },
+  };
 }

@@ -7,19 +7,32 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
 - **Layout (plan B)**: panel re-set to 364×740 at x=812; wordmark, dot-matrix
   display, mini keys, knob anchor, step LEDs, switches, transport, fader,
   progress groove, favourite and queue all re-anchored on a 24px baseline grid.
+  The bottom row now holds three equal 54×52 keys (favourite / queue / waveform).
   Platter scaled to 596px, tonearm shifted left 154px, leaving 31px of clearance
   between the counterweight and the panel edge.
-- **Nameplate signature**: an engraved brass line on the lower deck
-  («听雨入木，留声成纹» by default). Click to edit, Enter saves, Esc cancels,
-  24-character cap, persisted through `bridge.saveSettings({ signature })`;
-  colours are recomputed for walnut, graphite and aluminium.
+- **Brass nameplate**: a lathe-turned brass plate (596×72, the width of the
+  platter) sits under the round «我的» key, which overlaps its head. The plate is
+  turned around the platter spindle so no turning centre ever shows, carries a
+  milled border groove 9px in from the edge, and the default line
+  «听雨入木，留声成纹» is engraved 34px deep-on-brass. Click to edit, Enter saves,
+  Esc cancels, 24-character cap, persisted through `bridge.saveSettings({ signature })`.
+- **Waveform on the plate**: a new key in the bottom row toggles a light
+  76-bar waveform that is soft-lighted straight onto the nameplate; state is
+  persisted through `bridge.saveSettings({ wave })` and `localStorage`.
+- **Stamped gold note**: an eighth-note drawn as a single gold stroke and
+  blended onto the deck (screen on walnut/graphite, multiply on brushed
+  aluminium) instead of being floated above it with a drop shadow.
+- **Platter raised / arm shortened**: the platter sits 40px higher (126–722) so
+  the deck reads less crowded, the tonearm tube and elbow were shortened by the
+  same 40px, and `ARM_MIN` was re-derived (12°→15°) so the stylus still lands
+  inside the record edge.
   Two OFL handwriting faces ship as woff2 subsets: Zhi Mang Xing (GB2312 subset,
   2.2MB) and Dancing Script (Latin subset, 42KB), both at regular weight only.
 - **New cartridge**: titanium headshell with an inset window, brass cartridge
   body, two mounting screws, hair-thin cantilever, white stylus tip and a side
   finger lift.
-- **Overview page**: the stats page is now «收听概览»; the four cards read as
-  listening time; the chart became grooved spectrum bars (milled slot + brass
+- **Traces page**: the stats page is now «听痕» (EN: Traces); the four cards read
+  as listening time; the chart became grooved spectrum bars (milled slot + brass
   level, per-skin gradients). Card labels, range options and the empty state
   were rewritten to match.
 - **Favourites cover**: the pink glass heart is replaced by a dark brass plate

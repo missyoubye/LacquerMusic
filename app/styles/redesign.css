@@ -516,9 +516,33 @@ body[data-skin="silver"] #stage .sw .toggle .cap {
 #stage .tbtn-like.is-on .ico { color: #f3c26a; }
 #stage .tbtn-like.is-on::after { border-radius: 16px; }
 #stage .tbtn-small {
-  left: 1008px !important; top: 700px !important;
-  width: 44px !important; height: 42px !important;
-  border-radius: 14px !important;
+  left: 1006px !important; top: 700px !important;
+  width: 54px !important; height: 52px !important;
+  border-radius: 16px !important;
+}
+/* 波形键：与心形 / 列表键同规格，52px 一排 */
+#stage .tbtn-wave {
+  position: absolute;
+  left: 1066px !important; top: 700px !important;
+  width: 54px !important; height: 52px !important;
+  border-radius: 16px !important;
+}
+#stage .tbtn-wave .wave-ico {
+  display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; gap: 3px;
+}
+#stage .tbtn-wave .wave-ico i {
+  display: block; width: 2px; border-radius: 1px;
+  background: linear-gradient(180deg, #f2d8a6, #b98f49);
+  box-shadow: 0 1px 0 rgba(255, 246, 220, 0.22);
+  transition: height 0.18s ease, background 0.18s ease;
+}
+#stage .tbtn-wave .wave-ico i:nth-child(1) { height: 8px; }
+#stage .tbtn-wave .wave-ico i:nth-child(2) { height: 18px; }
+#stage .tbtn-wave .wave-ico i:nth-child(3) { height: 26px; }
+#stage .tbtn-wave .wave-ico i:nth-child(4) { height: 14px; }
+#stage .tbtn-wave.is-on .wave-ico i {
+  background: linear-gradient(180deg, #fff0cd, #e0b46d);
 }
 
 #stage .mini-btn {
@@ -1216,11 +1240,14 @@ body[data-skin="silver"] #stage .cab-sleeve {
  * ============================================================ */
 #stage .platter {
   left: -48px !important;
-  top: 58px !important;
+  top: 18px !important;
   transform: scale(.8054) !important;
   transform-origin: 50% 50% !important;
 }
 #stage .tonearm { transform: translate(-154px, 8px) !important; }
+/* 盘面上移 40px：扇形歌词圆心跟随；唱臂直管与弯折同步收 40，唱头仍落在片面上 */
+#stage .lyrics-fan { top: 388px !important; }
+#stage .elbow { top: 370px !important; }
 
 /* ============================================================
  * 铭牌签名：暗刻黄铜字（三套皮肤各自配色）
@@ -1238,44 +1265,77 @@ body[data-skin="silver"] #stage .cab-sleeve {
 
 #stage .nameplate {
   position: absolute;
-  left: 146px;
-  top: 740px;
-  width: 476px;
-  height: 62px;
-  padding: 0 8px;
+  left: 24px;
+  top: 748px;
+  width: 596px;
+  height: 72px;
+  /* 左侧「我的」圆钮压在牌头，文字在可见牌面上视觉居中 */
+  padding: 0 0 0 100px;
   display: flex;
   align-items: center;
-  border-radius: 8px;
+  justify-content: center;
+  border-radius: 5px;
   z-index: 7;
   cursor: text;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 26% 6%, rgba(255, 250, 230, 0.30) 0%, rgba(255, 250, 230, 0.06) 34%, rgba(255, 250, 230, 0) 62%),
+    radial-gradient(ellipse at 84% 104%, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.08) 46%, rgba(0, 0, 0, 0) 72%),
+    repeating-radial-gradient(circle at 50% -620%,
+      rgba(255, 247, 226, 0.085) 0 1.4px, rgba(0, 0, 0, 0.12) 1.4px 4.2px),
+    linear-gradient(102deg,
+      #6b4f21 0%, #a37f42 14%, #d9c094 34%, #a8853f 50%,
+      #7b5c25 66%, #c2a067 84%, #8a6a2e 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 250, 232, 0.5),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.5),
+    0 6px 14px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.2s ease;
+}
+/* 内缩刻槽：暗线 + 下沿亮线，像被刻进去一圈 */
+#stage .nameplate::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 2px;
+  border: 1px solid rgba(28, 16, 3, 0.5);
+  box-shadow:
+    0 1px 0 rgba(255, 248, 220, 0.32),
+    inset 0 1px 1px rgba(30, 18, 3, 0.28);
+  pointer-events: none;
+  z-index: 3;
 }
 #stage .np-text {
+  position: relative;
+  z-index: 2;
   display: block;
   max-width: 100%;
   font-family: "Lacquer Script", "Lacquer Hand", "Segoe Script", cursive;
-  font-size: 30px;
+  font-size: 34px;
   line-height: 1.1;
-  letter-spacing: 0.02em;
+  letter-spacing: 2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: transparent;
-  background-image: linear-gradient(176deg, #ffeecb 0%, #e6c489 32%, #c1934e 62%, #8b6229 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  filter: drop-shadow(0 1px 0 rgba(255, 238, 204, 0.26)) drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.6));
+  color: #1c1001;
+  -webkit-text-fill-color: #1c1001;
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 248, 224, 0.62);
   outline: none;
-  caret-color: #f3c26a;
+  caret-color: #2a1a04;
 }
-#stage .nameplate.is-long .np-text { font-size: 22px; }
 #stage .nameplate:hover .np-text {
-  filter: drop-shadow(0 1px 0 rgba(255, 244, 216, 0.55)) drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.55)) brightness(1.08);
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 250, 232, 0.8);
 }
+#stage .nameplate.is-long .np-text { font-size: 24px; letter-spacing: 1px; }
 #stage .nameplate.is-empty .np-text {
-  background-image: none;
-  color: rgba(214, 178, 112, 0.42);
-  filter: none;
+  color: rgba(40, 24, 6, 0.42);
+  -webkit-text-fill-color: rgba(40, 24, 6, 0.42);
+  text-shadow: 0 1px 0 rgba(255, 248, 224, 0.4);
 }
 #stage .nameplate.is-empty .np-text::before {
   content: attr(data-placeholder);
@@ -1283,25 +1343,28 @@ body[data-skin="silver"] #stage .cab-sleeve {
   font-size: 20px;
   letter-spacing: 0.06em;
 }
+/* 编辑态：牌面被抛光提亮，字改成实心深色便于看清输入 */
 #stage .nameplate.is-editing {
-  background: rgba(255, 236, 200, 0.045);
-  box-shadow: inset 0 0 0 1px rgba(214, 178, 112, 0.45), 0 0 18px rgba(0, 0, 0, 0.35);
+  /* 保留车花纹理，只把牌面抛亮一档 */
+  filter: brightness(1.06) saturate(1.04);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 252, 240, 0.6),
+    0 6px 16px rgba(0, 0, 0, 0.55);
 }
 #stage .nameplate.is-editing .np-text {
-  background-image: none;
-  color: #f4e3c2;
-  -webkit-background-clip: border-box;
-  background-clip: border-box;
-  filter: none;
+  color: #180f02;
+  -webkit-text-fill-color: #180f02;
+  text-shadow: none;
 }
 #stage .np-tip {
   position: absolute;
-  right: 8px;
-  top: -17px;
+  right: 14px;
+  top: -18px;
   font-family: "Segoe UI", "PingFang SC", sans-serif;
   font-size: 10.5px;
   letter-spacing: 0.16em;
-  color: rgba(214, 178, 112, 0.5);
+  color: rgba(214, 178, 112, 0.55);
   opacity: 0;
   transition: opacity 0.18s ease;
   pointer-events: none;
@@ -1310,14 +1373,49 @@ body[data-skin="silver"] #stage .cab-sleeve {
 #stage .nameplate:hover .np-tip,
 #stage .nameplate.is-editing .np-tip { opacity: 1; }
 
-body[data-skin="dark"] #stage .np-text {
-  background-image: linear-gradient(176deg, #f2eee4 0%, #cfc7b6 34%, #9b9281 64%, #675f50 100%);
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18)) drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.7));
+/* ---------------- 铭牌上的轻波形：软光叠加，不抢刻字 ---------------- */
+#stage .np-wave {
+  position: absolute;
+  inset: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
-body[data-skin="silver"] #stage .np-text {
-  background-image: linear-gradient(176deg, #7a5421 0%, #a97c3c 42%, #6d4a1c 76%, #3f2a0e 100%);
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.8)) drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.22));
+#stage .nameplate.wave-on .np-wave { opacity: 0.7; }
+#stage .np-wave i {
+  display: block;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, rgba(255, 248, 225, 0.95), rgba(255, 236, 190, 0.65));
 }
+
+/* ---------------- 暗金音符：烫进木纹里的金线 ---------------- */
+#stage .np-note {
+  position: absolute;
+  left: 666px;
+  top: 700px;
+  width: 76px;
+  height: 106px;
+  z-index: 6;
+  pointer-events: none;
+  background: url("../assets/icons/note-gold.svg") center / contain no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  filter: saturate(0.92);
+}
+
+/* 拉丝铝底太亮：音符改用正片叠底压成暗金刻痕 */
+body[data-skin="silver"] #stage .np-note {
+  mix-blend-mode: multiply;
+  opacity: 0.7;
+  filter: saturate(1.75) brightness(1.22);
+}
+
 body.is-fs #stage .nameplate { opacity: 0.25; }
 body.is-fs #stage .nameplate:hover { opacity: 1; }
 
@@ -1467,7 +1565,7 @@ body.is-fs #stage .nameplate:hover { opacity: 1; }
 }
 
 /* ============================================================
- * 收听概览：24px 基线网格 + 凹槽频谱柱
+ * 听痕：24px 基线网格 + 凹槽频谱柱
  * ============================================================ */
 #stage .mine-panel { padding: 30px 24px 24px; }
 #stage .mine-page { padding-right: 4px; }

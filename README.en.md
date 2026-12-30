@@ -26,7 +26,7 @@ LacquerMusic is a local-first desktop music player shaped like a physical turnta
 | Material | Where | How |
 | --- | --- | --- |
 | **Walnut · 胡桃木** | Deck | Layered wood gradients plus fine grain noise, edges darkened for depth |
-| **Brass · 黄铜** | Wordmark, knobs, cartridge, nameplate, spectrum bars | Brushed linear gradients with opposed rim highlights; engraving comes from paired drop shadows |
+| **Brass · 黄铜** | Wordmark, knobs, cartridge, nameplate, spectrum bars, stamped note | Brushed linear gradients with opposed rim highlights; engraving comes from paired drop shadows |
 | **Aluminium · 拉丝铝** | Tonearm, headshell, fader cap | Periodic light/dark banding fakes a lathe finish; the specular band shifts with the view |
 | **Graphite · 石墨** | Dark skin, sub-panel | Desaturated charcoal with a faint cool light so brass pops |
 
@@ -39,7 +39,7 @@ The three skins (walnut / graphite / aluminium) are not colour swaps: brass read
 | Problem | Symptom | Now |
 | --- | --- | --- |
 | Panel overflow | "Previous" pushed past the sub-panel edge, the knob tick ring covered a switch, the counterweight squeezed against the panel | Panel re-set to 364×740 at x=812; 17 controls re-anchored on a 24px baseline grid, all inside and non-overlapping |
-| Empty lower deck | Everything below the transport keys was bare wood | An engraved **nameplate**: brass lettering, click to edit, Enter to save, recoloured per skin |
+| Empty lower deck | Everything below the transport keys was bare wood | A **lathe-turned brass plate** (596×72, the platter's width, tucked under the round «我的» key): milled border groove, engraved handwriting, click to edit, Enter to save; the third key soft-lights a waveform straight onto it |
 | Blank library on static hosting | Serving the folder with any plain static server showed an empty library | The browser probes the scan endpoint and falls back to the built-in library, so it plays out of the box |
 | Demo tracks half-registered | Twelve audio files on disk, only three in the playlist | Manifest matches files one-to-one: 12 tracks grouped into 4 records, visible in the drawer |
 | Fuzzy stats | "Plays today / this week" read like counts but meant duration; the chart was generic orange blocks | Renamed **Overview**, cards now read as listening time, and the chart became **grooved spectrum bars**: a milled slot with a brass level |
@@ -59,7 +59,8 @@ The three skins (walnut / graphite / aluminium) are not colour swaps: brass read
 | My screen | `Z` |
 | Equalizer | `4` |
 | Immersive fullscreen | `F` |
-| Nameplate | Click the line on the lower deck, `Enter` saves, `Esc` cancels |
+| Nameplate | Click the brass plate on the lower deck, `Enter` saves, `Esc` cancels |
+| Waveform on plate | Third key in the bottom row: soft-lights a light waveform onto the plate |
 
 ---
 
