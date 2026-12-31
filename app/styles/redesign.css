@@ -623,8 +623,10 @@ body[data-skin="silver"] #stage .btn-list .ico, body[data-skin="silver"] #stage 
 #stage .fader-fill {
   left: 10px;
   width: 3px;
-  background: linear-gradient(180deg, #7c5420, #f2d195) !important;
-  box-shadow: 0 0 8px rgba(242, 202, 132, 0.6) !important;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--accent) 42%, #1d1206),
+    color-mix(in srgb, var(--accent) 78%, #fff2d6)) !important;
+  box-shadow: 0 0 8px var(--accent-glow) !important;
 }
 #stage .fader-knob {
   left: 1px !important;
@@ -685,17 +687,22 @@ body[data-skin="silver"] #stage .fader-track {
     0 1px 0 rgba(255, 236, 196, 0.06) !important;
 }
 #stage .groove-fill {
-  background: linear-gradient(90deg, rgba(122, 84, 28, 0.9), #f0cd92) !important;
-  box-shadow: 0 0 9px rgba(240, 200, 130, 0.55) !important;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--accent) 46%, #24170a),
+    color-mix(in srgb, var(--accent) 82%, #fff4dc)) !important;
+  box-shadow: 0 0 9px var(--accent-glow) !important;
 }
 #stage .prog-head {
   width: 5px;
   height: 28px;
   margin-top: -14px;
   border-radius: 3px;
-  background: linear-gradient(180deg, #fff4d8, #d8a94f 46%, #8a5f1c);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--accent) 26%, #fff8e8) 0%,
+    var(--accent) 46%,
+    color-mix(in srgb, var(--accent) 62%, #2a1a06) 100%);
   box-shadow:
-    0 0 12px rgba(244, 202, 130, 0.85),
+    0 0 12px var(--accent-glow),
     inset 0 1px 0 rgba(255, 252, 240, 0.9);
 }
 
@@ -989,9 +996,9 @@ body[data-skin="silver"] #stage .set-field .mine-input::placeholder { color: rgb
   color: #fff3dd;
 }
 #stage .mine-btn.is-on {
-  border-color: rgba(226, 190, 126, 0.55);
-  background: rgba(217, 138, 53, 0.20);
-  color: #ffd9a0;
+  border-color: color-mix(in srgb, var(--accent) 62%, #ead2a2);
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: color-mix(in srgb, var(--accent) 55%, #fff6e2);
 }
 #stage .mine-btn.is-danger {
   border-color: rgba(214, 106, 90, 0.45);
@@ -1128,6 +1135,8 @@ body[data-skin="silver"] #stage .set-path { color: rgba(58, 48, 30, 0.55); }
     0 2px 8px rgba(0, 0, 0, 0.4);
 }
 #stage .set-field.is-wide { margin-bottom: 9px; }
+#stage .set-note { margin: 2px 0 11px; }
+#stage .set-note:last-child { margin-bottom: 0; }
 
 /* ============================================================
  * 列表 / 抽屉 / 均衡器 / 编辑：侧板与圆钮统一为木纹 + 黄铜
@@ -1229,10 +1238,10 @@ body[data-skin="silver"] #stage .list-main {
   font-family: "Georgia", serif;
 }
 #stage .mode-btn.is-on {
-  border-color: rgba(226, 190, 126, 0.7);
-  color: #ffdca6;
-  background: rgba(217, 138, 53, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 246, 226, 0.16), 0 0 12px rgba(217, 138, 53, 0.25);
+  border-color: color-mix(in srgb, var(--accent) 66%, #ead2a2);
+  color: color-mix(in srgb, var(--accent) 55%, #fff6e2);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 226, 0.16), 0 0 12px var(--accent-soft);
 }
 #stage .list-search,
 #stage .ep-input {
@@ -1268,7 +1277,7 @@ body[data-skin="silver"] #stage .tb-btn[data-win="close"]:hover::after { backgro
   letter-spacing: 0.08em !important;
   opacity: 0.30 !important;
 }
-#stage .index-rail button.is-on { color: #f2c078 !important; opacity: 1 !important; }
+#stage .index-rail button.is-on { color: color-mix(in srgb, var(--accent) 55%, #fff2d8) !important; opacity: 1 !important; }
 #stage .index-rail button:hover { color: #ffe0a8 !important; opacity: 1 !important; }
 #stage .rail-track { right: 10px !important; }
 #stage .rail-album { left: 20px !important; }
@@ -1347,6 +1356,18 @@ body[data-skin="silver"] #stage .cab-sleeve {
 @font-face {
   font-family: "Lacquer Script";
   src: url("../assets/fonts/dancingscript-subset.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("../assets/fonts/lxgw-wenkai-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../assets/fonts/noto-sans-sc-subset.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {

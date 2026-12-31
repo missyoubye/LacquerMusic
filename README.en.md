@@ -77,6 +77,19 @@ The bar heights are not a drawn pattern but **the spectrum of the track that is 
 
 ---
 
+### Lyric colour and typeface
+
+Two controls under Settings → Appearance, both scoped to the lyrics on the platter — nothing else in the interface changes:
+
+- **Lyric colour**: eight presets (off-white / white / warm gold / celadon / mist blue / lotus pink / soft violet / sprout green); the line being sung is lifted one step brighter so it reads ahead of the rest.
+- **Lyric typeface**: system sans (default, no extra weight), LXGW WenKai, Noto Sans SC, or Zhi Mang Xing (handwriting).
+
+The two new faces are subset to the GB2312 common characters plus Latin and punctuation — 1.6MB and 1.1MB of woff2, both shipped inside the app and never fetched from the network. Both are SIL Open Font License 1.1; the licence texts sit in `app/assets/fonts/`.
+
+### Accent colour
+
+The seven presets under Settings → Appearance → Accent now tint the progress fill, the progress head's glow, the volume fader fill, the "on" state of the settings buttons, the playback-mode keys and the letter-index selection. The first preset is the original brass, so the default look is unchanged; the wood and metal of the chassis never follow it.
+
 ## Three themes · 三套主题
 
 | Theme | Ground | Character | How to switch |

@@ -58,6 +58,8 @@ const S = {
   dotColors: { title: "", time: "" },
   skin: "walnut",
   accent: "#d98a35",
+  lyricColor: "#e6e9ee",
+  lyricFont: "system",
   minePage: "stats",
   board: 0,
   pendingSeek: null,
@@ -1711,6 +1713,25 @@ function applyProgress(p, moveArm = true) {
 /* ---------------- 皮肤 / 强调色 ---------------- */
 const ACCENTS = ["#d98a35", "#ff8a3d", "#ffd23f", "#4ade80", "#38bdf8", "#a78bfa", "#f472b6"];
 
+/* 盘面歌词：颜色与字体都只作用于歌词层 */
+const LYRIC_COLORS = [
+  { hex: "#e6e9ee", zh: "灰白", en: "Off white" },
+  { hex: "#ffffff", zh: "纯白", en: "White" },
+  { hex: "#f2d195", zh: "暖金", en: "Warm gold" },
+  { hex: "#8fd7c6", zh: "青瓷", en: "Celadon" },
+  { hex: "#a8c8f0", zh: "雾蓝", en: "Mist blue" },
+  { hex: "#f0b6c8", zh: "藕粉", en: "Lotus pink" },
+  { hex: "#c9b6f2", zh: "淡紫", en: "Soft violet" },
+  { hex: "#bddc9a", zh: "芽绿", en: "Sprout green" },
+];
+
+const LYRIC_FONTS = {
+  system: '"Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
+  wenkai: '"LXGW WenKai", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
+  noto: '"Noto Sans SC", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
+  hand: '"Lacquer Hand", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
+};
+
 function hexToRgb(h) {
   const n = parseInt(String(h).replace("#", ""), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -1798,6 +1819,17 @@ function hslToHex(h, s, l) {  s /= 100;
 
 const SKIN_IDS = ["walnut", "dark", "silver"];
 
+/* 歌词颜色：选中的颜色给正文，当前句再与白混一点提亮 */
+function applyLyricStyle() {
+  const root = document.documentElement;
+  const hex = S.lyricColor || "#e6e9ee";
+  const [r, g, b] = hexToRgb(hex);
+  root.style.setProperty("--lyric-col", hex);
+  const lift = (v) => Math.round(v + (255 - v) * 0.3);
+  root.style.setProperty("--lyric-col-active", `rgb(${lift(r)}, ${lift(g)}, ${lift(b)})`);
+  root.style.setProperty("--lyric-font", LYRIC_FONTS[S.lyricFont] || LYRIC_FONTS.system);
+}
+
 function applyTheme() {
   if (!SKIN_IDS.includes(S.skin)) S.skin = "walnut";
   document.body.dataset.skin = S.skin;
@@ -1809,6 +1841,7 @@ function applyTheme() {
   const skinSel = $("#mineSkin");
   if (skinSel) skinSel.value = S.skin;
   applyDotColors();
+  applyLyricStyle();
 }
 
 // 关于页显示的版本号；打包版本由 src-tauri/tauri.conf.json 决定，桌面端再用 Tauri 的
@@ -6462,6 +6495,37 @@ function bind() {
     });
   }
 
+  // 歌词颜色 / 字体
+  const lcSel = $("#mineLyricColor");
+  if (lcSel && !lcSel.options.length) {
+    const lang = S.lang === "en";
+    LYRIC_COLORS.forEach((c) => {
+      const o = document.createElement("option");
+      o.value = c.hex;
+      o.textContent = lang ? c.en : c.zh;
+      o.dataset.zh = c.zh;
+      o.dataset.en = c.en;
+      lcSel.appendChild(o);
+    });
+  }
+  if (lcSel) {
+    lcSel.value = S.lyricColor || "#e6e9ee";
+    lcSel.addEventListener("change", () => {
+      S.lyricColor = lcSel.value;
+      try { localStorage.setItem("stef.lyricColor", S.lyricColor); } catch {}
+      applyLyricStyle();
+    });
+  }
+  const lfSel = $("#mineLyricFont");
+  if (lfSel) {
+    lfSel.value = S.lyricFont || "system";
+    lfSel.addEventListener("change", () => {
+      S.lyricFont = lfSel.value;
+      try { localStorage.setItem("stef.lyricFont", S.lyricFont); } catch {}
+      applyLyricStyle();
+    });
+  }
+
   const scratchBtn = $("#mineScratch");
   if (scratchBtn) {
     const syncScratch = () => {
@@ -7137,6 +7201,10 @@ setLanguage(S.lang, { silent: true });
     if (sk) S.skin = sk;
     const ac = localStorage.getItem("stef.accent");
     if (ac) S.accent = ac;
+    const lc = localStorage.getItem("stef.lyricColor");
+    if (lc) S.lyricColor = lc;
+    const lf = localStorage.getItem("stef.lyricFont");
+    if (lf) S.lyricFont = lf;
     const sv = localStorage.getItem("stef.synth");
     if (sv != null) S.synth = Number(sv) || 0;
   } catch {}

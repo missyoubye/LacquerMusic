@@ -28,6 +28,19 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   (`src-tauri/src/specbank.rs`) tapped after the EQ through a rodio source
   (`src-tauri/src/spectrum.rs`), published as `audio_spectrum` and smoothed plus
   auto-gained in the UI thread; browser builds analyse the media element instead.
+- **Accent colour reaches the panel again**: the redesign had hard-coded brass
+  gradients over the progress fill, the progress head and the fader fill, so the
+  seven accent presets changed nothing. Those rules now derive their colours from
+  `--accent` with `color-mix`, and the "on" states of the settings buttons, the
+  playback-mode keys and the letter index follow it too; the first preset is the
+  original brass, so the default look is unchanged.
+- **Lyric colour and typeface**: two new rows under Settings → Appearance. Eight
+  lyric colours (off-white … sprout green) drive `--lyric-col`, with the active
+  line lifted one step through `--lyric-col-active`; four typefaces drive
+  `--lyric-font` — system sans, LXGW WenKai, Noto Sans SC and Zhi Mang Xing.
+  Both new faces are OFL 1.1, subset to GB2312 plus Latin and punctuation with
+  `pyftsubset` (1.6MB and 1.1MB of woff2) and shipped inside the bundle, so the
+  lyrics never reach for the network.
 - **Lyrics stay on the black**: the fan is now centred on the platter's centre
   (the CSS scale had moved the disc but not the fan) and clipped by a ring mask
   that excludes the centre label and everything outside the strobe dots, so the

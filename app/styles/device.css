@@ -916,7 +916,8 @@
   white-space: nowrap;
   font-size: 22px;
   line-height: 1.16;
-  color: #d6dade;
+  font-family: var(--lyric-font, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif);
+  color: var(--lyric-col, #e6e9ee);
   text-shadow:
     0 1px 3px rgba(0, 0, 0, 0.95),
     0 0 12px rgba(0, 0, 0, 0.75);
@@ -926,7 +927,7 @@
 .lyric-chars i { font-style: normal; display: inline; }
 
 .lyric-line.is-active {
-  color: #ffffff;
+  color: var(--lyric-col-active, #ffffff);
   font-weight: 600;
   text-shadow:
     0 1px 4px rgba(0, 0, 0, 1),
