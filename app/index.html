@@ -46,19 +46,42 @@
             <div class="counterweight"></div>
             <!-- 臂管用 SVG 一笔画出，拐弯处是连续的圆角连接 -->
             <svg class="arm-tube" viewBox="-100 -100 200 700" width="200" height="700" aria-hidden="true">
-              <!-- 底管投影：用偏移的深色描边模拟，避免 filter 每帧重算 -->
-              <path d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(0,0,0,0.32)"
-                    stroke-width="30" stroke-linecap="round" stroke-linejoin="round"
-                    transform="translate(6,9)"/>
+              <defs>
+                <!-- 投影柔化：两层静态滤镜，只随臂管角度整体变换，不在每帧重算 -->
+                <filter id="armShadowBlurFar" x="-70%" y="-30%" width="240%" height="160%" color-interpolation-filters="sRGB">
+                  <feGaussianBlur stdDeviation="7 5.5"/>
+                </filter>
+                <filter id="armShadowBlurNear" x="-70%" y="-30%" width="240%" height="160%" color-interpolation-filters="sRGB">
+                  <feGaussianBlur stdDeviation="2.2 2"/>
+                </filter>
+                <!-- 往右逐线淡出：贴着管壁最实，越远离管壁越淡，末端归零 -->
+                <linearGradient id="armShadowFade" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="24" y2="0">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+                  <stop offset="0.30" stop-color="#ffffff" stop-opacity="0.52"/>
+                  <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.16"/>
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <mask id="armShadowMask" maskUnits="userSpaceOnUse" x="-160" y="-160" width="440" height="900">
+                  <rect x="-160" y="-160" width="440" height="900" fill="url(#armShadowFade)"/>
+                </mask>
+              </defs>
+              <!-- 远影：宽、虚，向右逐线淡出 -->
+              <path class="arm-shadow-far" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none"
+                    stroke="rgba(0,0,0,0.52)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"
+                    transform="translate(12,9)" filter="url(#armShadowBlurFar)" mask="url(#armShadowMask)"/>
+              <!-- 贴影：贴着管壁的一层，边缘略软，负责把管壁“压”在底板上 -->
+              <path class="arm-shadow-near" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none"
+                    stroke="rgba(0,0,0,0.46)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"
+                    transform="translate(5,3)" filter="url(#armShadowBlurNear)" mask="url(#armShadowMask)"/>
               <!-- 底管 -->
-              <path d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="#a9afb7"
+              <path class="arm-tube-body" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="#a9afb7"
                     stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
               <!-- 背光侧暗部 -->
-              <path d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(38,42,47,0.6)"
+              <path class="arm-tube-shade" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(38,42,47,0.6)"
                     stroke-width="11" stroke-linecap="round" stroke-linejoin="round"
                     transform="translate(8,0)"/>
               <!-- 迎光侧高光 -->
-              <path d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(255,255,255,0.9)"
+              <path class="arm-tube-spec" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(255,255,255,0.9)"
                     stroke-width="8" stroke-linecap="round" stroke-linejoin="round"
                     transform="translate(-6,0)"/>
             </svg>

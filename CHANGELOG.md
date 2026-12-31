@@ -52,6 +52,13 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   DOM text layers for the centre version and the sub-label. The centre number is
   fed from `APP_VERSION`, so it follows every release, and the disc label art was
   rebuilt from a brushed-brass plate while keeping each cover's own hue.
+- **Tonearm shadow**: the cast shadow under the tube was a single hard-edged
+  stroke offset down-right, which read as a grey strip lying beside the arm. It
+  is now two paths — a wide, heavily blurred ambient layer and a tighter contact
+  layer — both Gaussian-softened inside the SVG and masked by a horizontal
+  gradient that fades to nothing away from the tube, so the arm lands on the
+  deck as a penumbra. Both filters are static and re-use the tube's angle, so
+  playback still rotates a cached raster rather than re-running the blur.
 - **Platter raised / arm shortened**: the platter sits 40px higher (126–722) so
   the deck reads less crowded, the tonearm tube and elbow were shortened by the
   same 40px, and `ARM_MIN` was re-derived (12°→15°) so the stylus still lands
