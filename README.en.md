@@ -20,7 +20,7 @@ LacquerMusic is a local-first desktop music player shaped like a physical turnta
 
 - **Works offline.** Library, covers, lyrics, preferences and listening stats stay on your machine. Only when you turn on online lyrics does the current title and artist leave the app.
 - **No runtime to install.** The UI is plain HTML / CSS / ES Modules — no bundler, no build step. The shell is Tauri 2; decoding and system media control go through Rust and Web Audio.
-- **Not a skin.** Platter, tonearm, cartridge, knobs, dot display, fader, nameplate and gold-foil seal are drawn with CSS gradients, inner shadows and SVG. All three skins recompute their materials rather than recolour a picture.
+- **Not a skin.** Platter, tonearm, cartridge, knobs, dot display, fader, nameplate and gold-foil seal are drawn with CSS gradients, inner shadows and SVG. All three skins recompute their materials rather than recolour a picture. The nameplate face is the only bitmap in the set: a lathe-turned texture rendered offline, carrying both the grain and the brass run of the plate.
 
 ---
 
@@ -53,7 +53,7 @@ The right-hand panel is one continuous control axis: dot display → knurled vol
 
 ### The signature nameplate
 
-Along the lower deck runs a 596×72 brass plate, exactly as wide as the platter and tucked under the round «我的» key: a lathe-turned ground, an inset border groove, and an engraved handwriting line — «听雨入木 留声成纹» by default.
+Along the lower deck runs a 596×72 brass plate, exactly as wide as the platter and tucked under the round «我的» key: a face turned with the same fine tool marks as the platter's centre disc, an inset border groove, and an engraved handwriting line — «听雨入木 留声成纹» by default.
 
 - **Where to edit it**: Settings → Appearance → «Nameplate signature»; the plate previews as you type, `Enter` or leaving the field saves, 24 characters max, and clearing it restores the default line. The plate itself only displays the text, so it cannot be edited by accident. The signature is persisted with the settings and survives a skin switch.
 - **Width follows the text**: spacing and size tighten as the line grows, so it never crowds the groove.

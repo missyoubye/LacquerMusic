@@ -45,6 +45,14 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   (the CSS scale had moved the disc but not the fan) and clipped by a ring mask
   that excludes the centre label and everything outside the strobe dots, so the
   artwork in the middle is never covered.
+- **Nameplate grain matched to the disc**: the plate ground was a
+  `repeating-radial-gradient` with a 5.6px period, which read as a few heavy
+  arcs across 72px of plate. It is now a single 1192×144 turned-brass texture
+  (`assets/textures/plate-turned.webp`, rendered offline at 3.4px / 1.7px
+  tool-mark periods around a centre 7200px above the plate, with an uneven
+  spindle speed, radial scuff noise and a specular sweep), with the brass run
+  baked into the image so the plate keeps its existing colours. The two radial
+  gradients that add the top-left sheen and the right-end falloff stay in CSS.
 - **Gold-foil certification seal**: the note ornament was replaced for good by
   a gold-ink seal printed onto the deck at 661/724 (114×114, rotated −6°), with
   no emboss and no drop shadow: a texture-driven ink layer masked by the seal

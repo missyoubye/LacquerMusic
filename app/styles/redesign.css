@@ -1393,14 +1393,12 @@ body[data-skin="silver"] #stage .cab-sleeve {
   z-index: 7;
   cursor: text;
   overflow: hidden;
+  /* 车纹：一张 2× 的车削纹贴图（与盘心铜盘同一套质感），颜色烘在贴图里，
+     上下的柔光与暗角仍由这两层径向渐变叠出来 */
   background:
-    radial-gradient(ellipse at 26% 6%, rgba(255, 250, 230, 0.30) 0%, rgba(255, 250, 230, 0.06) 34%, rgba(255, 250, 230, 0) 62%),
-    radial-gradient(ellipse at 84% 104%, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.08) 46%, rgba(0, 0, 0, 0) 72%),
-    repeating-radial-gradient(circle at 50% -620%,
-      rgba(255, 247, 226, 0.085) 0 1.4px, rgba(0, 0, 0, 0.12) 1.4px 4.2px),
-    linear-gradient(102deg,
-      #6b4f21 0%, #a37f42 14%, #d9c094 34%, #a8853f 50%,
-      #7b5c25 66%, #c2a067 84%, #8a6a2e 100%);
+    radial-gradient(ellipse at 26% 6%, rgba(255, 250, 230, 0.26) 0%, rgba(255, 250, 230, 0.05) 34%, rgba(255, 250, 230, 0) 62%),
+    radial-gradient(ellipse at 84% 104%, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.07) 46%, rgba(0, 0, 0, 0) 72%),
+    url("../assets/textures/plate-turned.webp") center / 100% 100% no-repeat;
   box-shadow:
     inset 0 0 0 1px rgba(0, 0, 0, 0.58),
     inset 0 1px 0 rgba(255, 250, 232, 0.5),
