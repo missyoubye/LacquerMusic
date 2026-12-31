@@ -52,7 +52,19 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   tonearm with a knurled counterweight and a proper headshell — so the icon
   reads as the same machine at 1024 and still resolves at 32. `icon.ico` (7
   sizes), `icon.icns`, `icon.png`, `128x128@2x`, `128x128`, `64x64` and the
-  tray's `32x32` were all rebuilt from the same 1024 render.
+  tray's `32x32` are all derived from one 1024 master.
+- **Icon proportions and depth**: on the first pass the arm stopped halfway
+  across the record and the counterweight sat far out on the wood, which read as
+  a deformed stub. The arm now measures 1.1 × the record radius and runs from a
+  bearing at 1.14 R to a stylus half a radius out, so the shell lands beside the
+  label the way the earlier vector did, and the platter grew back to fill the
+  tile. The tile kept a bevel (lit top-left edge, shadowed bottom-right), the
+  record gained a 9px edge that shows below it, the counterweight is drawn as a
+  cylinder with a separate side, and the cartridge is a bevelled brass block.
+  `tools/icon.html` is the master render (run it through a headless browser at
+  1024) and `tools/gen-icons.py` derives every size from `tools/icon-source.png`.
+  The old set also carried opaque white in its rounded corners, because the page
+  had no transparent backdrop; corners are transparent now.
 - **Nameplate grain matched to the disc**: the plate ground was a
   `repeating-radial-gradient` with a 5.6px period, which read as a few heavy
   arcs across 72px of plate. It is now a single 1192×144 turned-brass texture
