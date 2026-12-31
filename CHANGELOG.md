@@ -1,5 +1,43 @@
 # Changelog
 
+## Unreleased
+
+Materials, third pass: the balance knob stops being a CSS drawing.
+
+- **EQ knob cut from a photographed plate**: the domed CSS cap never read as a
+  turned metal part on a 140px disc. The knob face is now a real brass knob
+  photographed from above, cropped to the measured centre (204, 204) and radius
+  199 with a 1.6px feathered alpha edge, and painted 1:1 into a 600px plate
+  (`assets/knob/knob-face.webp`). The «ROTATE» legend that came with the photo is
+  removed by a polar blurred patch, then the grain is repaired from a clean band
+  above it so no smudge is left behind. The domed cap, collar, step ring and the
+  CSS rim light are switched off; the engraved `Equalizer`, the green capsule
+  LED and the 1–4 step ring keep sitting on top of the plate.
+- **Flat top edge fixed**: the previous plate was cropped as a square from (2, 2)
+  while the disc's real edge wanders between 192 and 201.5px by angle, so the top
+  rim ran outside the crop and the round mask sliced it into a straight line. The
+  crop now follows the measured centre and radius, and the same alpha edge feeds
+  all three skins.
+- **Brass reaches the rest of the machine**: two plates are derived from the same
+  photograph — `brass-flat.webp`, with the wide step shading divided out radially
+  so only the turn grain and the specular remain, and `brass-strip.webp`, the
+  outer ring unwrapped into a 1500×200 strip for rectangular parts. They carry the
+  arm bearing and its brass ball, the counterweight, the cartridge and the
+  record's centre label; the label keeps each cover's own hue and saturation and
+  takes its lightness from the plate. `plate-turned.webp` is gone.
+- **Machined highlight on the arm tube**: the tube was one flat gradient. A
+  nine-stop `armSpecGrad` now runs along its length through three stacked passes
+  — a 12px blurred bloom, a 4.4px specular line and a 1.5px core — so the tube
+  catches light where it turns.
+- **Nameplate in cocoa leather**: the turned brass plate is replaced by a leather
+  pad, its grain rendered at 1:1 for the 596×72 plate (`leather-cafe.webp`) — the
+  cell walls are found from the gap between the nearest and second-nearest seed
+  distances, then motting, a horizontal crease and fine grain are stacked on top.
+  A wax-thread stitch runs 8.5px inside the edge (dashed SVG rect, 8/6.4 pitch,
+  round caps, one stitch-shadow), and the signature is hot-stamped cream rather
+  than engraved dark, which would have sunk into the leather. Empty, hover and
+  editing states follow the new surface.
+
 ## 0.3.1 - 2026-12-31
 
 Second pass on the 0.3.0 chassis: layout, type, materials and copy.

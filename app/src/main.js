@@ -666,10 +666,13 @@ function renderLabelArt(album, cover) {
     const [r, g, b] = hexToRgb(base);
     const light = `rgb(${Math.round(r + (255 - r) * 0.38)}, ${Math.round(g + (255 - g) * 0.38)}, ${Math.round(b + (255 - b) * 0.38)})`;
     const dark = `rgb(${Math.round(r * 0.3)}, ${Math.round(g * 0.3)}, ${Math.round(b * 0.3)})`;
+    /* 盘心标签沿用均衡器旋钮那张实拍黄铜盘面：照片只出明暗（拉丝与光），
+       冷暖交给叠在上面的专辑主色层（mix 用 color＝取色相饱和度、亮度来自照片） */
     art.style.background =
-      `repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.07) 0 1px, rgba(0,0,0,0) 1px 4px),` +
-      `radial-gradient(circle at 31% 23%, rgba(255,255,255,0.5), rgba(255,255,255,0) 44%),` +
-      `radial-gradient(circle at 50% 50%, ${light} 0 16%, ${base} 48%, ${dark} 100%)`;
+      `radial-gradient(circle at 31% 23%, rgba(255,255,255,0.34), rgba(255,255,255,0) 46%),` +
+      `radial-gradient(circle at 50% 50%, ${light} 0 16%, ${base} 48%, ${dark} 100%),` +
+      `url("./assets/textures/brass-flat.webp") center / 100% 100% no-repeat`;
+    art.style.backgroundBlendMode = "normal, color, normal";
     art.innerHTML = labelArtSvg(name, artist);
   };
 
@@ -5756,7 +5759,7 @@ function closeOrnPanel() {
 /* ---------------- 均衡器：旋钮四档 + 预设面板 ---------------- */
 // 最右灯 = 0 档（无效果），顺时针依次 1/2/3
 // 0=最右灯(无效果)，顺时针 1/2/3；红线基准朝上，+180 指向下方灯组
-const SYNTH_ROT = [132, 159.5, 194.5, 228];
+const SYNTH_ROT = [225, 195, 165, 135];
 const DOT_POS = [3, 2, 1, 0];
 const SYNTH_PRESETS = [
   { id: "off", name: "直通", desc: "不启用任何效果" },
@@ -5771,6 +5774,9 @@ function setSynth(i, silent) {
   try { localStorage.setItem("stef.synth", String(n)); } catch {}
   const knob = $("#knob");
   if (knob) knob.style.setProperty("--knob-rot", `${SYNTH_ROT[n]}deg`);
+  [...document.querySelectorAll(".knob-nums b")].forEach((b) => {
+    b.classList.toggle("is-on", Number(b.dataset.pos) === n);
+  });
   const dots = [...document.querySelectorAll(".knob-dots i")];
   dots.forEach((d, k) => {
     d.classList.toggle("is-on", DOT_POS[k] === n);
@@ -5782,14 +5788,16 @@ function setSynth(i, silent) {
     audio.setEq(g);
   } catch {}
   if (!silent) {
-    if (n === 0) {
-      toast("均衡器：平直");
-    } else {
-      const c = eq.getCfg()[n];
-      const key = c && c.preset !== "custom" ? c.preset : null;
-      const nm = key ? eq.EQ_PRESETS[key].name : "自定义";
-      toast(`预设${n}：${nm}`);
+    const ALIAS = ["平直", "清澈人声", "现场", "低音增强"];
+    let nm = ALIAS[n];
+    if (n > 0) {
+      try {
+        const c = eq.getCfg()[n];
+        const key = c && c.preset !== "custom" ? c.preset : null;
+        nm = key ? eq.EQ_PRESETS[key].name : "自定义";
+      } catch {}
     }
+    toast(`均衡 ${n + 1}/4 · ${nm}`);
   }
 }
 
@@ -6346,12 +6354,21 @@ function bind() {
     const cy = r.top + r.height / 2;
     let ang = (Math.atan2(e.clientX - cx, -(e.clientY - cy)) * 180) / Math.PI;
     if (ang < 0) ang += 360;
-    if (ang >= 120 && ang < 240) {
-      const seg = Math.floor((ang - 120) / 30);
-      setSynth([0, 1, 2, 3][seg]);
+    if (ang >= 128 && ang <= 232) {
+      let best = 0;
+      SYNTH_ROT.forEach((a, k) => {
+        if (Math.abs(a - ang) < Math.abs(SYNTH_ROT[best] - ang)) best = k;
+      });
+      setSynth(best);
       return;
     }
     setSynth((S.synth + 1) % 4);
+  });
+  [...document.querySelectorAll(".knob-nums b")].forEach((b) => {
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setSynth(Number(b.dataset.pos));
+    });
   });
   [...document.querySelectorAll(".knob-dots i")].forEach((d, i) => {
     d.style.pointerEvents = "auto";

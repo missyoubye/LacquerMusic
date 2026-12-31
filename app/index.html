@@ -67,6 +67,19 @@
                 <mask id="armShadowMask" maskUnits="userSpaceOnUse" x="-160" y="-160" width="480" height="900">
                   <rect x="-160" y="-160" width="480" height="900" fill="url(#armShadowFade)"/>
                 </mask>
+                <!-- 臂管迎光侧的黄铜流光：沿管长走一串深浅交替的金带，
+                     管壁一转就是一道跟着走的反射，不像平涂一条亮线 -->
+                <linearGradient id="armSpecGrad" gradientUnits="userSpaceOnUse" x1="0" y1="-74" x2="-12" y2="474">
+                  <stop offset="0"    stop-color="#7c5d26" stop-opacity="0.30"/>
+                  <stop offset="0.10" stop-color="#dfc48e" stop-opacity="0.62"/>
+                  <stop offset="0.22" stop-color="#edd2a0" stop-opacity="0.86"/>
+                  <stop offset="0.36" stop-color="#b28f4c" stop-opacity="0.42"/>
+                  <stop offset="0.50" stop-color="#e4c491" stop-opacity="0.82"/>
+                  <stop offset="0.64" stop-color="#9a7838" stop-opacity="0.38"/>
+                  <stop offset="0.78" stop-color="#e0c48e" stop-opacity="0.74"/>
+                  <stop offset="0.90" stop-color="#a6843f" stop-opacity="0.34"/>
+                  <stop offset="1"    stop-color="#6d5322" stop-opacity="0.26"/>
+                </linearGradient>
               </defs>
               <!-- 远影：宽、虚，向右逐线淡出（坐标已含右下偏移，避免遮罩跟着 translate 一起挪） -->
               <path class="arm-shadow-far" d="M 22 -59 L 22 356 Q 22 381 11 403 L -27 481" fill="none"
@@ -83,10 +96,14 @@
               <path class="arm-tube-shade" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(0,0,0,0.72)"
                     stroke-width="11" stroke-linecap="round" stroke-linejoin="round"
                     transform="translate(8,0)"/>
-              <!-- 迎光侧高光 -->
-              <path class="arm-tube-spec" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(238,216,176,0.55)"
-                    stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+              <!-- 迎光侧高光：黄的黄铜流光（渐变沿管长，深浅交替） -->
+              <path class="arm-tube-spec" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="url(#armSpecGrad)"
+                    stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
                     transform="translate(-6,0)"/>
+              <!-- 流光芯：细一道最亮的线，压在金带正中，管子才有金属的锐度 -->
+              <path class="arm-tube-spec-core" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="url(#armSpecGrad)"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    transform="translate(-6.4,0)"/>
               <!-- 背光侧边缘反光：把管子从底板上“立”起来，别和投影糊成一条 -->
               <path class="arm-tube-rim" d="M 0 -70 L 0 345 Q 0 370 -11 392 L -49 470" fill="none" stroke="rgba(255,252,240,0.22)"
                     stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
@@ -114,6 +131,8 @@
 
           <div class="knob-block" id="knobBlock" title="均衡器">
             <div class="knob" id="knob">
+              <div class="knob-dish"></div>
+              <div class="knob-step"></div>
               <div class="knob-ticks"></div>
               <div class="knob-rotor">
                 <div class="knob-side"></div>
@@ -126,6 +145,16 @@
               <i class="knob-sec s2" data-pos="2"></i>
               <i class="knob-sec s1" data-pos="1"></i>
               <i class="knob-sec s0" data-pos="0"></i>
+              <!-- 刻字沿外盘带下缘的圆弧排布（不是直排） -->
+              <svg class="knob-word" viewBox="0 0 140 140" aria-hidden="true">
+                <defs>
+                  <path id="eqArc" d="M 47.2 121.9 A 56.7 56.7 0 0 0 92.8 121.9" fill="none"/>
+                </defs>
+                      <text class="kw-dark"><textPath href="#eqArc" startOffset="50%" text-anchor="middle">Equalizer</textPath></text>
+              </svg>
+              <div class="knob-nums">
+                <b data-pos="0">1</b><b data-pos="1">2</b><b data-pos="2">3</b><b data-pos="3">4</b>
+              </div>
             </div>
           </div>
           <div class="knob-dots"><i></i><i></i><i></i><i></i></div>

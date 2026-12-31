@@ -2,8 +2,8 @@
 
 # LacquerMusic
 
-**A vinyl turntable that actually plays your music.**
-The stack and every material on the chassis are drawn from scratch — no bitmap skins.
+**A turntable for your desktop: press play, the record spins, the needle drops.**
+Walnut, brass, stitched leather, the turning record and the lyrics sliding out of the label are all stacked up in this one layer of the UI; the brass takes its light from a few photographed plates, and the warmth belongs to each skin.
 
 `Tauri 2` · `Zero-build · ES Modules` · `Windows / macOS / Linux` · `12 built-in tracks` · `MIT`
 
@@ -20,7 +20,7 @@ LacquerMusic is a local-first desktop music player shaped like a physical turnta
 
 - **Works offline.** Library, covers, lyrics, preferences and listening stats stay on your machine. Only when you turn on online lyrics does the current title and artist leave the app.
 - **No runtime to install.** The UI is plain HTML / CSS / ES Modules — no bundler, no build step. The shell is Tauri 2; decoding and system media control go through Rust and Web Audio.
-- **Not a skin.** Platter, tonearm, cartridge, knobs, dot display, fader, nameplate and gold-foil seal are drawn with CSS gradients, inner shadows and SVG. All three skins recompute their materials rather than recolour a picture. The nameplate face is the only bitmap in the set: a lathe-turned texture rendered offline, carrying both the grain and the brass run of the plate.
+- **Materials are stacked.** Platter, tonearm, dot display, fader and gold-foil seal are laid layer by layer with CSS gradients, inner shadows and SVG, and each of the three skins recomputes brightness and direction instead of recolouring one picture. Parts that need real grain — the knob face, the brass label at the record's centre, the leather nameplate — take their light from a few photographed brass plates and a generated leather grain; colour temperature still comes from the skin underneath.
 
 ---
 
@@ -30,7 +30,7 @@ LacquerMusic is a local-first desktop music player shaped like a physical turnta
 | --- | --- | --- |
 | [![Walnut](docs/screenshots/main.jpg)](docs/screenshots/main.jpg) | [![Graphite](docs/screenshots/theme-dark.jpg)](docs/screenshots/theme-dark.jpg) | [![Aluminium](docs/screenshots/theme-silver.jpg)](docs/screenshots/theme-silver.jpg) |
 
-The right-hand panel is one continuous control axis: dot display → knurled volume knob → three mini switches (shuffle / loop / single) → transport keys → progress groove → three equal function keys. The volume fader and its H / 75 / M / 25 / L scale sit on their own column to the right of that axis. Along the lower deck runs a 596-wide brass nameplate, and the gold-foil certification seal tucks in beside its right end — the number at the centre of the seal is the running version.
+The right-hand panel is one continuous control axis: dot display → knurled volume knob → three mini switches (shuffle / loop / single) → transport keys → progress groove → three equal function keys. The volume fader and its H / 75 / M / 25 / L scale sit on their own column to the right of that axis. Along the lower deck runs a 596-wide cocoa leather nameplate with a wax-thread stitch around its edge, and the gold-foil certification seal tucks in beside its right end — the number at the centre of the seal is the running version.
 
 ---
 
@@ -53,11 +53,11 @@ The right-hand panel is one continuous control axis: dot display → knurled vol
 
 ### The signature nameplate
 
-Along the lower deck runs a 596×72 brass plate, exactly as wide as the platter and tucked under the round «我的» key: a face turned with the same fine tool marks as the platter's centre disc, an inset border groove, and an engraved handwriting line — «听雨入木 留声成纹» by default.
+Along the lower deck runs a 596×72 cocoa leather pad, exactly as wide as the platter and tucked under the round «我的» key: a fine grain, a wax-thread stitch running 8.5px inside the edge, and a hot-stamped handwriting line — «听雨入木 留声成纹» by default.
 
 - **Where to edit it**: Settings → Appearance → «Nameplate signature»; the plate previews as you type, `Enter` or leaving the field saves, 24 characters max, and clearing it restores the default line. The plate itself only displays the text, so it cannot be edited by accident. The signature is persisted with the settings and survives a skin switch.
-- **Width follows the text**: spacing and size tighten as the line grows, so it never crowds the groove.
-- **Engraved, not pasted**: each skin carries its own metal colour and shadow direction — bright-cut on deep walnut, cooler on star ink gold, a deep deboss on frosted silver.
+- **Width follows the text**: spacing and size tighten as the line grows, so it never crowds the stitch.
+- **Stamped, not engraved**: the line is cream and pressed into the leather, because dark ink disappears on cocoa brown; the editing state lifts the pad about one step and turns the text near-white, and the empty state keeps only a translucent hint.
 
 ### Fullscreen is one slab, not a blurred cover collage
 
@@ -94,9 +94,9 @@ The seven presets under Settings → Appearance → Accent now tint the progress
 
 | Theme | Ground | Character | How to switch |
 | --- | --- | --- | --- |
-| **Deep Walnut · 深胡桃** | Warm walnut grain | Brass reads warm and bright, nameplate lettering is bright-engraved; closest to a real vintage deck | Default |
+| **Deep Walnut · 深胡桃** | Warm walnut grain | Brass reads warm and bright, the nameplate is cocoa leather ringed by a wax stitch; closest to a real vintage deck | Default |
 | **Star Ink Gold · 星墨金** | Desaturated charcoal with a cool gold light | Brass turns cold and sharp; the dot display and spectrum bars pop in the dark | Settings → Skin, or press `Z` |
-| **Frosted Silver · 雪花砂** | Vertical sandblasted aluminium | Brass ages into copper; nameplate and seal switch to debossed / ink-stamp treatment | Same |
+| **Frosted Silver · 雪花砂** | Vertical sandblasted aluminium | Brass ages into copper; the seal switches to an ink-stamp treatment | Same |
 
 These are not colour swaps of one image: grain, lathe marks and brushed banding are separate material layers, and every control re-balances its highlight direction, inner-shadow strength and metal temperature per skin. The gold seal alone uses `screen` blending on wood but `multiply` on bright aluminium, otherwise it would wash out.
 
@@ -107,11 +107,12 @@ These are not colour swaps of one image: grain, lathe marks and brushed banding 
 | Material | Where | How |
 | --- | --- | --- |
 | **Walnut · 胡桃木** | Deck | Layered wood gradients plus fine grain noise, edges darkened for depth |
-| **Brass · 黄铜** | Wordmark, knobs, cartridge, nameplate, spectrum bars, gold seal | Brushed linear gradients with opposed rim highlights; engraving comes from paired drop shadows |
+| **Brass · 黄铜** | Wordmark, knobs, cartridge, platter label, spectrum bars, gold seal | The knob and the label take plates cut from one photographed brass part; the rest is brushed gradients with opposed rim highlights, engraving from paired drop shadows |
+| **Leather · 皮革** | Nameplate face | Grain rendered 1:1 (Voronoi walls, low-frequency mottling, creases) with a wax-thread stitch around the edge; the line is stamped cream rather than engraved |
 | **Aluminium · 拉丝铝** | Tonearm, headshell, fader cap | Periodic light/dark banding fakes a lathe finish; the specular band shifts with the view |
 | **Graphite · 石墨** | Ground of the star ink gold skin, sub-panels | Desaturated charcoal with a faint cool light so brass pops |
 
-The three skins (deep walnut / star ink gold / frosted silver) are not colour swaps: brass reads warm and bright on deep walnut, cold and sharp on star ink gold, and turns to older copper on aluminium — where the nameplate switches from bright engraving to a debossed cut.
+The three skins (deep walnut / star ink gold / frosted silver) are not colour swaps: brass reads warm and bright on deep walnut, cold and sharp on star ink gold, and turns to older copper on aluminium; the leather pad stays the same one across all three skins and only shifts its catch-light and lettering with the ground.
 
 ---
 
@@ -120,7 +121,7 @@ The three skins (deep walnut / star ink gold / frosted silver) are not colour sw
 | Problem | Symptom | Now |
 | --- | --- | --- |
 | Panel overflow | "Previous" pushed past the sub-panel edge, the knob tick ring covered a switch, the counterweight squeezed against the panel | Panel re-set to 364×740 at x=812; 17 controls re-anchored on a 24px baseline grid, all inside and non-overlapping |
-| Empty lower deck | Everything below the transport keys was bare wood | A **lathe-turned brass plate** (596×72, the platter's width, tucked under the round «我的» key): milled border groove, engraved handwriting, click to edit, Enter to save; the third key soft-lights a waveform straight onto it |
+| Empty lower deck | Everything below the transport keys was bare wood | A **leather pad** (596×72, the platter's width, tucked under the round «我的» key): cocoa grain, a wax-thread stitch, a hot-stamped cream line, typed under Settings and previewed live; the third key soft-lights a waveform straight onto it |
 | Loose right-hand column | Groove, fader and the three keys each aligned to a different centre line | Groove and keys share one 228-wide column and one centre line; the three keys are equal at 54×52; the fader moves out to its own column with H / 75 / M / 25 / L flipped to its right |
 | Dead corner on the chassis | A triangular patch of bare wood between the nameplate and the side panel | A **gold-foil certification seal** is stamped there: pure ink, no emboss or drop shadow, ringed with `LACQUER · MUSIC / CERTIFIED`, its centre reading `APP_VERSION` so it follows every release |
 | Blank library on static hosting | Serving the folder with any plain static server showed an empty library | The browser probes the scan endpoint and falls back to the built-in library, so it plays out of the box |
@@ -256,7 +257,8 @@ app/                  UI layer (HTML / CSS / ES Modules, zero build)
   src/                player / queue / eq / lyrics / bridge / nameplate …
   assets/fonts/       two OFL handwriting faces (subset) for the nameplate
   assets/demo/        the 12 built-in tracks and their covers
-  assets/textures/    gold-ink texture and the seal vector layer
+  assets/textures/    gold-ink and the seal vector layer, plus brass and leather plates
+  assets/knob/        brass plate for the knob face
 src-tauri/            shell (Rust: window, scanning, media keys, SMTC)
 tools/                generators for tracks, covers, icons and the wood texture
 docs/                 specification, design notes and screenshots
@@ -268,7 +270,7 @@ docs/                 specification, design notes and screenshots
 
 This project started from the open-source [Stefaniio/StefMusic](https://github.com/Stefaniio/StefMusic) — a skeuomorphic turntable that really plays. Thanks to its author for open-sourcing the idea and for setting the craft direction.
 
-The code here is essentially a rewrite: the interface is drawn layer by layer with CSS gradients, inner shadows and SVG, all three skins recompute their own materials, and the tonearm and platter, brass nameplate and gold-foil seal, word-by-word lyric parsing, Windows system media controls, cover auto-fill with its cache, and the packaging pipeline are all implemented anew. Same subject, different implementation. The original author's licence and credit are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The code here is essentially a rewrite: the interface is drawn layer by layer with CSS gradients, inner shadows and SVG, all three skins recompute their own materials, and the tonearm and platter, leather nameplate and gold-foil seal, word-by-word lyric parsing, Windows system media controls, cover auto-fill with its cache, and the packaging pipeline are all implemented anew. Same subject, different implementation. The original author's licence and credit are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
