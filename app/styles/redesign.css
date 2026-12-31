@@ -2012,13 +2012,13 @@ body[data-skin="silver"] #stage .support-meta { color: #6b5636; }
   pointer-events: none;
   background:
     repeating-conic-gradient(from 0deg,
-      rgba(255, 240, 208, 0.26) 0deg 1.5deg,
-      rgba(0, 0, 0, 0.40) 1.5deg 3.4deg);
+      rgba(255, 240, 208, 0.19) 0deg 1.9deg,
+      rgba(0, 0, 0, 0.32) 1.9deg 4.3deg);
   -webkit-mask: radial-gradient(circle at 50% 50%,
       transparent 0 39.6px, #000 40.2px 43px, transparent 43.6px);
   mask: radial-gradient(circle at 50% 50%,
       transparent 0 39.6px, #000 40.2px 43px, transparent 43.6px);
-  opacity: 0.75;
+  opacity: 0.62;
 }
 #stage .btn-list:active::before,
 #stage .btn-me:active::before { opacity: 0.7; }
@@ -2044,6 +2044,6 @@ body[data-skin="silver"] #stage .btn-list::before,
 body[data-skin="silver"] #stage .btn-me::before {
   background:
     repeating-conic-gradient(from 0deg,
-      rgba(255, 255, 255, 0.55) 0deg 0.9deg,
-      rgba(120, 128, 138, 0.40) 0.9deg 2.2deg);
+      rgba(255, 255, 255, 0.40) 0deg 1.6deg,
+      rgba(120, 128, 138, 0.34) 1.6deg 4deg);
 }
