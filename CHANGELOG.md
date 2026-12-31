@@ -57,8 +57,12 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   is now two paths — a wide, heavily blurred ambient layer and a tighter contact
   layer — both Gaussian-softened inside the SVG and masked by a horizontal
   gradient that fades to nothing away from the tube, so the arm lands on the
-  deck as a penumbra. Both filters are static and re-use the tube's angle, so
-  playback still rotates a cached raster rather than re-running the blur.
+  deck as a penumbra. The offsets are baked into the path data rather than set
+  through `transform`, because a mask on the element is resolved in its own
+  translated space — with `transform` the fade started ~12px too far right and
+  both layers sat at full strength where the tube meets the deck, which read as
+  solid black. Both filters are static and re-use the tube's angle, so playback
+  still rotates a cached raster rather than re-running the blur.
 - **Platter raised / arm shortened**: the platter sits 40px higher (126–722) so
   the deck reads less crowded, the tonearm tube and elbow were shortened by the
   same 40px, and `ARM_MIN` was re-derived (12°→15°) so the stylus still lands
