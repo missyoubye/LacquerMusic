@@ -24,6 +24,28 @@
           <div class="vinyl-rotor" id="vinylRotor">
             <div class="vinyl" id="vinyl">
               <div class="grooves"></div>
+            <!-- 跟着唱片一起转的细屑与盘面反光：黑胶环本身是同心纹，
+                 不转看不出来，这几样东西提供「它在转」的视觉线索 -->
+            <div class="vinyl-marks">
+              <svg class="vm-art" viewBox="0 0 740 740" aria-hidden="true">
+                <g fill="none" stroke="rgba(255,250,240,0.16)" stroke-linecap="round">
+                  <path d="M210.1 132.9A286 286 0 0 1 399.9 85.6" stroke-width="1.2"/>
+                  <path d="M547.0 388.6A178 178 0 0 1 527.2 453.6" stroke="rgba(255,250,240,0.17)" stroke-width="0.9"/>
+                  <path d="M527.0 641.9A314 314 0 0 1 487.6 661.1" stroke="rgba(255,250,240,0.18)" stroke-width="1"/>
+                  <path d="M265.7 583.9L255.1 605.5" stroke="rgba(255,250,240,0.15)" stroke-width="1"/>
+                </g>
+                <g>
+                  <circle cx="443.9" cy="275.4" r="1.5" fill="rgba(255,251,244,0.28)"/>
+                  <circle cx="515.7" cy="501.1" r="1.1" fill="rgba(255,251,244,0.24)"/>
+                  <circle cx="618.0" cy="298.9" r="1.7" fill="rgba(255,251,244,0.22)"/>
+                  <circle cx="287.3" cy="658.4" r="1.2" fill="rgba(255,251,244,0.26)"/>
+                  <circle cx="221.5" cy="390.9" r="1.3" fill="rgba(255,251,244,0.21)"/>
+                  <circle cx="197.6" cy="214.8" r="1.9" fill="rgba(255,251,244,0.20)"/>
+                  <circle cx="79.5" cy="499.3" r="1.0" fill="rgba(255,251,244,0.23)"/>
+                  <circle cx="489.5" cy="246.3" r="0.9" fill="rgba(255,251,244,0.22)"/>
+                </g>
+              </svg>
+            </div>
               <div class="label" id="label">
                 <div class="label-art" id="labelArt"></div>
                 <img id="coverImg" alt="" draggable="false" />

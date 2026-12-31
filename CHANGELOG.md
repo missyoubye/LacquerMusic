@@ -53,6 +53,17 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   spindle speed, radial scuff noise and a specular sweep), with the brass run
   baked into the image so the plate keeps its existing colours. The two radial
   gradients that add the top-left sheen and the right-end falloff stay in CSS.
+- **Plate highlight dialled back**: the top-left sheen plus the brightest step
+  of the brass run read as a blown patch behind the signature. The highlight
+  stops in the baked texture were pulled down about 8%, the specular amplitude
+  halved and the CSS sheen layer cut from 0.26 to 0.12 alpha; the plate keeps
+  its colours, the hot spot just stops glowing.
+- **The record reads as turning**: only the centre label used to move, because
+  the black ring is concentric grooves and its rotation is invisible. A layer
+  inside the ring now turns with the disc (`#stage .vinyl-marks`, `#stage .vm-art`):
+  two off-centre soft reflections on a slightly dished surface, three short arc
+  scratches, a radial nick and eight specks of dust, masked to stay between the
+  label and the strobe dots. The static `.sheen` remains the light source.
 - **Gold-foil certification seal**: the note ornament was replaced for good by
   a gold-ink seal printed onto the deck at 661/724 (114×114, rotated −6°), with
   no emboss and no drop shadow: a texture-driven ink layer masked by the seal

@@ -102,6 +102,39 @@ body[data-skin="silver"] #stage .deck {
       #201e1a 0 26%, #171512 41%, #121110 60%, #0c0b0b 82%, #131110 94%, #070706 100%);
 }
 
+/* 唱片转动时的视觉线索：黑胶环本身是同心纹，转起来等于没转，
+ * 这几样随片一起转的东西——一道盘面反光扇、两道沿半径的细划痕、
+ * 一小片指纹雾斑和几粒灰——才让整张片子看得出在转。
+ * 中心标签与频闪点环都避开，静态的 .sheen 仍是固定光源，不跟着转。 */
+#stage .vinyl-marks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask: radial-gradient(circle at 50% 50%,
+      transparent 0 102px, #000 106px 346px, transparent 350px);
+  mask: radial-gradient(circle at 50% 50%,
+      transparent 0 102px, #000 106px 346px, transparent 350px);
+  /* 两片偏心柔光随片一起转：唱片略有碟形，转起来表面的反光会跟着走。
+     用柔边椭圆而不是硬边的扇形，避免出现一条直棱。 */
+  background:
+    radial-gradient(ellipse 300px 142px at 26% 21%,
+      rgba(255, 246, 230, 0.068), rgba(255, 246, 230, 0) 72%),
+    radial-gradient(ellipse 230px 116px at 74% 82%,
+      rgba(255, 246, 230, 0.036), rgba(255, 246, 230, 0) 74%);
+}
+#stage .vm-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage .vinyl-marks { display: none; }
+}
+
 #stage .label {
   background:
     radial-gradient(circle at 40% 30%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 55%),
@@ -1396,7 +1429,7 @@ body[data-skin="silver"] #stage .cab-sleeve {
   /* 车纹：一张 2× 的车削纹贴图（与盘心铜盘同一套质感），颜色烘在贴图里，
      上下的柔光与暗角仍由这两层径向渐变叠出来 */
   background:
-    radial-gradient(ellipse at 26% 6%, rgba(255, 250, 230, 0.26) 0%, rgba(255, 250, 230, 0.05) 34%, rgba(255, 250, 230, 0) 62%),
+    radial-gradient(ellipse at 26% 6%, rgba(255, 250, 230, 0.12) 0%, rgba(255, 250, 230, 0.02) 34%, rgba(255, 250, 230, 0) 62%),
     radial-gradient(ellipse at 84% 104%, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.07) 46%, rgba(0, 0, 0, 0) 72%),
     url("../assets/textures/plate-turned.webp") center / 100% 100% no-repeat;
   box-shadow:

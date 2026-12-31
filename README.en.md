@@ -144,6 +144,11 @@ The lyric parser is implemented in `app/src/lyrics.js`:
 - Lyrics stay on the black: the fan's centre coincides with the platter's centre, and a ring-shaped mask cuts everything inside the centre label and outside the strobe dots, so words only ever appear on the black vinyl and never cover the artwork in the middle.
 - Radial type: inside one line the characters nearest the label are the smallest and grow outward, so each line reads as if it were radiating along the record's radius; a line that would run too wide is scaled down as a whole so it never crosses the strobe dots.
 
+### The record turns
+
+- The entire disc — black vinyl, centre label, spindle — turns together, `stefSpin` at one revolution per six seconds, close to how a 33⅓ rpm record reads.
+- The black ring is nothing but concentric grooves, so rotating it changes no pixel at all. A layer of marks inside the ring turns with it (`#stage .vinyl-marks` and `#stage .vm-art` in `app/styles/redesign.css`): two off-centre soft reflections, three short arc scratches, one radial nick and eight specks of dust, all kept between the centre label and the strobe dots. The static `.sheen` stays fixed: it is the light source, not part of the record.
+
 ### Windows SMTC integration
 
 - The system media control module `src-tauri/src/smtc.rs`, built against the Windows SMTC interface, is wrapped entirely in `#[cfg(windows)]` so macOS and Linux builds are unaffected; `Cargo.toml` gains `windows = "0.59"`.
