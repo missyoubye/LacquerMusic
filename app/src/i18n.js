@@ -74,7 +74,7 @@ export const EN = {
   "铭牌签名": "Nameplate signature",
   "机身下沿黄铜铭牌上的手写签名，最多 24 字；留空恢复默认文案。": "The handwritten line engraved on the brass plate along the lower deck — 24 characters max, clear it to restore the default.",
   "在设置里留下你的签名": "Your signature — set it in Settings",
-  "听雨入木，留声成纹": "听雨入木，留声成纹",
+  "听雨入木 留声成纹": "听雨入木 留声成纹",
   "最常播放": "Most played",
   "还没有收听记录": "No play history yet",
 

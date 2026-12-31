@@ -17,7 +17,7 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   platter) sits under the round «我的» key, which overlaps its head. The plate is
   turned around the platter spindle so no turning centre ever shows, carries a
   milled border groove 9px in from the edge, and the default line
-  «听雨入木，留声成纹» is engraved 34px deep-on-brass. The plate itself only
+  «听雨入木 留声成纹» (the two halves spaced, not comma-joined) is engraved 34px deep-on-brass. The plate itself only
   displays it: the signature is typed under Settings → Appearance → «铭牌签名»,
   previews live, saves on Enter or blur, 24-character cap, persisted through
   `bridge.saveSettings({ signature })` — clicking the plate no longer edits it.
@@ -54,15 +54,17 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   rebuilt from a brushed-brass plate while keeping each cover's own hue.
 - **Tonearm shadow**: the cast shadow under the tube was a single hard-edged
   stroke offset down-right, which read as a grey strip lying beside the arm. It
-  is now two paths — a wide, heavily blurred ambient layer and a tighter contact
-  layer — both Gaussian-softened inside the SVG and masked by a horizontal
-  gradient that fades to nothing away from the tube, so the arm lands on the
-  deck as a penumbra. The offsets are baked into the path data rather than set
-  through `transform`, because a mask on the element is resolved in its own
-  translated space — with `transform` the fade started ~12px too far right and
-  both layers sat at full strength where the tube meets the deck, which read as
-  solid black. Both filters are static and re-use the tube's angle, so playback
-  still rotates a cached raster rather than re-running the blur.
+  is now two paths — a wide ambient layer (44px, blurred 9) and a tighter
+  contact layer (26px, blurred 4) — both masked by a horizontal gradient that
+  fades to nothing over 42px away from the tube, so light reads as coming from
+  the upper left and the arm lands on the deck as a penumbra. The offsets are
+  baked into the path data rather than set through `transform`, because a mask
+  on the element is resolved in its own translated space — with `transform` the
+  fade started ~12px too far right and both layers sat at full strength where
+  the tube meets the deck, which read as solid black. A 1.6px cream rim light on
+  the tube's shaded edge keeps the arm from merging with its own shadow. Both
+  filters are static and re-use the tube's angle, so playback still rotates a
+  cached raster rather than re-running the blur.
 - **Platter raised / arm shortened**: the platter sits 40px higher (126–722) so
   the deck reads less crowded, the tonearm tube and elbow were shortened by the
   same 40px, and `ARM_MIN` was re-derived (12°→15°) so the stylus still lands

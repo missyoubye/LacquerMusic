@@ -53,7 +53,7 @@ The right-hand panel is one continuous control axis: dot display → knurled vol
 
 ### The signature nameplate
 
-Along the lower deck runs a 596×72 brass plate, exactly as wide as the platter and tucked under the round «我的» key: a lathe-turned ground, an inset border groove, and an engraved handwriting line — «听雨入木，留声成纹» by default.
+Along the lower deck runs a 596×72 brass plate, exactly as wide as the platter and tucked under the round «我的» key: a lathe-turned ground, an inset border groove, and an engraved handwriting line — «听雨入木 留声成纹» by default.
 
 - **Where to edit it**: Settings → Appearance → «Nameplate signature»; the plate previews as you type, `Enter` or leaving the field saves, 24 characters max, and clearing it restores the default line. The plate itself only displays the text, so it cannot be edited by accident. The signature is persisted with the settings and survives a skin switch.
 - **Width follows the text**: spacing and size tighten as the line grows, so it never crowds the groove.

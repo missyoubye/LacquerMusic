@@ -5,7 +5,7 @@
  */
 const KEY = "lacquer.signature";
 const WAVE_KEY = "lacquer.wave";
-const DEFAULT_TEXT = "听雨入木，留声成纹";
+const DEFAULT_TEXT = "听雨入木 留声成纹";
 const MAX_CHARS = 24;
 
 const chars = (v) => [...v];
