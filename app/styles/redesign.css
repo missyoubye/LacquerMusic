@@ -112,24 +112,24 @@ body[data-skin="silver"] #stage .deck {
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
+  transform: rotate(-16deg);
   -webkit-mask: radial-gradient(circle at 50% 50%,
       transparent 0 102px, #000 106px 346px, transparent 350px);
   mask: radial-gradient(circle at 50% 50%,
       transparent 0 102px, #000 106px 346px, transparent 350px);
-  /* 两片偏心柔光随片一起转：唱片略有碟形，转起来表面的反光会跟着走。
-     用柔边椭圆而不是硬边的扇形，避免出现一条直棱。 */
+  /* 只用光：唱片略有碟形，盘面上会浮着一道灯管的倒影和两片偏心柔光。
+     它们随片一起转，黑胶环才有转动的读数；硬边元素一概不要。 */
   background:
-    radial-gradient(ellipse 300px 142px at 26% 21%,
+    linear-gradient(74deg,
+      rgba(255, 247, 232, 0) 43.2%,
+      rgba(255, 247, 232, 0.026) 47.4%,
+      rgba(255, 247, 232, 0.058) 50%,
+      rgba(255, 247, 232, 0.028) 53%,
+      rgba(255, 247, 232, 0) 57.4%),
+    radial-gradient(ellipse 300px 150px at 27% 21%,
       rgba(255, 246, 230, 0.068), rgba(255, 246, 230, 0) 72%),
-    radial-gradient(ellipse 230px 116px at 74% 82%,
-      rgba(255, 246, 230, 0.036), rgba(255, 246, 230, 0) 74%);
-}
-#stage .vm-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
+    radial-gradient(ellipse 230px 118px at 73% 81%,
+      rgba(255, 246, 230, 0.042), rgba(255, 246, 230, 0) 74%);
 }
 @media (prefers-reduced-motion: reduce) {
   #stage .vinyl-marks { display: none; }
@@ -1975,3 +1975,75 @@ body[data-skin="silver"] #stage .support-section-title i { color: #7a5b2c; }
 body[data-skin="silver"] #stage .about-notes p { color: #3d2f1a; }
 body[data-skin="silver"] #stage .support-foot,
 body[data-skin="silver"] #stage .support-meta { color: #6b5636; }
+
+/* ============================================================
+ * 左侧两枚圆钮：从「凹进去的浅盘」改成凸起的滚花旋钮
+ * 凸起靠三件事：高光偏上、边缘一圈收暗、下沿带一点反光；
+ * 再配一圈滚花颈圈和落地影，才不会读成嵌进面板的凹坑。
+ * ============================================================ */
+#stage .btn-list,
+#stage .btn-me,
+#stage .round-btn,
+#stage .round-sm,
+#stage .nav-btn {
+  background:
+    /* 顶面镜面高光，位置压在偏上 */
+    radial-gradient(ellipse 30% 15% at 34% 16%, rgba(255, 253, 246, 0.55), rgba(255, 253, 246, 0) 72%),
+    radial-gradient(ellipse 62% 46% at 37% 18%, rgba(255, 251, 240, 0.32), rgba(255, 251, 240, 0.05) 54%, rgba(255, 251, 240, 0) 80%),
+    /* 凸面本体：上中部最亮，往外收暗 */
+    radial-gradient(circle at 46% 34%, #574c3d 0%, #40372a 24%, #2c2519 56%, #1b1610 82%, #0d0a07 100%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.62),
+    0 0 0 3px rgba(210, 172, 110, 0.50),
+    0 0 0 4px rgba(0, 0, 0, 0.45),
+    inset 0 2px 1px rgba(255, 246, 222, 0.20),
+    inset 0 -3px 3px rgba(0, 0, 0, 0.52),
+    inset 0 -1px 0 rgba(255, 232, 196, 0.10),
+    0 12px 20px rgba(0, 0, 0, 0.55),
+    0 3px 7px rgba(0, 0, 0, 0.5);
+}
+/* 颈圈的滚花：只在最外圈 3px 内，斜向细齿 */
+#stage .btn-list::before,
+#stage .btn-me::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    repeating-conic-gradient(from 0deg,
+      rgba(255, 240, 208, 0.26) 0deg 1.5deg,
+      rgba(0, 0, 0, 0.40) 1.5deg 3.4deg);
+  -webkit-mask: radial-gradient(circle at 50% 50%,
+      transparent 0 39.6px, #000 40.2px 43px, transparent 43.6px);
+  mask: radial-gradient(circle at 50% 50%,
+      transparent 0 39.6px, #000 40.2px 43px, transparent 43.6px);
+  opacity: 0.75;
+}
+#stage .btn-list:active::before,
+#stage .btn-me:active::before { opacity: 0.7; }
+
+body[data-skin="silver"] #stage .btn-list,
+body[data-skin="silver"] #stage .btn-me,
+body[data-skin="silver"] #stage .round-btn,
+body[data-skin="silver"] #stage .round-sm,
+body[data-skin="silver"] #stage .nav-btn {
+  background:
+    radial-gradient(ellipse 60% 44% at 37% 17%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 54%, rgba(255, 255, 255, 0) 78%),
+    radial-gradient(circle at 46% 34%, #f6f8fa 0%, #e3e8ec 22%, #c3cad2 56%, #9aa2ab 82%, #767d85 100%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.22),
+    0 0 0 3px rgba(150, 120, 62, 0.42),
+    0 0 0 4px rgba(0, 0, 0, 0.18),
+    inset 0 2px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 4px rgba(90, 100, 112, 0.35),
+    0 12px 20px rgba(40, 34, 24, 0.28),
+    0 3px 7px rgba(40, 34, 24, 0.22);
+}
+body[data-skin="silver"] #stage .btn-list::before,
+body[data-skin="silver"] #stage .btn-me::before {
+  background:
+    repeating-conic-gradient(from 0deg,
+      rgba(255, 255, 255, 0.55) 0deg 0.9deg,
+      rgba(120, 128, 138, 0.40) 0.9deg 2.2deg);
+}

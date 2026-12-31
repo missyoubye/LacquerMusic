@@ -147,7 +147,7 @@ The lyric parser is implemented in `app/src/lyrics.js`:
 ### The record turns
 
 - The entire disc — black vinyl, centre label, spindle — turns together, `stefSpin` at one revolution per six seconds, close to how a 33⅓ rpm record reads.
-- The black ring is nothing but concentric grooves, so rotating it changes no pixel at all. A layer of marks inside the ring turns with it (`#stage .vinyl-marks` and `#stage .vm-art` in `app/styles/redesign.css`): two off-centre soft reflections, three short arc scratches, one radial nick and eight specks of dust, all kept between the centre label and the strobe dots. The static `.sheen` stays fixed: it is the light source, not part of the record.
+- The black ring is nothing but concentric grooves, so rotating it changes no pixel at all. A layer built only from light turns with the disc (`#stage .vinyl-marks` in `app/styles/redesign.css`): the reflection of a lamp at 74°, plus two off-centre soft patches, kept between the centre label and the strobe dots. No scratches, no dust — nothing with a hard edge sits on the record. The static `.sheen` stays fixed: it is the light source, not part of the record.
 
 ### Windows SMTC integration
 

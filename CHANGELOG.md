@@ -45,6 +45,14 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   (the CSS scale had moved the disc but not the fan) and clipped by a ring mask
   that excludes the centre label and everything outside the strobe dots, so the
   artwork in the middle is never covered.
+- **App icon redrawn**: the old icon was a flat vector disc on a wooden
+  square, with a thin tonearm and an abstract label mark. The new one is built
+  from the app's own materials — the walnut photograph behind the tile, CSS
+  grooves on black lacquer, the turned-brass demo cover as the label, and the
+  tonearm with a knurled counterweight and a proper headshell — so the icon
+  reads as the same machine at 1024 and still resolves at 32. `icon.ico` (7
+  sizes), `icon.icns`, `icon.png`, `128x128@2x`, `128x128`, `64x64` and the
+  tray's `32x32` were all rebuilt from the same 1024 render.
 - **Nameplate grain matched to the disc**: the plate ground was a
   `repeating-radial-gradient` with a 5.6px period, which read as a few heavy
   arcs across 72px of plate. It is now a single 1192×144 turned-brass texture
@@ -60,10 +68,16 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   its colours, the hot spot just stops glowing.
 - **The record reads as turning**: only the centre label used to move, because
   the black ring is concentric grooves and its rotation is invisible. A layer
-  inside the ring now turns with the disc (`#stage .vinyl-marks`, `#stage .vm-art`):
-  two off-centre soft reflections on a slightly dished surface, three short arc
-  scratches, a radial nick and eight specks of dust, masked to stay between the
-  label and the strobe dots. The static `.sheen` remains the light source.
+  inside the ring now turns with the disc (`#stage .vinyl-marks`), built only
+  from light: a 74° lamp reflection plus two off-centre soft patches on a
+  slightly dished surface, masked to stay between the label and the strobe
+  dots. No scratches, no dust. The static `.sheen` remains the light source.
+- **Round buttons read as knobs**: the two left-hand round buttons (menu and
+  «我的»), together with the drawer's round buttons, were a dark well with a
+  heavy inner shadow at the bottom, which read as a dish sunk into the panel.
+  They are now convex: the specular sits up at 37% 17%, the face falls off to
+  black at the rim, the bottom edge keeps a thin catch-light, the brass collar
+  gained a 3.4° knurled ring, and the drop shadow moved outside the button.
 - **Gold-foil certification seal**: the note ornament was replaced for good by
   a gold-ink seal printed onto the deck at 661/724 (114×114, rotated −6°), with
   no emboss and no drop shadow: a texture-driven ink layer masked by the seal
