@@ -72,12 +72,14 @@ Second pass on the 0.3.0 chassis: layout, type, materials and copy.
   from light: a 74° lamp reflection plus two off-centre soft patches on a
   slightly dished surface, masked to stay between the label and the strobe
   dots. No scratches, no dust. The static `.sheen` remains the light source.
-- **Round buttons read as knobs**: the two left-hand round buttons (menu and
-  «我的»), together with the drawer's round buttons, were a dark well with a
-  heavy inner shadow at the bottom, which read as a dish sunk into the panel.
-  They are now convex: the specular sits up at 37% 17%, the face falls off to
-  black at the rim, the bottom edge keeps a thin catch-light, the brass collar
-  gained a 3.4° knurled ring, and the drop shadow moved outside the button.
+- **EQ knob reads as a knob**: the balance knob on the right-hand panel was a
+  pale flat cap sitting inside a collar, which read as a dish sunk into the
+  sub-panel. Its cap is now domed — specular up at 38% 21%, the brass falling to
+  a dark rim by the bottom right — and it sits on a dark cylinder wall that drops
+  a short shadow right and down instead of the old engraved ring. The turned
+  rings on the cap stay, at two-thirds their earlier strength, so they follow the
+  lighting rather than flattening it. The round menu / «我的» / drawer buttons are
+  untouched.
 - **Gold-foil certification seal**: the note ornament was replaced for good by
   a gold-ink seal printed onto the deck at 661/724 (114×114, rotated −6°), with
   no emboss and no drop shadow: a texture-driven ink layer masked by the seal
