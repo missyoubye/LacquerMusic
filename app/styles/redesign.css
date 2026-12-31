@@ -384,10 +384,8 @@ body[data-skin="silver"] #stage .signature span:last-child { color: #8a6c34; }
     radial-gradient(ellipse 70% 44% at 70% 94%, rgba(16, 9, 2, 0.34), rgba(16, 9, 2, 0) 70%) !important;
 }
 #stage .knob-mark {
-  background: linear-gradient(180deg, #e06a44 0%, #c02a12 55%, #7d1607 100%) !important;
-  box-shadow:
-    0 0 6px rgba(255, 90, 50, 0.45),
-    inset 0 1px 0 rgba(255, 214, 190, 0.45) !important;
+  background: linear-gradient(180deg, #4a3712 0%, #1d160a 55%, #0d0a05 100%) !important;
+  box-shadow: 0 0 7px rgba(0, 0, 0, 0.55) !important;
 }
 #stage .knob-center {
   background: none !important;
