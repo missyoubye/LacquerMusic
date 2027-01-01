@@ -82,29 +82,31 @@ jobs:
             Write-Output ("RESULT {0}: 25s={1:N1}MB idle60s={2:N1}MB" -f $label, $a, $b)
           }
 
-          Write-Output "### build new"
+          Write-Output "### build (single-process 已写进默认参数)"
           npx --yes @tauri-apps/cli@2 build --no-bundle
-          Run-Case "A-default" ""
-          Run-Case "D-in-process-gpu" "--in-process-gpu"
-          Run-Case "F-single-process" "--single-process"
+          Run-Case "A-default-single-process" ""
+          Run-Case "G-gpu-off" "--disable-gpu"
 
-          # 单进程模式能不能正常渲染：开远程调试端口，截图核对。
-          Write-Output "### functional check: single-process rendering"
-          $exe = (Resolve-Path "src-tauri\target\release\stefmusic.exe").Path
-          $env:STEF_WEB_ARGS = "--single-process --remote-debugging-port=9333"
-          $p = Start-Process -FilePath $exe -PassThru
-          Start-Sleep -Seconds 20
-          if ($p.HasExited) { Write-Output "single-process exited early: $($p.ExitCode)" }
-          else {
-            node tools/cdp-shot.mjs 9333 single-process.png
-            Write-Output "shot exit: $LASTEXITCODE"
-            Get-Process stefmusic -ErrorAction SilentlyContinue | Stop-Process -Force
+          # 两种模式都要能正常渲染：开远程调试端口截两张图核对。
+          foreach ($case in @(@{n="shot-default"; a="--remote-debugging-port=9333"}, @{n="shot-gpu-off"; a="--disable-gpu --remote-debugging-port=9334"})) {
+            Write-Output "### render check: $($case.n)"
+            $exe = (Resolve-Path "src-tauri\target\release\stefmusic.exe").Path
+            $env:STEF_WEB_ARGS = $case.a
+            $p = Start-Process -FilePath $exe -PassThru
+            Start-Sleep -Seconds 20
+            if ($p.HasExited) { Write-Output "$($case.n) exited early: $($p.ExitCode)" }
+            else {
+              $port = if ($case.n -eq "shot-default") { "9333" } else { "9334" }
+              node tools/cdp-shot.mjs $port "$($case.n).png"
+              Get-Process stefmusic -ErrorAction SilentlyContinue | Stop-Process -Force
+            }
+            Start-Sleep -Seconds 4
           }
 
-      - name: Upload single-process screenshot
+      - name: Upload render screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: single-process-shot
-          path: single-process.png
+          name: single-process-shots
+          path: shot-*.png
           if-no-files-found: warn

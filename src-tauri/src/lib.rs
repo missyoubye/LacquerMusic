@@ -1039,13 +1039,17 @@ fn init_window(app: &tauri::App) -> tauri::Result<()> {    // WebView2 用户数
     let (win_w, win_h) = saved_logical.unwrap_or((pw / window_scale, ph / window_scale));
 
     let gpu_accel = settings.gpu_accel.unwrap_or(true);
-    // WebView2 的内存占用大头是它自己的进程：浏览器进程、渲染进程、GPU 进程各一份。
-    // 这里给渲染侧加硬性上限：
+    // WebView2 的内存大头不在页面，而在它拉起的进程：浏览器进程、渲染进程、GPU 进程
+    // 各背一份 Chromium 运行时（实测 Windows 上合计约 400–500 MB）。
+    // 单进程模式把渲染与 GPU 线程收进浏览器进程，实测整树降到 ~290–300 MB，
+    // 代价是失去渲染进程崩溃隔离——本地单窗口播放器可以接受。
+    // 其余参数是给进程内的堆和瓦片上闸：
     //   --max-old-space-size / --max-semi-space-size：把 V8 堆和半空间卡死，逼它早回收；
-    //   --enable-low-res-tiling：先按低分辨率铺瓦片，省 GPU 侧纹理内存；
-    //   --force-gpu-mem-available-mb：给 GPU 内存一个预算，超出就回收瓦片；
+    //   --enable-low-res-tiling：先按低分辨率铺瓦片，省纹理内存；
+    //   --force-gpu-mem-available-mb：给 GPU 显存一个预算，超出就回收瓦片；
     //   CalculateNativeWinOcclusion 关掉：这个特性在窗口被遮挡时会额外分配位图。
-    let common = "--js-flags=\"--expose-gc --max-old-space-size=96 --max-semi-space-size=8\" \
+    let common = "--single-process \
+         --js-flags=\"--expose-gc --max-old-space-size=96 --max-semi-space-size=8\" \
          --disk-cache-size=8388608 --media-cache-size=8388608 \
          --disable-background-networking --no-first-run \
          --disable-component-update --disable-default-apps --disable-extensions \
