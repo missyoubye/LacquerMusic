@@ -1039,23 +1039,24 @@ fn init_window(app: &tauri::App) -> tauri::Result<()> {    // WebView2 用户数
     let (win_w, win_h) = saved_logical.unwrap_or((pw / window_scale, ph / window_scale));
 
     let gpu_accel = settings.gpu_accel.unwrap_or(true);
+    // WebView2 的内存占用大头是它自己的进程：浏览器进程、渲染进程、GPU 进程各一份。
+    // 这里给渲染侧加硬性上限：
+    //   --max-old-space-size / --max-semi-space-size：把 V8 堆和半空间卡死，逼它早回收；
+    //   --enable-low-res-tiling：先按低分辨率铺瓦片，省 GPU 侧纹理内存；
+    //   --force-gpu-mem-available-mb：给 GPU 内存一个预算，超出就回收瓦片；
+    //   CalculateNativeWinOcclusion 关掉：这个特性在窗口被遮挡时会额外分配位图。
+    let common = "--js-flags=\"--expose-gc --max-old-space-size=96 --max-semi-space-size=8\" \
+         --disk-cache-size=8388608 --media-cache-size=8388608 \
+         --disable-background-networking --no-first-run \
+         --disable-component-update --disable-default-apps --disable-extensions \
+         --disable-sync --metrics-recording-only --no-default-browser-check \
+         --renderer-process-limit=1 \
+         --enable-low-res-tiling --force-gpu-mem-available-mb=192 \
+         --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,EdgeCollections,EdgeShoppingAssistant,EdgeSidebar,CalculateNativeWinOcclusion";
     let browser_args = if gpu_accel {
-        "--js-flags=--expose-gc --disk-cache-size=16777216 \
-         --disable-background-networking --no-first-run \
-         --disable-component-update --disable-default-apps --disable-extensions \
-         --disable-sync --metrics-recording-only --no-default-browser-check \
-         --renderer-process-limit=1 \
-         --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,EdgeCollections,EdgeShoppingAssistant,EdgeSidebar"
-            .to_string()
+        common.to_string()
     } else {
-        "--disable-gpu \
-         --js-flags=--expose-gc --disk-cache-size=16777216 \
-         --disable-background-networking --no-first-run \
-         --disable-component-update --disable-default-apps --disable-extensions \
-         --disable-sync --metrics-recording-only --no-default-browser-check \
-         --renderer-process-limit=1 \
-         --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,EdgeCollections,EdgeShoppingAssistant,EdgeSidebar"
-            .to_string()
+        format!("--disable-gpu {common}")
     };
 
     // 等页面按最终尺寸完成首屏排版后再显示，避免"先大后小"的闪动。

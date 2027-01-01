@@ -5797,7 +5797,7 @@ function setSynth(i, silent) {
         nm = key ? eq.EQ_PRESETS[key].name : "自定义";
       } catch {}
     }
-    toast(`均衡 ${n + 1}/4 · ${nm}`);
+    toast(`均衡 ${n} · ${nm}`);
   }
 }
 

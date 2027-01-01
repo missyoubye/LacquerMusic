@@ -18,26 +18,30 @@ export function mountNameplate({ bridge, settings, audio } = {}) {
   const waveBtn = document.getElementById("btnWave");
   if (!wrap || !txt) return null;
 
-  /* 铭牌内的波形柱：固定 76 根，高度随音乐实时变化；
-   * 初始那组确定性起伏就是没在播放时的“刻痕底子”。 */
+  /* 铭牌里的频谱柱：固定 30 根，柱身由 5px 小格子堆成；
+   * 初始那组确定性起伏就是没在播放时的“刻痕底子”，低频厚、高频薄。 */
   if (wave && !wave.childElementCount) {
-    const n = 76;
+    const n = 30;
+    const BASE0 = 5;
+    const SPAN0 = 44;
     let seed = 9;
     for (let i = 0; i < n; i++) {
       seed = (seed * 1103515245 + 12345) % 2147483647;
       const r = Math.abs(seed % 1000) / 1000;
-      const env = Math.sin((i / (n - 1)) * Math.PI * 0.98);
-      const h = Math.round(6 + env * (10 + r * 44));
+      const t = i / (n - 1);
+      // 走势：低频一侧整体偏高，高频一侧收薄，峰谷之间留出明显落差
+      const slope = 0.34 + 0.66 * Math.pow(1 - t, 1.1);
+      const lvl = Math.min(1, Math.pow(r, 1.5) * 1.05 * slope);
       const bar = document.createElement("i");
-      bar.style.height = h + "px";
+      bar.style.height = Math.round(BASE0 + lvl * SPAN0) + "px";
       wave.appendChild(bar);
     }
   }
 
-  /* ---------------- 波形跟随音乐 ---------------- */
+  /* ---------------- 频谱跟随音乐 ---------------- */
   const bars = wave ? [...wave.children] : [];
   const N = bars.length;
-  const BASE = 6; // 最矮的柱高
+  const BASE = 5; // 最矮的柱高
   const SPAN = 44; // 柱高可变化的范围
   const idleLevel = bars.map((b) => Math.min(1, (parseFloat(b.style.height) - BASE) / SPAN));
   let cur = idleLevel.slice();
@@ -106,29 +110,26 @@ export function mountNameplate({ bridge, settings, audio } = {}) {
           n++;
         }
       }
-      out.push(n ? Math.pow(sum / n / 255, 1.6) : 0);
+      out.push(n ? sum / n / 255 : 0);
     }
     return out;
   };
 
-  /* 自动增益：按整排柱子的平均电平推增益（不是按峰值），
-   * 中频落在中线附近、低频略高，既不撞成一排顶格、也不塌成一条直线。 */
+  /* 自动增益：按整排的峰值推增益（起得快、落得慢），让最高那根稳定吊在
+   * 满格附近；随后用一道幂次把中低电平压下去 —— 相邻两柱的高低差就出来了，
+   * 不会像原来那样挤成一片差不多高的矮墙。 */
   const applyAgc = (levels) => {
-    let sum = 0;
-    let n = 0;
+    let peak = 0;
     for (let i = 0; i < levels.length; i++) {
-      if (levels[i] > 0.004) {
-        sum += levels[i];
-        n++;
-      }
+      if (levels[i] > peak) peak = levels[i];
     }
-    if (n > 4) {
-      const mean = sum / n;
-      const want = Math.min(3, Math.max(0.45, 0.34 / mean));
-      agc += (want - agc) * 0.05;
+    if (peak > 0.004) {
+      const want = Math.min(3.4, Math.max(0.3, 0.9 / peak));
+      agc += (want - agc) * (want > agc ? 0.32 : 0.045);
     }
     for (let i = 0; i < levels.length; i++) {
-      levels[i] = Math.min(1, levels[i] * agc);
+      const v = Math.min(1, levels[i] * agc);
+      levels[i] = Math.max(0, Math.min(1, Math.pow(v, 1.4) * 1.05));
     }
     return levels;
   };

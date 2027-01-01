@@ -1,0 +1,90 @@
+name: Windows memory check
+
+# 只为量化内存占用量身的一次性测量：构建 release exe，跑起来，
+# 按进程树累加工作集（WorkingSet64），分别在 GPU 加速开 / 关两种设置下各测一次。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Build release exe (no bundle)
+        run: npx --yes @tauri-apps/cli@2 build --no-bundle
+
+      - name: Measure memory
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $exe = (Resolve-Path "src-tauri\target\release\stefmusic.exe").Path
+          Write-Output "exe: $exe"
+
+          function Measure-Tree([int]$rootId) {
+            $procs = Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, Name, WorkingSetSize
+            $ids = New-Object System.Collections.Generic.List[int]
+            $ids.Add($rootId)
+            $queue = New-Object System.Collections.Generic.Queue[int]
+            $queue.Enqueue($rootId)
+            while ($queue.Count -gt 0) {
+              $cur = $queue.Dequeue()
+              foreach ($p in $procs) {
+                if ($p.ParentProcessId -eq $cur -and -not $ids.Contains([int]$p.ProcessId)) {
+                  $ids.Add([int]$p.ProcessId); $queue.Enqueue([int]$p.ProcessId)
+                }
+              }
+            }
+            $rows = @()
+            $total = 0
+            foreach ($id in $ids) {
+              $p = $procs | Where-Object { $_.ProcessId -eq $id } | Select-Object -First 1
+              if ($p) {
+                $total += [int64]$p.WorkingSetSize
+                $rows += "{0,-24} pid={1,-7} {2,8:N1} MB" -f $p.Name, $p.ProcessId, ([double]$p.WorkingSetSize/1MB)
+              }
+            }
+            $rows | ForEach-Object { Write-Output $_ }
+            Write-Output ("TOTAL: {0:N1} MB across {1} processes" -f ($total/1MB), $ids.Count)
+            return $total/1MB
+          }
+
+          function Run-Case([string]$label, [bool]$gpu) {
+            Write-Output "==== case: $label (gpu_accel=$gpu) ===="
+            $dir = Split-Path $exe
+            $settings = Join-Path $dir "settings.json"
+            $json = '{ "gpu_accel": ' + ($(if ($gpu) { "true" } else { "false" })) + ' }'
+            Set-Content -Path $settings -Value $json -Encoding utf8
+            $webview = Join-Path $dir "webview-data"
+            if (Test-Path $webview) { Remove-Item $webview -Recurse -Force }
+            $p = Start-Process -FilePath $exe -PassThru
+            Start-Sleep -Seconds 25
+            if ($p.HasExited) { Write-Output "process exited early, code $($p.ExitCode)"; return }
+            Write-Output "-- sample @25s --"
+            $a = Measure-Tree $p.Id
+            Start-Sleep -Seconds 35
+            Write-Output "-- sample @60s (idle) --"
+            $b = Measure-Tree $p.Id
+            Get-Process stefmusic -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Sleep -Seconds 4
+            Write-Output ("RESULT {0}: 25s={1:N1}MB idle60s={2:N1}MB" -f $label, $a, $b)
+          }
+
+          Run-Case "gpu-on" $true
+          Run-Case "gpu-off" $false
