@@ -84,10 +84,7 @@ jobs:
 
           Write-Output "### build new"
           npx --yes @tauri-apps/cli@2 build --no-bundle
-          Run-Case "A-new-flags" ""
-          Run-Case "B-new-flags-lowend" "--enable-low-end-device-mode"
-
-          Write-Output "### build baseline (f0fb8bb)"
-          git checkout f0fb8bb -- src-tauri app
-          npx --yes @tauri-apps/cli@2 build --no-bundle
-          Run-Case "C-baseline" ""
+          Run-Case "A-default" ""
+          Run-Case "D-in-process-gpu" "--in-process-gpu"
+          Run-Case "E-in-process-gpu-nogpu" "--in-process-gpu --disable-gpu"
+          Run-Case "F-single-process" "--single-process"
