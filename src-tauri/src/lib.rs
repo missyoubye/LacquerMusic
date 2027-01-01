@@ -1044,24 +1044,23 @@ fn init_window(app: &tauri::App) -> tauri::Result<()> {    // WebView2 用户数
     let gpu_accel = settings.gpu_accel.unwrap_or(true);
     // WebView2 的内存大头不在页面，而在它拉起的进程：浏览器进程、渲染进程、GPU 进程
     // 各背一份 Chromium 运行时（实测 Windows 上合计约 400–500 MB）。
-    // 单进程模式把渲染与 GPU 线程收进浏览器进程，实测整树降到 ~290–300 MB，
-    // 代价是失去渲染进程崩溃隔离——本地单窗口播放器可以接受。
-    // 其余参数是给进程内的堆和瓦片上闸：
-    //   --max-old-space-size / --max-semi-space-size：把 V8 堆和半空间卡死，逼它早回收；
-    //   --enable-low-res-tiling：先按低分辨率铺瓦片，省纹理内存；
-    //   --force-gpu-mem-available-mb：给 GPU 显存一个预算，超出就回收瓦片；
-    //   CalculateNativeWinOcclusion 关掉：这个特性在窗口被遮挡时会额外分配位图。
-    let base = "--js-flags=\"--expose-gc --max-old-space-size=96 --max-semi-space-size=8\" \
+    // 低内存模式（设置里可开关，默认关）把渲染与 GPU 线程收进浏览器进程，
+    // 整树从 ~400 MB 降到 ~295 MB，代价是失去进程隔离，动画也更容易掉帧。
+    // 其余参数只留"确实省内存又不伤动画"的几项：
+    //   --max-old-space-size / --max-semi-space-size：V8 堆给到 256/32，
+    //     卡太小会让 GC 每帧来一趟，转盘与抽屉就一顿一顿的；
+    //   CalculateNativeWinOcclusion 关掉：窗口被遮挡时会额外分配位图。
+    // low-res-tiling 与显存预算实测并不省内存，却让瓦片在动画中反复重栅格化，已去掉。
+    let base = "--js-flags=\"--expose-gc --max-old-space-size=256 --max-semi-space-size=32\" \
          --disk-cache-size=8388608 --media-cache-size=8388608 \
          --disable-background-networking --no-first-run \
          --disable-component-update --disable-default-apps --disable-extensions \
          --disable-sync --metrics-recording-only --no-default-browser-check \
          --renderer-process-limit=1 \
-         --enable-low-res-tiling --force-gpu-mem-available-mb=192 \
          --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,EdgeCollections,EdgeShoppingAssistant,EdgeSidebar,CalculateNativeWinOcclusion";
     // 诊断用：STEF_WEB_ARGS 可临时追加 WebView2 参数，便于不改代码就做内存对比。
     let extra = std::env::var("STEF_WEB_ARGS").unwrap_or_default();
-    let low_memory = settings.low_memory.unwrap_or(true);
+    let low_memory = settings.low_memory.unwrap_or(false);
     // 单进程只和硬件加速这条路一起用；关掉 GPU 时退回多进程，
     // 因为 "--single-process --disable-gpu" 在 WebView2 上会偶发起不来。
     let browser_args = if !gpu_accel {
