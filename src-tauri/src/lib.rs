@@ -1053,10 +1053,12 @@ fn init_window(app: &tauri::App) -> tauri::Result<()> {    // WebView2 用户数
          --renderer-process-limit=1 \
          --enable-low-res-tiling --force-gpu-mem-available-mb=192 \
          --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,EdgeCollections,EdgeShoppingAssistant,EdgeSidebar,CalculateNativeWinOcclusion";
+    // 诊断用：STEF_WEB_ARGS 可临时追加 WebView2 参数，便于不改代码就做内存对比。
+    let extra = std::env::var("STEF_WEB_ARGS").unwrap_or_default();
     let browser_args = if gpu_accel {
-        common.to_string()
+        format!("{common} {extra}")
     } else {
-        format!("--disable-gpu {common}")
+        format!("--disable-gpu {common} {extra}")
     };
 
     // 等页面按最终尺寸完成首屏排版后再显示，避免"先大后小"的闪动。
