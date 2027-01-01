@@ -40,6 +40,25 @@ Materials, third pass: the balance knob stops being a CSS drawing.
 
 ## 0.3.1 - 2026-12-31
 
+First release with built packages — installer, portable zip and source zip —
+published on the Releases page.
+
+- **Spectrum drops below the signature**: the nameplate columns went from a 0.66
+  wash to 0.24, so they no longer compete with the hot-stamped wordmark. The bars
+  are 30 columns of 5px cells with a 2px gap, screen-blended, and the auto gain
+  now follows the peak instead of the mean with an extra power curve, which
+  widens the gap between loud and quiet passages. The per-column reflection is
+  gone: on a 72px plate it always read as a second row of lamps on the stitching.
+- **Dial counts from 0**: the numbers under the equalizer knob read 0/1/2/3 so
+  they line up with the four presets (`0 直通 / 1 / 2 / 3`); the toast follows.
+- **Windows memory at ~295 MB**: the process tree sat at 400–500 MB, almost all
+  of it Chromium's runtime multiplied across browser, renderer and GPU processes.
+  Tightening V8 heap, cache and tiling switches changed nothing (404 MB);
+  rendering the WebView in a single process folds the renderer and GPU threads
+  into the browser process and measures 295 MB at startup, 296 MB after a minute
+  idle. GPU-off falls back to the multi-process path, and `STEF_WEB_ARGS`
+  appends extra switches for measurements without a rebuild.
+
 Second pass on the 0.3.0 chassis: layout, type, materials and copy.
 
 - **Skin names**: the three themes now read 深胡桃 / 星墨金 / 雪花砂

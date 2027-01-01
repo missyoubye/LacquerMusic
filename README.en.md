@@ -69,9 +69,9 @@ Press `F` (or the small key on the lower right) and the window goes native fulls
 
 ### The waveform sits inside the plate
 
-The right-hand key of the bottom row toggles the **audio waveform**: a 76-segment light waveform is soft-lighted straight onto the plate, on the same layer as the engraving — no extra floating panel, no obscured text, no change to the plate's size. Click again to put it away; the state is saved with the settings.
+The right-hand key of the bottom row toggles the **audio waveform**: 30 segmented LED columns are composited onto the leather with `screen`, sitting under the engraving at no more than a faint wash — no extra floating panel, no obscured text, no change to the plate's size. Click again to put it away; the state is saved with the settings.
 
-The bar heights are not a drawn pattern but **the spectrum of the track that is playing**: 40 band-pass bands spread 55Hz–16kHz on a log scale and are mapped onto the 76 bars, rising fast and falling slow, with a mean-driven auto gain so a loud track does not flatten into one row and a quiet one still shows movement. The native build taps the playback engine (`src-tauri/src/specbank.rs`, `spectrum.rs`, the `audio_spectrum` command); the browser preview analyses the `<audio>` element directly. On pause the bars settle back to the engraved baseline.
+The bar heights are not a drawn pattern but **the spectrum of the track that is playing**: 40 band-pass bands spread 55Hz–16kHz on a log scale and are mapped onto the 30 columns, each built from 5px cells with a 2px gap so it reads as a segmented meter; they rise fast and fall slow, and the auto gain follows the peak with an extra power curve so a loud track does not flatten into one row and a quiet one still shows movement. The native build taps the playback engine (`src-tauri/src/specbank.rs`, `spectrum.rs`, the `audio_spectrum` command); the browser preview analyses the `<audio>` element directly. On pause the bars settle back to the engraved baseline.
 
 [![Nameplate and waveform](docs/screenshots/nameplate.jpg)](docs/screenshots/nameplate.jpg)
 
