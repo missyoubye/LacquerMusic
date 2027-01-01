@@ -14,6 +14,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "src-tauri", "icons")
 SRC = os.path.join(ROOT, "tools", "icon-source.png")
+MAC = os.path.join(ROOT, "tools", "icon-source-mac.png")
 
 os.makedirs(OUT, exist_ok=True)
 img = Image.open(SRC).convert("RGBA")
@@ -26,8 +27,10 @@ img.resize((256, 256), Image.LANCZOS).save(
     os.path.join(OUT, "icon.ico"),
     sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
 )
+# macOS 的图标四周要留白（系统不裁切），所以 icns 用 0.82 缩放的独立主图。
+mac = Image.open(MAC).convert("RGBA") if os.path.exists(MAC) else img
 try:
-    img.resize((1024, 1024), Image.LANCZOS).save(os.path.join(OUT, "icon.icns"), format="ICNS")
+    mac.resize((1024, 1024), Image.LANCZOS).save(os.path.join(OUT, "icon.icns"), format="ICNS")
 except Exception as e:  # Pillow 的 ICNS 写入只在部分版本可用
     print("icns skipped:", e)
 

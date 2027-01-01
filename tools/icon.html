@@ -5,11 +5,11 @@
     --wood:url("../app/assets/wood/walnut.jpg");
     --cover:url("../app/assets/demo/covers/01.webp");
     --brass:url("../app/assets/textures/brass-flat.webp");
-    --tilex:28px; --tilew:968px; --tiler:215px;
+    --tilex:0px; --tilew:1024px; --tiler:232px;
   }
-  #art{position:absolute;left:0;top:0;width:1024px;height:1024px;transform:scale(var(--s,0.90));transform-origin:512px 512px}
+  #art{position:absolute;left:0;top:0;width:1024px;height:1024px;transform:scale(var(--s,1));transform-origin:512px 512px}
   #tile{position:absolute;left:var(--tilex);top:var(--tilex);width:var(--tilew);height:var(--tilew);
-    border-radius:var(--tiler);box-shadow:0 26px 46px rgba(0,0,0,0.30), 0 8px 16px rgba(0,0,0,0.22);}
+    border-radius:var(--tiler);box-shadow:none;}
   .wood{position:absolute;inset:0;border-radius:inherit;background:#5b4026 var(--wood) center/cover no-repeat}
   .tint{position:absolute;inset:0;border-radius:inherit}
   .bevel{position:absolute;inset:0;border-radius:inherit}
