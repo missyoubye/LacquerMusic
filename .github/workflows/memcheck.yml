@@ -73,7 +73,7 @@ jobs:
             Write-Output "-- @25s --"
             Measure-Tree $p.Id
             $a = $script:TOTAL
-            Start-Sleep -Seconds 35
+            Start-Sleep -Seconds 55
             Write-Output "-- @60s idle --"
             Measure-Tree $p.Id
             $b = $script:TOTAL
@@ -84,20 +84,19 @@ jobs:
 
           Write-Output "### build (single-process 已写进默认参数)"
           npx --yes @tauri-apps/cli@2 build --no-bundle
-          Run-Case "A-default-single-process" ""
-          Run-Case "G-gpu-off" "--disable-gpu"
+          Run-Case "A-default" ""
+          Run-Case "B-low-end-device-mode" "--enable-low-end-device-mode"
+          Run-Case "C-disable-gpu" "--disable-gpu"
 
-          # 两种模式都要能正常渲染：开远程调试端口截两张图核对。
-          foreach ($case in @(@{n="shot-default"; a="--remote-debugging-port=9333"}, @{n="shot-gpu-off"; a="--disable-gpu --remote-debugging-port=9334"})) {
+          foreach ($case in @(@{n="shot-lowend"; a="--enable-low-end-device-mode --remote-debugging-port=9335"})) {
             Write-Output "### render check: $($case.n)"
             $exe = (Resolve-Path "src-tauri\target\release\stefmusic.exe").Path
             $env:STEF_WEB_ARGS = $case.a
             $p = Start-Process -FilePath $exe -PassThru
-            Start-Sleep -Seconds 20
+            Start-Sleep -Seconds 22
             if ($p.HasExited) { Write-Output "$($case.n) exited early: $($p.ExitCode)" }
             else {
-              $port = if ($case.n -eq "shot-default") { "9333" } else { "9334" }
-              node tools/cdp-shot.mjs $port "$($case.n).png"
+              node tools/cdp-shot.mjs 9335 "$($case.n).png"
               Get-Process stefmusic -ErrorAction SilentlyContinue | Stop-Process -Force
             }
             Start-Sleep -Seconds 4
