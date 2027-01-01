@@ -1048,8 +1048,7 @@ fn init_window(app: &tauri::App) -> tauri::Result<()> {    // WebView2 用户数
     //   --enable-low-res-tiling：先按低分辨率铺瓦片，省纹理内存；
     //   --force-gpu-mem-available-mb：给 GPU 显存一个预算，超出就回收瓦片；
     //   CalculateNativeWinOcclusion 关掉：这个特性在窗口被遮挡时会额外分配位图。
-    let common = "--single-process \
-         --js-flags=\"--expose-gc --max-old-space-size=96 --max-semi-space-size=8\" \
+    let base = "--js-flags=\"--expose-gc --max-old-space-size=96 --max-semi-space-size=8\" \
          --disk-cache-size=8388608 --media-cache-size=8388608 \
          --disable-background-networking --no-first-run \
          --disable-component-update --disable-default-apps --disable-extensions \
@@ -1059,10 +1058,12 @@ fn init_window(app: &tauri::App) -> tauri::Result<()> {    // WebView2 用户数
          --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,EdgeCollections,EdgeShoppingAssistant,EdgeSidebar,CalculateNativeWinOcclusion";
     // 诊断用：STEF_WEB_ARGS 可临时追加 WebView2 参数，便于不改代码就做内存对比。
     let extra = std::env::var("STEF_WEB_ARGS").unwrap_or_default();
+    // 单进程只和硬件加速这条路一起用；关掉 GPU 时退回多进程，
+    // 因为 "--single-process --disable-gpu" 在 WebView2 上会偶发起不来。
     let browser_args = if gpu_accel {
-        format!("{common} {extra}")
+        format!("--single-process {base} {extra}")
     } else {
-        format!("--disable-gpu {common} {extra}")
+        format!("--disable-gpu {base} {extra}")
     };
 
     // 等页面按最终尺寸完成首屏排版后再显示，避免"先大后小"的闪动。
