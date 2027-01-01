@@ -38,11 +38,9 @@
 
 .list-cover-bg {
   position: absolute;
-  inset: -34px;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
-  filter: blur(28px) saturate(0.85);
-  transform: scale(1.08);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -50,7 +48,8 @@
   position: absolute;
   inset: 0;
   background-position: center;
-  background-size: cover;
+  /* 背景图本身已缩成几十像素，拉满整幅 = 双线性放大的柔和虚化，不再占一张滤镜层 */
+  background-size: 100% 100%;
   opacity: 0;
   transition: opacity 0.75s ease;
 }
@@ -86,7 +85,9 @@ body[data-skin="walnut"] {
   position: absolute;
   left: 12px; bottom: 24px;
   width: 306px; height: 306px;
-  transform-style: preserve-3d;
+  /* 子件（封套/黑胶/高光）不需要立体分离，压平后每张封套只占一层，
+     而不是靠 filter 去“顺便压平” */
+  transform-style: flat;
   transition:
     transform 0.55s cubic-bezier(0.22, 0.8, 0.25, 1),
     opacity 0.42s ease,
@@ -97,13 +98,14 @@ body[data-skin="walnut"] {
     rotateX(calc(var(--i) * -1.6deg))
     scale(calc(1 - var(--i) * 0.045));
   opacity: 1;
-  filter: blur(calc(var(--i) * 1.2px));
+  /* 只有最靠后的两三张给真虚化：filter 会把子件压平，每张仍只占一层 */
   z-index: calc(20 - var(--i));
   cursor: pointer;
 }
+.sleeve.is-deep { filter: blur(calc(var(--i) * 1.2px)); }
+
 .sleeve.is-hidden {
   opacity: 0;
-  filter: blur(14px);
   pointer-events: none;
   transform: translateY(-120px) scale(0.9);
 }
@@ -887,9 +889,7 @@ body.hide-cab-names .cab-shelf-items { gap: 16px !important; padding-bottom: 22p
   padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(18, 19, 23, 0.64);
-  backdrop-filter: blur(16px) saturate(1.1);
-  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  background: rgba(18, 19, 23, 0.74);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 .ep-foot-hint {
@@ -1976,7 +1976,6 @@ html[lang="en"] .mine-switch button {
 /* 封套序列：走到最前面的几张之外，向前/向下收起 */
 .sleeve.is-hidden-front {
   opacity: 0;
-  filter: blur(12px);
   transform: translateY(calc(var(--i) * -46px))
     translateX(calc(var(--i) * 14px))
     rotateX(calc(var(--i) * -1.6deg))

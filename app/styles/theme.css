@@ -355,7 +355,7 @@ body[data-skin="silver"] .ep-sort {
 body[data-skin="silver"] .ep-color-name { color: #4b525b; }
 body[data-skin="silver"] .ep-list li .ep-grip { color: #5d646d; }
 body[data-skin="silver"] .ep-foot {
-  background: rgba(226, 230, 235, 0.74);
+  background: rgba(226, 230, 235, 0.9);
   border-color: rgba(90, 96, 106, 0.2);
 }
 body[data-skin="silver"] .ep-scroll::-webkit-scrollbar-thumb {

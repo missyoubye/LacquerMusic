@@ -1022,6 +1022,40 @@ function buildSleeves() {
 
 let listBgFront = 0;
 let listBgSrc = "";
+
+/* 抽屉背景：把封面压成几十像素的小图再拉满整幅，靠双线性放大出虚化，
+   省掉 28px 高斯模糊那一整张滤镜层（滤镜层每帧都要重采样）。 */
+const backdropThumbs = new Map();
+function backdropThumb(src) {
+  if (!src) return Promise.resolve("");
+  const key = `t:${src}`;
+  const hit = backdropThumbs.get(key);
+  if (hit) return Promise.resolve(hit);
+  const remote = /^https?:\/\/stefmedia\.|^stefmedia:\/\//.test(src);
+  if (remote) return Promise.resolve(coverThumb(src, 24)); // 服务端已能缩图，直接取 24px 宽
+  const p = new Promise((res) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 28;
+        c.height = 28;
+        const g = c.getContext("2d");
+        g.imageSmoothingQuality = "high";
+        g.drawImage(img, 0, 0, 28, 28);
+        res(c.toDataURL("image/webp", 0.7));
+      } catch {
+        res("");
+      }
+    };
+    img.onerror = () => res("");
+    img.src = src;
+  });
+  backdropThumbs.set(key, p);
+  if (backdropThumbs.size > 24) backdropThumbs.delete(backdropThumbs.keys().next().value);
+  return p;
+}
 function applyCabNameSetting() {
   document.body.classList.toggle("hide-cab-names", !S.showCabNames);
 }
@@ -1041,7 +1075,12 @@ function applyListBackground() {
   const next = layers[listBgFront ^ 1];
   const prev = layers[listBgFront];
   if (!next) return;
-  next.style.backgroundImage = `url("${coverThumb(src, 256)}")`;
+  const want = src;
+  backdropThumb(src).then((tiny) => {
+    if (listBgSrc !== want) return; // 期间又切了专辑，丢弃
+    if (!tiny) return;
+    next.style.backgroundImage = `url("${tiny}")`;
+  });
   next.classList.add("is-on");
   if (prev) prev.classList.remove("is-on");
   listBgFront ^= 1;
@@ -1058,6 +1097,7 @@ function updateSleeves() {
     const prev = Number(el.dataset.k || "0");
     el.dataset.k = String(k);
     el.style.setProperty("--i", Math.min(k, 5));
+    el.classList.toggle("is-deep", k >= 1); // 只有最前面那张不虚化，省一张滤镜面
     if (k > 3) {
       // 统一用「向前向下 + 模糊」消失，回来时自然就是它的逆动画
       el.classList.add("is-hidden-front");
