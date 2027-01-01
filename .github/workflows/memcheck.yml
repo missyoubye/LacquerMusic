@@ -62,7 +62,7 @@ jobs:
             }
             $rows | ForEach-Object { Write-Output $_ }
             Write-Output ("TOTAL: {0:N1} MB across {1} processes" -f ($total/1MB), $ids.Count)
-            return $total/1MB
+            $script:TOTAL = [math]::Round($total/1MB, 1)
           }
 
           function Run-Case([string]$label, [bool]$gpu) {
@@ -77,10 +77,12 @@ jobs:
             Start-Sleep -Seconds 25
             if ($p.HasExited) { Write-Output "process exited early, code $($p.ExitCode)"; return }
             Write-Output "-- sample @25s --"
-            $a = Measure-Tree $p.Id
+            Measure-Tree $p.Id | Out-Null
+            $a = $script:TOTAL
             Start-Sleep -Seconds 35
             Write-Output "-- sample @60s (idle) --"
-            $b = Measure-Tree $p.Id
+            Measure-Tree $p.Id | Out-Null
+            $b = $script:TOTAL
             Get-Process stefmusic -ErrorAction SilentlyContinue | Stop-Process -Force
             Start-Sleep -Seconds 4
             Write-Output ("RESULT {0}: 25s={1:N1}MB idle60s={2:N1}MB" -f $label, $a, $b)
