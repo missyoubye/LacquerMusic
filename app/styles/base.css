@@ -64,7 +64,8 @@ body {
   height: var(--stage-h);
   flex: none;
   transform-origin: 0 0;
-  will-change: transform;
+  /* 这里原来常驻 will-change: transform，等于给整幅舞台永久留一张
+     ~1200×940×dpr² 的纹理；缩放只发生在窗口尺寸变化时，交给合成器临时提升即可 */
   z-index: 1;
 }
 
