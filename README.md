@@ -280,6 +280,20 @@ docs/                 规格、设计说明与界面截图
 
 MIT，见 [LICENSE](LICENSE)。第三方依赖声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
+---
+
+## 赞赏 · SUPPORT
+
+这台唱机不联网、不收费、没有广告。如果它陪你听了很多歌，可以扫码请作者喝一杯：
+
+<div align="center">
+
+<img src="app/assets/support/reward.png" width="240" alt="微信赞赏码">
+
+<sub>微信扫码，金额随意 · 谢谢 (つ≧▽≦)つ</sub>
+
+</div>
+
 <div align="center">
 
 [English version →](README.en.md) ｜ **简体中文**
