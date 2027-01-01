@@ -1,157 +1,193 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-  *{box-sizing:border-box} html,body{margin:0;background:transparent}
-  /* 机壳：一块有厚度的胡桃木方，四边倒角，右下带落影 */
-  #tile{position:absolute;left:41px;top:41px;width:1024px;height:1024px;border-radius:232px;
-    transform:scale(0.92); transform-origin:top left;
-    background:#3a2411 url(../app/assets/wood/walnut.jpg) center/cover no-repeat;
-    box-shadow:0 14px 26px rgba(0,0,0,0.55), 0 3px 8px rgba(0,0,0,0.45);}
-  #light{position:absolute;inset:0;border-radius:232px;
-    background:
-      radial-gradient(ellipse 800px 640px at 18% -10%, rgba(255,236,205,0.26), rgba(255,236,205,0.05) 42%, rgba(255,236,205,0) 64%),
-      radial-gradient(ellipse 900px 720px at 92% 116%, rgba(0,0,0,0.60), rgba(0,0,0,0.16) 50%, rgba(0,0,0,0) 74%),
-      radial-gradient(circle 780px at 48% 42%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.36) 100%);}
-  /* 倒角：上左亮边、下右暗边，读成一块立体木块 */
-  #bevel{position:absolute;inset:0;border-radius:232px;
-    box-shadow:
-      inset 0 5px 0 rgba(255,242,214,0.16),
-      inset 5px 0 0 rgba(255,242,214,0.05),
-      inset 0 -9px 16px rgba(0,0,0,0.55),
-      inset -6px 0 14px rgba(0,0,0,0.34),
-      inset 0 0 0 2px rgba(0,0,0,0.34),
-      inset 0 0 0 6px rgba(255,236,200,0.11),
-      inset 0 0 0 8px rgba(0,0,0,0.30);}
-  #inlay{position:absolute;left:30px;top:32px;width:964px;height:964px;border-radius:206px;
-    box-shadow:inset 0 0 0 2px rgba(240,212,162,0.30), inset 0 2px 3px rgba(0,0,0,0.30),
-      inset 0 0 0 4px rgba(0,0,0,0.30);}
-  /* 唱片厚度：略向下偏的暗边，露在下缘 */
-  #discside{position:absolute;left:104px;top:135px;width:764px;height:764px;border-radius:50%;
-    background:radial-gradient(circle at 48% 30%, #43301f 0%, #241811 46%, #0e0907 84%, #050403 100%);}
-  #discside::after{content:"";position:absolute;left:28px;right:28px;top:72%;bottom:9px;border-radius:50%;
-    background:radial-gradient(ellipse at 50% 100%, rgba(255,222,176,0.20), rgba(255,222,176,0) 64%);}
-  #discshadow{position:absolute;left:100px;top:126px;width:784px;height:784px;border-radius:50%;
-    box-shadow:0 44px 76px rgba(0,0,0,0.82), 0 16px 26px rgba(0,0,0,0.70);}
-  #disc{position:absolute;left:104px;top:126px;width:764px;height:764px;border-radius:50%;
-    background:radial-gradient(circle 424px at 44% 36%, #24221e 0 16%, #181715 36%, #111010 55%, #0b0a0a 78%, #0e0d0c 92%, #040404 100%);
-    box-shadow:inset 0 0 92px rgba(0,0,0,0.86), inset 0 -14px 32px rgba(0,0,0,0.62);}
-  #grooves{position:absolute;inset:5px;border-radius:50%;
-    background:
-      repeating-radial-gradient(circle at 50% 50%, rgba(255,247,230,0.05) 0 1px, rgba(0,0,0,0) 1px 3.8px),
-      repeating-radial-gradient(circle at 50% 50%, rgba(255,247,230,0.028) 0 1px, rgba(0,0,0,0) 1px 10px),
-      repeating-radial-gradient(circle at 50% 50%, rgba(255,247,230,0.016) 0 1px, rgba(0,0,0,0) 1px 24px),
-      radial-gradient(circle at 50% 42%, rgba(0,0,0,0) 0 26%, rgba(0,0,0,0.24) 58%, rgba(255,255,255,0.016) 82%, rgba(0,0,0,0.48) 100%);}
-  #sheen{position:absolute;inset:0;border-radius:50%;
-    background:
-      radial-gradient(ellipse 430px 214px at 23% 12%, rgba(255,246,230,0.155), rgba(255,246,230,0) 66%),
-      radial-gradient(ellipse 260px 130px at 77% 87%, rgba(255,246,230,0.045), rgba(255,246,230,0) 70%),
-      conic-gradient(from 150deg at 50% 50%,
-        rgba(255,246,228,0) 0deg, rgba(255,246,228,0.05) 13deg, rgba(255,246,228,0.006) 33deg,
-        rgba(255,246,228,0) 60deg, rgba(255,246,228,0) 216deg, rgba(255,246,228,0.024) 240deg, rgba(255,246,228,0) 266deg);}
-  #rim{position:absolute;left:104px;top:126px;width:764px;height:764px;border-radius:50%;
-    background:linear-gradient(148deg,
-      rgba(255,242,208,0.98) 0%, rgba(230,190,126,0.70) 14%, rgba(156,118,64,0.34) 32%,
-      rgba(26,20,14,0.55) 58%, rgba(102,74,40,0.36) 82%, rgba(252,228,186,0.60) 100%);
-    -webkit-mask:radial-gradient(circle 382px at 50% 50%, transparent 0 376px, #000 377.5px 383px, transparent 384px);
-    mask:radial-gradient(circle 382px at 50% 50%, transparent 0 376px, #000 377.5px 383px, transparent 384px);}
-  #label{position:absolute;left:362px;top:384px;width:248px;height:248px;border-radius:50%;overflow:hidden;
-    background:#c49a5b url(../app/assets/demo/covers/01.webp) 50% 50%/128% no-repeat;
-    box-shadow:0 0 0 2px rgba(0,0,0,0.85), 0 0 0 6px rgba(242,212,158,0.74), 0 0 0 9px rgba(0,0,0,0.5),
-      0 12px 22px rgba(0,0,0,0.80), inset 0 0 20px rgba(60,38,12,0.45), inset 0 -9px 20px rgba(0,0,0,0.35);}
-  #label::after{content:"";position:absolute;inset:0;border-radius:50%;
-    background:radial-gradient(circle at 34% 26%, rgba(255,250,232,0.42), rgba(255,250,232,0.05) 44%, rgba(52,32,10,0.30) 100%);
-    mix-blend-mode:soft-light;}
-  #spindle{position:absolute;left:474px;top:496px;width:24px;height:24px;border-radius:50%;
-    background:radial-gradient(circle at 34% 26%, #fffaea 0%, #edcf97 24%, #c39b57 56%, #70531f 86%, #2a2112 100%);
-    box-shadow:0 0 0 3px rgba(0,0,0,0.6), 0 3px 6px rgba(0,0,0,0.85);}
-</style></head><body>
-<div id="tile">
-  <div id="light"></div><div id="bevel"></div><div id="inlay"></div>
-  <div id="discshadow"></div><div id="discside"></div>
-  <div id="disc"><div id="grooves"></div><div id="sheen"></div></div>
-  <div id="rim"></div><div id="label"></div><div id="spindle"></div>
+
+  *{box-sizing:border-box} html,body{margin:0;background:transparent;width:1024px;height:1024px}
+  :root{
+    --wood:url("../app/assets/wood/walnut.jpg");
+    --cover:url("../app/assets/demo/covers/01.webp");
+    --brass:url("../app/assets/textures/brass-flat.webp");
+    --tilex:28px; --tilew:968px; --tiler:215px;
+  }
+  #art{position:absolute;left:0;top:0;width:1024px;height:1024px;transform:scale(var(--s,0.90));transform-origin:512px 512px}
+  #tile{position:absolute;left:var(--tilex);top:var(--tilex);width:var(--tilew);height:var(--tilew);
+    border-radius:var(--tiler);box-shadow:0 26px 46px rgba(0,0,0,0.30), 0 8px 16px rgba(0,0,0,0.22);}
+  .wood{position:absolute;inset:0;border-radius:inherit;background:#5b4026 var(--wood) center/cover no-repeat}
+  .tint{position:absolute;inset:0;border-radius:inherit}
+  .bevel{position:absolute;inset:0;border-radius:inherit}
+  .inlay{position:absolute;inset:14px;border-radius:calc(var(--tiler) - 8px)}
+
+  #discwrap{position:absolute;left:150px;top:150px;width:700px;height:700px;border-radius:50%}
+  .discshadow{position:absolute;inset:0;border-radius:50%}
+  .discside{position:absolute;left:0;top:0;width:700px;height:700px;border-radius:50%}
+  #disc{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+  .grooves,.gloss,.sheen,.fresnel,.lamp{position:absolute;inset:0;border-radius:50%}
+  #rim{position:absolute;left:140px;top:140px;width:720px;height:720px;border-radius:50%}
+  #label{position:absolute;left:382px;top:382px;width:236px;height:236px;border-radius:50%;overflow:hidden}
+  #label .art{position:absolute;inset:0;background:var(--cover) 50% 50%/134% no-repeat}
+  #label .lit{position:absolute;inset:0;border-radius:50%}
+  #spindle{position:absolute;left:494px;top:494px;width:24px;height:24px;border-radius:50%}
+
+  /* ---------- 唱片：三套共用的玻璃感 ---------- */
+  #disc{background:
+      radial-gradient(circle 430px at 32% 20%, var(--v1) 0%, var(--v2) 30%, var(--v3) 56%, var(--v4) 78%, var(--v5) 92%, var(--v6) 100%);
+      box-shadow:inset 0 0 56px rgba(0,0,0,0.42), inset 0 -10px 22px rgba(0,0,0,0.38)}
+  .grooves{background:
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,250,238,var(--gi,0.062)) 0 1px, rgba(0,0,0,0) 1px 3.2px),
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,250,238,0.030) 0 1px, rgba(0,0,0,0) 1px 8.6px),
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,250,238,0.014) 0 1px, rgba(0,0,0,0) 1px 21px);
+      -webkit-mask:radial-gradient(circle at 50% 50%, transparent 0 33%, #000 35% 100%)}
+  .gloss{background:
+      linear-gradient(114deg, rgba(255,255,250,0) 8%, rgba(255,255,250,0.035) 20%,
+        rgba(255,255,250,var(--g1,0.18)) 30%, rgba(255,255,250,var(--g4,0.24)) 37%,
+        rgba(255,255,250,0.07) 47%, rgba(255,255,250,0) 58%),
+      linear-gradient(114deg, rgba(255,255,250,0) 66%, rgba(255,255,250,0.06) 76%, rgba(255,255,250,0) 86%),
+      radial-gradient(ellipse 700px 260px at 40% -30%, rgba(255,255,250,0.16), rgba(255,255,250,0) 74%),
+      radial-gradient(ellipse 320px 150px at 84% 96%, rgba(255,212,164,var(--g2,0.20)), rgba(255,212,164,0) 74%),
+      radial-gradient(ellipse 640px 640px at 50% 50%, rgba(0,0,0,0) 56%, rgba(0,0,0,0.34) 100%)}
+  .lamp{background:
+      conic-gradient(from 276deg at 50% 50%, rgba(255,255,250,0) 0deg, rgba(255,255,250,var(--l1,0.14)) 9deg, rgba(255,255,250,var(--l3,0.05)) 15deg, rgba(255,255,250,0) 23deg),
+      conic-gradient(from 118deg at 50% 50%, rgba(255,250,236,0) 0deg, rgba(255,250,236,var(--l2,0.20)) 10deg, rgba(255,250,236,0) 22deg);
+      -webkit-mask:radial-gradient(circle at 50% 50%, transparent 0 30%, #000 34% 86%, transparent 94%);
+      mask:radial-gradient(circle at 50% 50%, transparent 0 30%, #000 34% 86%, transparent 94%);
+      mix-blend-mode:screen; filter:blur(0.9px)}
+  .sheen{background:conic-gradient(from 152deg at 50% 50%,
+      rgba(255,252,244,0) 0deg, rgba(255,252,244,var(--s1,0.14)) 18deg, rgba(255,252,244,0.02) 38deg,
+      rgba(255,252,244,0) 64deg, rgba(255,252,244,0) 200deg, rgba(255,252,244,var(--s2,0.07)) 228deg,
+      rgba(255,252,244,0) 258deg); mix-blend-mode:screen}
+  .fresnel{box-shadow:inset 0 0 0 1.8px rgba(255,250,238,0.40), inset 0 0 0 5px rgba(0,0,0,0.34)}
+  #rim{background:linear-gradient(150deg,
+      rgba(255,252,240,1) 0%, var(--ra, rgba(250,220,160,0.96)) 12%, var(--rb, rgba(216,176,112,0.88)) 26%,
+      var(--rc, rgba(126,92,48,0.74)) 47%, var(--rd, rgba(58,40,18,0.86)) 63%, var(--re, rgba(176,132,68,0.70)) 84%,
+      rgba(255,246,222,0.94) 100%);
+      -webkit-mask:radial-gradient(circle 360px at 50% 50%, transparent 0 344px, #000 346px 360px, transparent 362px);
+      mask:radial-gradient(circle 360px at 50% 50%, transparent 0 344px, #000 346px 360px, transparent 362px)}
+  #rim::after{content:"";position:absolute;inset:0;border-radius:50%;
+      background:conic-gradient(from 146deg at 50% 50%, rgba(255,255,250,0.92) 0deg, rgba(255,255,250,0) 44deg,
+        rgba(255,255,250,0) 296deg, rgba(255,255,250,0.42) 338deg, rgba(255,255,250,0.92) 360deg);
+      -webkit-mask:radial-gradient(circle 360px at 50% 50%, transparent 0 344px, #000 346px 360px, transparent 362px);
+      mask:radial-gradient(circle 360px at 50% 50%, transparent 0 344px, #000 346px 360px, transparent 362px)}
+  #label{box-shadow:0 0 0 3px rgba(10,8,6,0.90), 0 0 0 8px rgba(252,228,180,0.95),
+      0 0 0 11px rgba(10,8,6,0.66), 0 9px 18px rgba(0,0,0,0.55), inset 0 0 20px rgba(74,48,16,0.38)}
+  #label .lit{background:radial-gradient(circle at 30% 22%, rgba(255,252,238,0.60), rgba(255,252,238,0.06) 48%, rgba(44,26,6,0.34) 100%);
+      mix-blend-mode:soft-light}
+  #spindle{background:radial-gradient(circle at 30% 22%, #fffef8 0%, #f8e2b4 26%, #cba45f 58%, #7c5c25 86%, #2c2415 100%);
+      box-shadow:0 0 0 3px rgba(0,0,0,0.52), 0 3px 7px rgba(0,0,0,0.68)}
+  .discshadow{box-shadow:0 46px 68px rgba(0,0,0,0.50), 0 16px 26px rgba(0,0,0,0.44)}
+  .discside{background:radial-gradient(circle at 44% 22%, #3d2c1c 0%, #201811 52%, #0a0806 88%);transform:translate(5px,14px)}
+
+  /* ================= C 黄铜拉丝底 · 铜匣（金属替代木壳） ================= */
+  .wood{background:
+      repeating-linear-gradient(90deg, rgba(255,250,232,0.10) 0 1px, rgba(20,12,4,0.05) 1px 2.4px),
+      linear-gradient(160deg, #e2c08a 0%, #c39a5d 22%, #966f39 46%, #74522a 66%, #a87c46 84%, #dcb87e 100%)}
+  .tint{background:
+      radial-gradient(ellipse 760px 560px at 20% -10%, rgba(255,246,214,0.52), rgba(255,246,214,0) 62%),
+      radial-gradient(ellipse 620px 440px at 94% 108%, rgba(38,24,10,0.46), rgba(38,24,10,0) 62%),
+      radial-gradient(ellipse 900px 900px at 50% 50%, rgba(0,0,0,0) 54%, rgba(30,20,8,0.26) 100%)}
+  .bevel{box-shadow:
+      inset 0 7px 0 rgba(255,252,238,0.42), inset 7px 0 0 rgba(255,252,238,0.16),
+      inset 0 -11px 24px rgba(30,18,6,0.42), inset -9px 0 20px rgba(30,18,6,0.24),
+      inset 0 0 0 2px rgba(255,250,236,0.34), inset 0 0 0 3px rgba(36,22,8,0.30)}
+  .inlay{box-shadow:inset 0 0 0 2px rgba(48,30,10,0.50), inset 0 0 0 4px rgba(255,248,220,0.50),
+      inset 0 2px 3px rgba(24,12,4,0.28), inset 0 0 26px rgba(24,12,4,0.22)}
+  :root{--v1:#3e3a34;--v2:#2c2a26;--v3:#1f1e1d;--v4:#171716;--v5:#1e1d1b;--v6:#111110;
+      --g1:0.50;--g2:0.24;--g3:0.20;--s1:0.16;--s2:0.09;--gi:0.055;
+      --ra:rgba(255,250,236,1);--rb:rgba(246,216,164,0.95);--rc:rgba(178,132,74,0.82);
+      --rd:rgba(92,62,30,0.86)}
+  .discshadow{box-shadow:0 50px 74px rgba(34,20,6,0.50), 0 18px 28px rgba(34,20,6,0.40)}
+
+</style></head>
+<body>
+<div id="art"><div id="tile">
+  <div class="wood"></div><div class="tint"></div><div class="bevel"></div><div class="inlay"></div>
+  <div id="discwrap">
+    <div class="discshadow"></div><div class="discside"></div>
+    <div id="disc"><div class="grooves"></div><div class="lamp"></div><div class="gloss"></div><div class="sheen"></div><div class="fresnel"></div></div>
+  </div>
+  <div id="rim"></div>
+  <div id="label"><div class="art"></div><div class="lit"></div></div>
+  <div id="spindle"></div>
   <svg id="arm" width="1024" height="1024" viewBox="0 0 1024 1024" style="position:absolute;left:0;top:0">
     <defs>
-      <!-- 配重：顶面（上左受光）与侧面（下右暗）分开画，读成一段圆柱 -->
-      <radialGradient id="cwTop" cx="34%" cy="26%" r="76%">
-        <stop offset="0" stop-color="#fff3d6"/><stop offset="0.22" stop-color="#e9c98e"/>
-        <stop offset="0.5" stop-color="#c39a5a"/><stop offset="0.74" stop-color="#8d6731"/>
-        <stop offset="0.9" stop-color="#4c3517"/><stop offset="1" stop-color="#251b0d"/>
+      <radialGradient id="cwTop" cx="34%" cy="22%" r="80%">
+        <stop offset="0" stop-color="#fffdf2"/><stop offset="0.16" stop-color="#fae7bf"/>
+        <stop offset="0.42" stop-color="#dcb679"/><stop offset="0.66" stop-color="#ab8244"/>
+        <stop offset="0.85" stop-color="#5e421e"/><stop offset="1" stop-color="#2b2011"/>
       </radialGradient>
-      <linearGradient id="cart" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fbeccb"/><stop offset="0.28" stop-color="#e0c087"/>
-        <stop offset="0.62" stop-color="#bb9457"/><stop offset="0.86" stop-color="#8b6529"/>
-        <stop offset="1" stop-color="#5c3f14"/>
-      </linearGradient>
       <linearGradient id="cwSide" x1="0.1" y1="0" x2="0.9" y2="1">
-        <stop offset="0" stop-color="#7a5a28"/><stop offset="0.45" stop-color="#4a3417"/>
-        <stop offset="0.8" stop-color="#2c1f0e"/><stop offset="1" stop-color="#4b3718"/>
+        <stop offset="0" stop-color="#94702f"/><stop offset="0.42" stop-color="#5a411f"/>
+        <stop offset="0.8" stop-color="#312410"/><stop offset="1" stop-color="#5b431f"/>
       </linearGradient>
-      <!-- 唱臂管：沿管长的垂直方向取明暗，左上有一道镜面 -->
-      <linearGradient id="tube" gradientUnits="userSpaceOnUse" x1="717" y1="418" x2="758" y2="436">
-        <stop offset="0" stop-color="#8b8170"/><stop offset="0.14" stop-color="#575146"/>
-        <stop offset="0.4" stop-color="#2e2b26"/><stop offset="0.66" stop-color="#242220"/>
-        <stop offset="0.88" stop-color="#37312a"/><stop offset="1" stop-color="#7d7160"/>
+      <linearGradient id="cart" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff9e8"/><stop offset="0.24" stop-color="#f1d6a8"/>
+        <stop offset="0.58" stop-color="#cda869"/><stop offset="0.85" stop-color="#97702f"/>
+        <stop offset="1" stop-color="#614419"/>
       </linearGradient>
-      <linearGradient id="hlline" gradientUnits="userSpaceOnUse" x1="645" y1="613" x2="832" y2="238">
-        <stop offset="0" stop-color="rgba(255,244,222,0.08)"/><stop offset="0.42" stop-color="rgba(255,244,222,0.24)"/>
-        <stop offset="0.72" stop-color="rgba(255,244,222,0.66)"/><stop offset="1" stop-color="rgba(255,244,222,0.58)"/>
+      <linearGradient id="tube" gradientUnits="userSpaceOnUse" x1="700" y1="386" x2="754" y2="408">
+        <stop offset="0" stop-color="#fbf7ee"/><stop offset="0.10" stop-color="#cdc6b8"/>
+        <stop offset="0.28" stop-color="#7a746a"/><stop offset="0.48" stop-color="#3e3b36"/>
+        <stop offset="0.66" stop-color="#2b2824"/><stop offset="0.82" stop-color="#7d766b"/>
+        <stop offset="1" stop-color="#f4eddd"/>
       </linearGradient>
-      <filter id="armShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
-      <filter id="cwShadow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
-      <clipPath id="discClip"><circle cx="486" cy="508" r="382"/></clipPath>
+      <linearGradient id="hlline" gradientUnits="userSpaceOnUse" x1="640" y1="596" x2="806" y2="196">
+        <stop offset="0" stop-color="rgba(255,252,240,0.12)"/><stop offset="0.36" stop-color="rgba(255,252,240,0.40)"/>
+        <stop offset="0.70" stop-color="rgba(255,252,240,0.92)"/><stop offset="1" stop-color="rgba(255,252,240,0.78)"/>
+      </linearGradient>
+      <radialGradient id="baseG" cx="36%" cy="26%" r="76%">
+        <stop offset="0" stop-color="#3a3128"/><stop offset="0.62" stop-color="#1d1813"/>
+        <stop offset="1" stop-color="#0c0906"/>
+      </radialGradient>
+      <filter id="armShadow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="20"/></filter>
+      <filter id="cwShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+      <clipPath id="discClip"><circle cx="500" cy="500" r="350"/></clipPath>
     </defs>
 
-    <!-- 臂影落在片面上 -->
     <g clip-path="url(#discClip)">
-      <g filter="url(#armShadow)" opacity="0.62">
-        <path d="M840 258 L656 634" stroke="#000" stroke-width="32" stroke-linecap="round"/>
-      </g>
-      <g filter="url(#cwShadow)" opacity="0.52"><circle cx="838" cy="250" r="74" fill="#000"/></g>
+      <g filter="url(#armShadow)" opacity="0.58"><path d="M806 196 L672 566" stroke="#000" stroke-width="36" stroke-linecap="round"/></g>
+      <g filter="url(#cwShadow)" opacity="0.50"><circle cx="806" cy="196" r="78" fill="#000"/></g>
     </g>
 
-    <!-- 配重柱：侧面 → 顶面 → 滚花环 -->
-    <g filter="url(#cwShadow)" opacity="0.70"><circle cx="838" cy="250" r="88" fill="#000"/></g>
-    <circle cx="834" cy="249" r="88" fill="url(#cwSide)"/>
-    <circle cx="830" cy="240" r="86" fill="url(#cwTop)"/>
-    <circle cx="830" cy="240" r="86" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="2"/>
-    <circle cx="830" cy="240" r="70" fill="none" stroke="rgba(74,48,18,0.40)" stroke-width="1.4"/>
-    <circle cx="830" cy="240" r="68" fill="none" stroke="rgba(255,240,206,0.18)" stroke-width="1.2"/>
-    <g fill="none" stroke="rgba(70,44,16,0.22)" stroke-width="1.1">
-      <circle cx="830" cy="240" r="60"/><circle cx="830" cy="240" r="55"/>
-      <circle cx="830" cy="240" r="50"/><circle cx="830" cy="240" r="45"/>
+    <g filter="url(#cwShadow)" opacity="0.64"><circle cx="810" cy="200" r="100" fill="#000" opacity="0.55"/></g>
+    <circle cx="806" cy="194" r="93" fill="url(#baseG)"/>
+    <circle cx="806" cy="194" r="93" fill="none" stroke="rgba(255,242,208,0.30)" stroke-width="1.8"/>
+    <circle cx="806" cy="194" r="90" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="1.6"/>
+    <path d="M740 116 A86 86 0 0 1 872 116" fill="none" stroke="rgba(255,246,220,0.16)" stroke-width="2.4"/>
+    <circle cx="802" cy="198" r="88" fill="url(#cwSide)"/>
+    <circle cx="798" cy="190" r="86" fill="url(#cwTop)"/>
+    <circle cx="798" cy="190" r="86" fill="none" stroke="rgba(0,0,0,0.42)" stroke-width="2"/>
+    <circle cx="798" cy="190" r="70" fill="none" stroke="rgba(88,58,22,0.32)" stroke-width="1.4"/>
+    <circle cx="798" cy="190" r="68" fill="none" stroke="rgba(255,248,222,0.30)" stroke-width="1.2"/>
+    <g fill="none" stroke="rgba(82,52,18,0.18)" stroke-width="1.1">
+      <circle cx="798" cy="190" r="60"/><circle cx="798" cy="190" r="55"/>
+      <circle cx="798" cy="190" r="50"/><circle cx="798" cy="190" r="45"/>
     </g>
-    <g fill="none" stroke="rgba(255,246,220,0.12)" stroke-width="0.9">
-      <circle cx="830" cy="240" r="57.6"/><circle cx="830" cy="240" r="52.6"/>
-      <circle cx="830" cy="240" r="47.6"/><circle cx="830" cy="240" r="42.6"/>
+    <g fill="none" stroke="rgba(255,250,230,0.16)" stroke-width="0.9">
+      <circle cx="798" cy="190" r="57.6"/><circle cx="798" cy="190" r="52.6"/>
+      <circle cx="798" cy="190" r="47.6"/><circle cx="798" cy="190" r="42.6"/>
     </g>
-    <circle cx="830" cy="240" r="24" fill="#1d160e"/>
-    <circle cx="830" cy="240" r="24" fill="none" stroke="rgba(246,222,178,0.55)" stroke-width="1.8"/>
-    <path d="M814 224 A22 22 0 0 1 842 223" fill="none" stroke="rgba(255,246,220,0.30)" stroke-width="2"/>
+    <circle cx="798" cy="190" r="24" fill="#251c11"/>
+    <circle cx="798" cy="190" r="24" fill="none" stroke="rgba(252,232,192,0.66)" stroke-width="1.8"/>
+    <path d="M782 174 A22 22 0 0 1 810 173" fill="none" stroke="rgba(255,250,232,0.42)" stroke-width="2.2"/>
 
-    <!-- 臂管：先画一段压暗的边，再画管身与镜面线 -->
-    <path d="M832 244 L648 619" stroke="#0a0908" stroke-width="31" stroke-linecap="round" opacity="0.9"/>
-    <path d="M830 240 L645 613" stroke="url(#tube)" stroke-width="27" stroke-linecap="round"/>
-    <path d="M822 237 L641 607" stroke="url(#hlline)" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+    <path d="M804 198 L670 568" stroke="#0b0906" stroke-width="38" stroke-linecap="round" opacity="0.94"/>
+    <path d="M800 192 L668 564" stroke="url(#tube)" stroke-width="32" stroke-linecap="round"/>
+    <path d="M796 186 L660 562" stroke="rgba(255,254,246,0.55)" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+    <path d="M792 190 L664 560" stroke="url(#hlline)" stroke-width="10" stroke-linecap="round" opacity="0.92"/>
 
-    <!-- 唱头组：位置与倾角按管身方向（116.4°），罩壳 + 黄铜唱头 + 悬臂 + 针尖 -->
-    <g transform="translate(645,613) rotate(116.4)">
-      <g filter="url(#cwShadow)" opacity="0.62"><path d="M-16 -11 L18 -15 L32 -7 L32 7 L18 15 L-16 11 Z" fill="#000"/></g>
-      <path d="M-16 -11 L18 -15 L32 -7 L32 7 L18 15 L-16 11 Z" fill="#232120"
-            stroke="rgba(242,216,170,0.62)" stroke-width="1.6"/>
-      <path d="M-14 -9 L18 -13.5 L30 -6.5" fill="none" stroke="rgba(255,247,224,0.40)" stroke-width="2"/>
-      <path d="M-14 9 L18 13.5 L30 6.5" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="2"/>
-      <!-- 前缘指拨片 -->
-      <path d="M2 11 L10 19 L18 15 L12 9 Z" fill="#2a2724" stroke="rgba(238,212,166,0.38)" stroke-width="1.3"/>
-      <!-- 黄铜唱头（块状：上缘亮、下缘暗） -->
-      <rect x="-8" y="-6" width="36" height="12" rx="2.5" fill="url(#cart)"/>
-      <path d="M-7 -4.4 H27" stroke="rgba(255,250,232,0.55)" stroke-width="1.2"/>
-      <path d="M-7 5 H27" stroke="rgba(38,22,6,0.60)" stroke-width="1.6"/>
-      <circle cx="-2" cy="0" r="1.5" fill="#2b2113"/>
-      <circle cx="20" cy="0" r="1.5" fill="#2b2113"/>
-      <!-- 悬臂与针尖 -->
-      <path d="M30 0.5 L52 2.2" stroke="#0f0e0c" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M30 0 L52 1.7" stroke="rgba(226,214,186,0.60)" stroke-width="1.1"/>
-      <path d="M52 2.2 L56 2.9" stroke="#d8ccb0" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="56.6" cy="3" r="2.2" fill="#fffbf0" opacity="0.94"/>
+    <g transform="translate(668,564) rotate(106)">
+      <g filter="url(#cwShadow)" opacity="0.58"><path d="M-18 -12 L20 -17 L36 -8 L36 8 L20 17 L-18 12 Z" fill="#000"/></g>
+      <path d="M-18 -12 L20 -17 L36 -8 L36 8 L20 17 L-18 12 Z" fill="#2f2d2a" stroke="rgba(252,232,196,0.78)" stroke-width="1.9"/>
+      <path d="M-16 -9.5 L20 -15 L33 -7.5" fill="none" stroke="rgba(255,253,242,0.62)" stroke-width="2.3"/>
+      <path d="M-16 9.5 L20 15 L33 7.5" fill="none" stroke="rgba(0,0,0,0.50)" stroke-width="2.3"/>
+      <path d="M2 12 L11 21 L20 16.5 L13 10 Z" fill="#38342f" stroke="rgba(248,226,186,0.48)" stroke-width="1.4"/>
+      <rect x="-8" y="-6.5" width="40" height="13" rx="2.6" fill="url(#cart)"/>
+      <path d="M-7 -4.8 H30" stroke="rgba(255,252,242,0.76)" stroke-width="1.4"/>
+      <path d="M-7 5.2 H30" stroke="rgba(42,26,8,0.52)" stroke-width="1.7"/>
+      <circle cx="-2" cy="0" r="1.6" fill="#2d2315"/>
+      <circle cx="23" cy="0" r="1.6" fill="#2d2315"/>
+      <path d="M33 0.6 L56 2.4" stroke="#13110e" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M33 0 L56 1.8" stroke="rgba(242,232,208,0.70)" stroke-width="1.3"/>
+      <path d="M56 2.4 L60 3.1" stroke="#e8dcc0" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="60.8" cy="3.2" r="2.6" fill="#fffdf8" opacity="0.96"/>
     </g>
   </svg>
-</div></body></html>
+</div></div>
+</body></html>
