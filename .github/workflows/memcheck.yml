@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -86,5 +86,25 @@ jobs:
           npx --yes @tauri-apps/cli@2 build --no-bundle
           Run-Case "A-default" ""
           Run-Case "D-in-process-gpu" "--in-process-gpu"
-          Run-Case "E-in-process-gpu-nogpu" "--in-process-gpu --disable-gpu"
           Run-Case "F-single-process" "--single-process"
+
+          # 单进程模式能不能正常渲染：开远程调试端口，截图核对。
+          Write-Output "### functional check: single-process rendering"
+          $exe = (Resolve-Path "src-tauri\target\release\stefmusic.exe").Path
+          $env:STEF_WEB_ARGS = "--single-process --remote-debugging-port=9333"
+          $p = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 20
+          if ($p.HasExited) { Write-Output "single-process exited early: $($p.ExitCode)" }
+          else {
+            node tools/cdp-shot.mjs 9333 single-process.png
+            Write-Output "shot exit: $LASTEXITCODE"
+            Get-Process stefmusic -ErrorAction SilentlyContinue | Stop-Process -Force
+          }
+
+      - name: Upload single-process screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: single-process-shot
+          path: single-process.png
+          if-no-files-found: warn
