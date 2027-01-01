@@ -278,6 +278,21 @@ The code here is essentially a rewrite: the interface is drawn layer by layer wi
 
 MIT, see [LICENSE](LICENSE). Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+---
+
+## Support · 赞赏
+
+No network calls, no price tag, no ads. If this turntable has played a lot of
+records for you, you can buy its author a drink:
+
+<div align="center">
+
+<img src="docs/reward/wechat-reward.jpg" width="260" alt="WeChat reward code">
+
+<sub>Scan in WeChat, any amount · thank you (つ≧▽≦)つ</sub>
+
+</div>
+
 <div align="center">
 
 **English** ｜ [简体中文版 →](README.md)
