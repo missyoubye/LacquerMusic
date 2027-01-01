@@ -51,12 +51,15 @@ published on the Releases page.
   gone: on a 72px plate it always read as a second row of lamps on the stitching.
 - **Dial counts from 0**: the numbers under the equalizer knob read 0/1/2/3 so
   they line up with the four presets (`0 直通 / 1 / 2 / 3`); the toast follows.
-- **Windows memory at ~295 MB**: the process tree sat at 400–500 MB, almost all
-  of it Chromium's runtime multiplied across browser, renderer and GPU processes.
-  Tightening V8 heap, cache and tiling switches changed nothing (404 MB);
-  rendering the WebView in a single process folds the renderer and GPU threads
-  into the browser process and measures 295 MB at startup, 296 MB after a minute
-  idle. GPU-off falls back to the multi-process path, and `STEF_WEB_ARGS`
+- **Memory becomes a switch**: the process tree sat at 400–500 MB, almost all of
+  it Chromium's runtime multiplied across browser, renderer and GPU processes,
+  and tightening V8 heap, cache and tiling flags changed nothing (404 MB). The
+  single-process WebView folds the renderer and GPU threads into the browser
+  process and measures 295 MB, but it also made the platter and the drawer
+  stutter, so it ships as **低内存模式** in Settings → 外观, default off. The
+  remaining flags are the ones that only help: a 256/32 V8 heap instead of the
+  96/8 that provoked a GC pass per frame, and no low-resolution tiling or GPU
+  memory budget, neither of which moved the footprint. `STEF_WEB_ARGS` still
   appends extra switches for measurements without a rebuild.
 
 Second pass on the 0.3.0 chassis: layout, type, materials and copy.
