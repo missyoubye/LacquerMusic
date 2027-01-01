@@ -1413,11 +1413,21 @@ body[data-skin="dark"] #stage .cab-shelf-rule { background: linear-gradient(180d
 #stage .tb-btn { opacity: 0.55 !important; border-radius: 6px !important; }
 #stage .tb-btn:hover { opacity: 1 !important; background: rgba(255, 240, 210, 0.10) !important; }
 #stage .tb-btn::before, #stage .tb-btn::after { background: #d9c9a6 !important; }
+/* 托盘键的三角是靠 border 画的：这里若把 background 一起刷成实色，
+   12×8 的盒子会被填成一块实心矩形。三角只改 border-top-color。 */
+#stage .tb-btn[data-win="tray"]::before {
+  background: transparent !important;
+  border-top-color: #d9c9a6 !important;
+}
 #stage .tb-btn[data-win="close"]:hover { background: rgba(196, 64, 48, 0.85) !important; }
 #stage .tb-btn[data-win="close"]:hover::before,
 #stage .tb-btn[data-win="close"]:hover::after { background: #fff3e2 !important; }
 body[data-skin="silver"] #stage .tb-btn::before,
 body[data-skin="silver"] #stage .tb-btn::after { background: #5d5339 !important; }
+body[data-skin="silver"] #stage .tb-btn[data-win="tray"]::before {
+  background: transparent !important;
+  border-top-color: #5d5339 !important;
+}
 body[data-skin="silver"] #stage .tb-btn:hover { background: rgba(70, 58, 30, 0.10) !important; }
 body[data-skin="silver"] #stage .tb-btn[data-win="close"]:hover::before,
 body[data-skin="silver"] #stage .tb-btn[data-win="close"]:hover::after { background: #fff6ea !important; }

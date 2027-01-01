@@ -57,6 +57,9 @@ pub struct Settings {
     pub volume: Option<f64>,
     #[serde(default)]
     pub gpu_accel: Option<bool>,
+    /// 低内存模式：把渲染与 GPU 线程收进浏览器进程（300 MB 上下，但没有进程隔离）。
+    #[serde(default)]
+    pub low_memory: Option<bool>,
     #[serde(default)]
     pub window_size: Option<Vec<f64>>,
     /// 用户自定义的封面缓存目录；为空时用默认位置（安装目录优先）。
@@ -1058,12 +1061,15 @@ fn init_window(app: &tauri::App) -> tauri::Result<()> {    // WebView2 用户数
          --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,EdgeCollections,EdgeShoppingAssistant,EdgeSidebar,CalculateNativeWinOcclusion";
     // 诊断用：STEF_WEB_ARGS 可临时追加 WebView2 参数，便于不改代码就做内存对比。
     let extra = std::env::var("STEF_WEB_ARGS").unwrap_or_default();
+    let low_memory = settings.low_memory.unwrap_or(true);
     // 单进程只和硬件加速这条路一起用；关掉 GPU 时退回多进程，
     // 因为 "--single-process --disable-gpu" 在 WebView2 上会偶发起不来。
-    let browser_args = if gpu_accel {
+    let browser_args = if !gpu_accel {
+        format!("--disable-gpu {base} {extra}")
+    } else if low_memory {
         format!("--single-process {base} {extra}")
     } else {
-        format!("--disable-gpu {base} {extra}")
+        format!("{base} {extra}")
     };
 
     // 等页面按最终尺寸完成首屏排版后再显示，避免"先大后小"的闪动。

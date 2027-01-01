@@ -1,0 +1,90 @@
+name: Windows perf check
+
+# 进程模型对流畅度与内存的影响：每种设置跑一次，量整树内存 + 转盘转动时的
+# 屏幕出帧数（CDP screencast 帧率）+ 主线程 rAF 节奏 + 长动画帧。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  perf:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Build release exe
+        run: npx --yes @tauri-apps/cli@2 build --no-bundle
+
+      - name: Measure
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          function Tree-MB([int]$rootId) {
+            $procs = Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, WorkingSetSize
+            $ids = New-Object System.Collections.Generic.List[int]
+            $ids.Add($rootId)
+            $queue = New-Object System.Collections.Generic.Queue[int]
+            $queue.Enqueue($rootId)
+            while ($queue.Count -gt 0) {
+              $cur = $queue.Dequeue()
+              foreach ($p in $procs) {
+                if ($p.ParentProcessId -eq $cur -and -not $ids.Contains([int]$p.ProcessId)) {
+                  $ids.Add([int]$p.ProcessId); $queue.Enqueue([int]$p.ProcessId)
+                }
+              }
+            }
+            $total = 0
+            foreach ($id in $ids) {
+              $p = $procs | Where-Object { $_.ProcessId -eq $id } | Select-Object -First 1
+              if ($p) { $total += [int64]$p.WorkingSetSize }
+            }
+            return [math]::Round($total/1MB, 1)
+          }
+
+          function Run-Case([string]$label, [bool]$lowMem, [string]$extra, [int]$port) {
+            $exe = (Resolve-Path "src-tauri\target\release\stefmusic.exe").Path
+            $dir = Split-Path $exe
+            $json = '{ "gpu_accel": true, "low_memory": ' + ($(if ($lowMem) { "true" } else { "false" })) + ' }'
+            Set-Content -Path (Join-Path $dir "settings.json") -Value $json -Encoding utf8
+            $webview = Join-Path $dir "webview-data"
+            if (Test-Path $webview) { Remove-Item $webview -Recurse -Force }
+            $env:STEF_WEB_ARGS = "--autoplay-policy=no-user-gesture-required --remote-debugging-port=$port $extra"
+            Write-Output "==== case: $label ===="
+            $p = Start-Process -FilePath $exe -PassThru
+            Start-Sleep -Seconds 18
+            if ($p.HasExited) { Write-Output "    exited early $($p.ExitCode)"; return }
+            $mem = Tree-MB $p.Id
+            $procs = (Get-CimInstance Win32_Process | Where-Object { $_.ParentProcessId -eq $p.Id }).Count
+            Write-Output ("    memory: {0} MB" -f $mem)
+            node tools/cdp-perf.mjs $port "perf-$label.png"
+            Get-Process stefmusic -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Sleep -Seconds 4
+          }
+
+          Run-Case "multi"   $false "" 9341
+          Run-Case "single"  $true  "" 9342
+          Run-Case "inproc-gpu" $false "--in-process-gpu" 9343
+
+      - name: Upload perf screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-shots
+          path: perf-*.png
+          if-no-files-found: warn

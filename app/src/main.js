@@ -206,6 +206,15 @@ function updateGpuAccelButton() {
   b.textContent = S.gpuAccel ? "已开启" : "已关闭";
   b.classList.toggle("is-primary", !!S.gpuAccel);
   b.title = S.gpuAccel ? "GPU acceleration enabled" : "GPU acceleration disabled";
+  const m = $("#mineLowMem");
+  if (m) {
+    m.textContent = S.lowMemory ? "已开启" : "已关闭";
+    m.classList.toggle("is-primary", !!S.lowMemory);
+    m.title = S.lowMemory
+      ? "Single-process WebView, ~300 MB idle"
+      : "Multi-process WebView, smoother animation, ~400 MB idle";
+    m.disabled = !S.gpuAccel;
+  }
 }
 
 const i18nObserver = new MutationObserver((mutations) => {
@@ -6485,6 +6494,15 @@ function bind() {
     langSel.value = S.lang;
     langSel.addEventListener("change", () => setLanguage(langSel.value));
   }
+  $("#mineLowMem")?.addEventListener("click", () => {
+    S.lowMemory = !S.lowMemory;
+    try { localStorage.setItem("stef.lowMemory", S.lowMemory ? "1" : "0"); } catch {}
+    bridge.saveSettings?.({ low_memory: S.lowMemory });
+    updateGpuAccelButton();
+    toast(S.lang === "en"
+      ? "Memory setting saved; restart the app to apply it"
+      : "内存模式已保存，重启应用后生效");
+  });
   $("#mineGpuAccel")?.addEventListener("click", () => {
     S.gpuAccel = !S.gpuAccel;
     try { localStorage.setItem("stef.gpuAccel", S.gpuAccel ? "1" : "0"); } catch {}
@@ -7229,6 +7247,7 @@ setLanguage(S.lang, { silent: true });
   applyAboutInfo();
   S.settings = (await bridge.settings?.()) || {};
   S.gpuAccel = S.settings.gpu_accel !== false;
+  S.lowMemory = S.settings.low_memory !== false;
   mountNameplate({ bridge, settings: S.settings, audio });
   updateGpuAccelButton();
 
