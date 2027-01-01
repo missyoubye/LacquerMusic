@@ -7247,7 +7247,7 @@ setLanguage(S.lang, { silent: true });
   applyAboutInfo();
   S.settings = (await bridge.settings?.()) || {};
   S.gpuAccel = S.settings.gpu_accel !== false;
-  S.lowMemory = S.settings.low_memory !== false;
+  S.lowMemory = S.settings.low_memory === true; // 与 Rust 端默认值一致：默认关
   mountNameplate({ bridge, settings: S.settings, audio });
   updateGpuAccelButton();
 
